@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Companies" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="building" %}</span><div><h1>{% trans "Pages & businesses" %}</h1><p class="muted small">{% trans "Create a page for your business, brand or community. Post updates, get messages and see analytics." %}</p></div>
+  <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'careers:company_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Create page" %}</a></div>
+{% include "careers/_tabs.html" with tab="companies" %}
+<form class="card section filters" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search companies...' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+{% for c in page.object_list %}
+<div class="card job-card"><div class="job-logo">{% if c.logo %}<img src="{{ c.logo.url }}" alt="">{% else %}<span>{{ c.initials }}</span>{% endif %}</div>
+  <div class="job-main"><a class="job-title" href="{{ c.get_absolute_url }}">{{ c.name }}</a><div class="muted small">{{ c.tagline|default:c.industry }}</div><div class="muted xs">{{ c.follower_count }} {% trans "followers" %} · {{ c.job_count }} {% trans "open jobs" %}</div></div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No companies yet." %}</p></div>{% endfor %}
+{% include "partials/pager.html" %}
+{% endblock %}

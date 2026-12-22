@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Moderation" %}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{% trans "Moderation" %}</h1><p class="muted small">{% trans "Reports, decisions and appeals. Every action is logged." %}</p></div></div>
+{% include "moderation/_tabs.html" %}
+<div class="kpis">
+  <a class="kpi" href="{% url 'moderation:report_list' %}"><span>{% trans "Open reports" %}</span><b>{{ counts.reports }}</b><small>{% blocktrans with n=week_reports %}{{ n }} new this week{% endblocktrans %}</small></a>
+  <a class="kpi" href="{% url 'moderation:appeal_list' %}"><span>{% trans "Appeals waiting" %}</span><b>{{ counts.appeals }}</b><small>{% trans "Judged by a second moderator" %}</small></a>
+  <a class="kpi" href="{% url 'moderation:user_list' %}?state=restricted"><span>{% trans "Restricted accounts" %}</span><b>{{ counts.live }}</b><small>{% blocktrans with n=week_actions %}{{ n }} decisions this week{% endblocktrans %}</small></a>
+</div>
+<div class="grid-2">
+  <div class="card section"><h3>{% trans "Most reported right now" %}</h3>
+    {% for t in top %}<a class="person" style="color:inherit" href="{% url 'moderation:user_detail' t.target_user_id %}"><div class="person-info"><b>{{ t.target_user__first_name }} {{ t.target_user__last_name }}</b></div><span class="chip warn">{{ t.n }} {% trans "open" %}</span></a>
+    {% empty %}<p class="muted">{% trans "No open reports." %}</p>{% endfor %}</div>
+  <div class="card section"><h3>{% trans "Latest actions" %}</h3>
+    {% for l in recent %}<div class="log-row"><span class="muted xs">{{ l.created|timesince }} {% trans "ago" %}</span> <b>{{ l.action }}</b> · {{ l.target.full_name|default:"-" }}<div class="muted xs">{{ l.summary }}</div></div>
+    {% empty %}<p class="muted">{% trans "Nothing yet." %}</p>{% endfor %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Find workers" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "blue/_tabs.html" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="users" %}</span><div><h1>{% trans "Find skilled workers" %}</h1><p class="muted small">{% trans "Workers who asked employers to contact them on WhatsApp." %}</p></div></div>
+{% include "blue/_filters.html" %}
+{% for w in rows %}<div class="card job-card"><div class="job-main"><b class="job-title">{{ w.name }}</b><div class="muted small">{{ w.get_trade_display }} · {{ w.city }} · {{ w.years }} {% trans "yrs" %}{% if w.expected_salary %} · PKR {{ w.expected_salary }}{% endif %}</div>{% if w.about %}<div class="small">{{ w.about }}</div>{% endif %}</div>
+  <div class="job-side"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/{{ w.phone }}?text={% trans 'Assalam o Alaikum, I found your profile on ProNet. I have work for you.'|urlencode %}">WhatsApp</a></div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No workers match yet." %}</p></div>{% endfor %}
+{% endblock %}

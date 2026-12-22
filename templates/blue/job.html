@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ j.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "blue/_tabs.html" with tab="jobs" %}
+<div class="card section"><h1>{{ j.title }}</h1><p class="muted">{{ j.get_trade_display }} · {{ j.city }}{% if j.salary_min %} · PKR {{ j.salary_min }}{% if j.salary_max %}–{{ j.salary_max }}{% endif %}{% endif %}</p>
+  {% if j.details %}<p>{{ j.details }}</p>{% endif %}
+  {% if mine %}<form method="post" action="{% url 'blue:job_close' j.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Close this job" %}</button></form>
+  {% elif not j.is_open %}<p class="muted">{% trans "This job is closed." %}</p>
+  {% elif wa %}<a class="btn btn-primary" href="{{ wa }}" target="_blank" rel="noopener noreferrer">{% trans "Apply on WhatsApp" %}</a>
+  {% else %}<p class="muted small">{% trans "Create a quick work profile first so we can write your application message for you." %}</p><a class="btn btn-primary" href="{% url 'blue:me' %}">{% trans "Create profile" %}</a>{% endif %}</div>
+{% endblock %}

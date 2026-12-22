@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Knowledge store" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="book" %}</span><div><h1>{% trans "Knowledge store" %}</h1><p class="muted small">{% trans "Learn from professionals: guides, courses, templates and articles." %}</p></div><a class="btn btn-ghost btn-sm" style="margin-inline-start:auto" href="{% url 'creator:hub' %}">{% trans "Creator hub" %}</a></div>
+<form class="filters card section" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search products' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+{% for p in items %}<div class="card job-card"><div class="job-logo"><span>{% include "partials/icon.html" with name="book" %}</span></div><div class="job-main"><a class="job-title" href="{{ p.get_absolute_url }}">{{ p.title }}</a><div class="muted small">{{ p.summary }}</div><div class="muted xs">{{ p.get_kind_display }} · {{ p.seller.full_name }}</div></div>
+  <div class="job-side">{% if p.id in owned %}<span class="chip chip-ok">{% trans "Unlocked" %}</span>{% else %}<span class="chip">{% if p.price %}{{ p.price }}{% else %}{% trans "Free" %}{% endif %}</span>{% endif %}</div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "Nothing here yet." %}</p></div>{% endfor %}
+{% endblock %}

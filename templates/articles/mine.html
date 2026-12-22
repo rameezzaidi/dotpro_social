@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My articles" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="edit" %}</span><div><h1>{% trans "My articles" %}</h1><p class="muted small">{% blocktrans with n=totals.views l=totals.likes c=totals.comments %}{{ n }} views · {{ l }} likes · {{ c }} comments on your published articles{% endblocktrans %}</p></div><a class="btn btn-primary btn-sm" href="{% url 'articles:write' %}">{% trans "Write an article" %}</a></div>
+<div class="tabs"><a class="{% if tab == 'published' %}active{% endif %}" href="?tab=published">{% trans "Published" %} ({{ totals.count }})</a><a class="{% if tab == 'drafts' %}active{% endif %}" href="?tab=drafts">{% trans "Drafts" %} ({{ draft_n }})</a></div>
+{% for a in rows %}<div class="card art-row"><div class="job-main"><a class="job-title" href="{% if a.is_published %}{{ a.get_absolute_url }}{% else %}{{ a.get_edit_url }}{% endif %}"><b>{{ a.title|default:_("Untitled draft") }}</b></a><div class="muted small">{% if a.is_published %}{{ a.published_at|date:"d M Y" }} · {{ a.views }} {% trans "views" %} · {{ a.like_n }} {% trans "likes" %} · {{ a.comment_n }} {% trans "comments" %}{% else %}{% trans "Last edited" %} {{ a.updated|timesince }} {% trans "ago" %} · {{ a.word_count }} {% trans "words" %}{% endif %}</div></div>
+  <div class="art-row-btns"><a class="btn btn-outline btn-sm" href="{{ a.get_edit_url }}">{% trans "Edit" %}</a><form method="post" action="{% url 'articles:delete' a.pk %}" data-confirm="{% trans 'Delete this article for good?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete" %}</button></form></div></div>
+{% empty %}<div class="card section center"><p class="muted">{% if tab == 'drafts' %}{% trans "No drafts." %}{% else %}{% trans "You have not published an article yet." %}{% endif %}</p><a class="btn btn-primary btn-sm" href="{% url 'articles:write' %}">{% trans "Write an article" %}</a></div>{% endfor %}
+{% endblock %}

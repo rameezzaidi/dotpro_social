@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Practical challenges" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="target" %}</span><div><h1>{% trans "Practical challenges" %}</h1><p class="muted small">{% trans "Solve real briefs from companies and professionals. Approved work becomes a verified badge." %}</p></div>
+  <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'proof:challenge_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Create a challenge" %}</a></div>
+<div class="tabs"><a href="{% url 'proof:assessments' %}">{% trans "Skill tests" %}</a><a class="active" href="{% url 'proof:challenges' %}">{% trans "Practical challenges" %}</a></div>
+{% for c in items %}
+<div class="card job-card"><div class="job-logo"><span>{% include "partials/icon.html" with name="target" %}</span></div>
+  <div class="job-main"><a class="job-title" href="{{ c.get_absolute_url }}">{{ c.title }}</a><div class="muted small">{{ c.creator.full_name }} · {{ c.skill_name }}{% if c.reward %} · {{ c.reward }}{% endif %}</div></div>
+  <div class="job-side">{% if c.id in mine %}<span class="chip chip-ok">{% trans "Submitted" %}</span>{% elif not c.is_open %}<span class="chip warn">{% trans "Closed" %}</span>{% endif %}</div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No challenges yet. Create the first one!" %}</p></div>{% endfor %}
+{% endblock %}

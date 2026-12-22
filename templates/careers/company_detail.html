@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="banner"></div>
+  <div class="section" style="padding-top:0">
+    <div class="job-logo xl">{% if c.logo %}<img src="{{ c.logo.url }}" alt="">{% else %}<span>{{ c.initials }}</span>{% endif %}</div>
+    <div class="section-head"><div><h1>{{ c.name }}</h1><div class="muted">{{ c.tagline }}</div>
+      <div class="muted small">{% if c.industry %}{{ c.industry }} · {% endif %}{{ c.get_category_display }} · {{ c.get_stage_display }} · {{ c.size }} {% trans "people" %}{% if c.location %} · {{ c.location }}{% endif %} · {{ follower_count }} {% trans "followers" %}</div></div>
+      <div class="person-action">
+        {% if mine %}<a class="btn btn-primary btn-sm" href="{% url 'community:page_analytics' c.slug %}">{% include "partials/icon.html" with name="chart" %} {% trans "Analytics" %}</a><a class="btn btn-outline btn-sm" href="{% url 'community:page_inbox' c.slug %}">{% include "partials/icon.html" with name="message" %} {% trans "Inbox" %}</a>{% if is_owner %}<a class="btn btn-ghost btn-sm" href="{% url 'careers:company_edit' c.slug %}">{% trans "Edit page" %}</a><a class="btn btn-ghost btn-sm" href="{% url 'careers:job_new' %}">{% trans "Post a job" %}</a>{% endif %}
+        {% else %}<a class="btn btn-outline btn-sm" href="{% url 'community:page_message_user' c.slug %}">{% include "partials/icon.html" with name="message" %} {% trans "Message" %}</a><form method="post" action="{% url 'careers:company_follow' c.slug %}">{% csrf_token %}<button class="btn {% if following %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" type="submit">{% if following %}{% trans "Following" %}{% else %}{% trans "Follow" %}{% endif %}</button></form>{% endif %}
+      </div></div>
+    {% if c.website %}<a class="small" href="{{ c.website }}" rel="noopener nofollow" target="_blank">{{ c.website }}</a>{% endif %}
+    {% if team %}<div style="margin-top:8px"><a class="btn btn-ghost btn-sm" href="{% url 'accounts:company_tree' team_key %}">{% include "partials/icon.html" with name="users" %} {{ team }} {% trans "employees on ProNet" %}</a></div>{% endif %}
+  </div>
+</div>
+{% if c.about %}<div class="card section"><h3>{% trans "About" %}</h3><div class="rich">{{ c.about|rich }}</div></div>{% endif %}
+{% if mine %}<form class="card composer" method="post" action="{% url 'careers:company_post' c.slug %}" enctype="multipart/form-data" style="margin-top:14px">
+  {% csrf_token %}<div class="composer-row"><span class="job-logo sm"><span>{{ c.initials }}</span></span>{{ post_form.body }}</div>
+  <div class="att-list" hidden></div>
+      <div class="composer-bar">{% include "feed/_attach.html" %}{% include "feed/_poll_box.html" %}
+    <button class="btn btn-primary btn-sm" type="submit">{% trans "Post as" %} {{ c.name }}</button></div></form>{% endif %}
+<h3 class="section-title">{% trans "Page updates" %}</h3>
+{% for post in posts %}{% include "partials/post.html" %}{% empty %}<div class="card section"><p class="muted">{% trans "No updates yet." %}</p></div>{% endfor %}
+<h3 class="section-title">{% trans "Open positions" %}</h3>
+{% for j in jobs %}{% include "careers/_job_card.html" %}{% empty %}<div class="card section"><p class="muted">{% trans "No open positions right now." %}</p></div>{% endfor %}
+<div class="card section"><div class="person" style="border:0;padding:0"><a href="{{ c.owner.get_absolute_url }}">{% include "partials/avatar.html" with u=c.owner size="md" %}</a><div class="person-info"><span class="muted xs">{% trans "Founder / owner" %}</span><br><a class="person-name" href="{{ c.owner.get_absolute_url }}">{{ c.owner.full_name }}</a></div></div></div>
+{% endblock %}

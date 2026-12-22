@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Freelance status" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" with tab="" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "Freelance status" %}</h1>
+  <p class="muted small">{% trans "When you are available, your profile shows an “Active freelancer” badge, you see projects that match your skills, and clients looking for your skills are told about you." %}</p></div></div>
+<form class="card section" method="post" novalidate>{% csrf_token %}
+  {% include "partials/form_fields.html" with form=form %}
+  {% if not skill_count %}<div class="alert">{% trans "Add your skills to your profile first: matching only works with the skills you list." %} <a href="{% url 'accounts:profile_edit' %}">{% trans "Edit profile" %}</a></div>{% endif %}
+  <div class="form-actions"><a class="btn btn-ghost" href="{{ request.user.get_absolute_url }}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{{ c.user.get_absolute_url }}">{% include "partials/icon.html" with name="chevron" %}<span> {{ c.user.full_name }}</span></a>
+<article class="card section">
+  <div class="section-head"><h1 style="margin:0">{{ c.name }}</h1>{% if is_me %}<a class="btn btn-outline btn-sm" href="{% url 'proof:item_edit' 'certification' c.pk %}">{% include "partials/icon.html" with name="pencil" %} {% trans "Edit" %}</a>{% endif %}</div>
+  <p class="muted small">{{ c.issuer }}{% if c.issued %} · {% trans "Issued" %} {{ c.issued|date:"M Y" }}{% endif %}{% if c.expires %} · {% if c.is_expired %}<span class="chip chip-bad">{% trans "Expired" %} {{ c.expires|date:"M Y" }}</span>{% else %}{% trans "Valid until" %} {{ c.expires|date:"M Y" }}{% endif %}{% endif %}
+    · <a href="{{ c.user.get_absolute_url }}">{{ c.user.full_name }}</a>{% if c.user.is_verified %} ✓{% endif %}</p>
+  {% if c.credential_id %}<p class="small">{% trans "Credential ID" %}: <b>{{ c.credential_id }}</b></p>{% endif %}
+  {% if c.file %}
+    {% if c.is_pdf %}<object class="cert-pdf" data="{{ c.file.url }}" type="application/pdf"><a class="btn btn-primary" href="{{ c.file.url }}" target="_blank" rel="noopener" data-no-ajax>{% trans "Open PDF" %}</a></object>
+    {% else %}<a href="{{ c.file.url }}" target="_blank" rel="noopener" data-no-ajax><img class="cert-img" src="{{ c.file.url }}" alt="{{ c.name }}"></a>{% endif %}
+  {% else %}<p class="muted small">{% trans "No certificate file uploaded." %}</p>{% endif %}
+  {% if c.credential_url %}<p><a class="btn btn-ghost btn-sm" href="{{ c.credential_url }}" target="_blank" rel="noopener nofollow">{% include "partials/icon.html" with name="link" %} {% trans "Verify on issuer website" %}</a></p>{% endif %}
+</article>
+{% endblock %}

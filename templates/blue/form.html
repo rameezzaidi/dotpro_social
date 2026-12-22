@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "blue/_tabs.html" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{{ title }}</h1>{% if intro %}<p class="muted small">{{ intro }}</p>{% endif %}</div></div>
+<form class="card section" method="post">{% csrf_token %}{% include "partials/form_fields.html" %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div></form>
+{% endblock %}

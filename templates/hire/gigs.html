@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Hire & Pay" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" with tab="gigs" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "Hire & Pay" %}</h1><p class="muted small">{% trans "Post a gig, pick a verified professional and pay safely through escrow. Money is released only when you are happy." %}</p></div>
+  <span style="margin-inline-start:auto" class="row-gap"><a class="btn btn-ghost btn-sm" href="{% url 'hire:mine' %}">{% trans "My work" %}</a><a class="btn btn-primary btn-sm" href="{% url 'hire:gig_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Post a gig" %}</a></span></div>
+<div class="hire-steps card section">
+  <div><b>1</b><span>{% trans "Post or find a gig" %}</span></div><div><b>2</b><span>{% trans "Client funds escrow" %}</span></div><div><b>3</b><span>{% trans "Work is delivered" %}</span></div><div><b>4</b><span>{% trans "Payment is released" %}</span></div>
+</div>
+<form class="filters card section" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search gigs by title or skill' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button><a class="btn btn-ghost btn-sm" href="{% url 'hire:talent' %}">{% trans "Verified talent" %}</a></form>
+{% for g in page %}<div class="card job-card"><div class="job-logo"><span>{% include "partials/icon.html" with name="briefcase" %}</span></div><div class="job-main"><a class="job-title" href="{{ g.get_absolute_url }}">{{ g.title }}</a><div class="muted small">{{ g.client.full_name }}{% if g.client.is_verified %} ✓{% endif %} · {{ g.days }} {% trans "days" %} · {{ g.proposals.count }} {% trans "proposals" %}</div>
+  {% if g.skill_list %}<div class="chips tight">{% for s in g.skill_list %}<span class="chip">{{ s }}</span>{% endfor %}</div>{% endif %}</div>
+  <div class="job-side"><span class="chip chip-ok">PKR {{ g.budget|floatformat:"-2" }}</span></div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No open gigs yet. Be the first to post one." %}</p></div>{% endfor %}
+{% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?page={{ page.previous_page_number }}&q={{ q }}">‹</a>{% endif %}<span class="muted small">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?page={{ page.next_page_number }}&q={{ q }}">›</a>{% endif %}</div>{% endif %}
+{% endblock %}

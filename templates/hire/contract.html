@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ c.gig.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'hire:mine' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "My work" %}</span></a>
+<div class="card section"><div class="section-head"><h1 style="margin:0">{{ c.gig.title }}</h1><span class="chip {% if c.status == 'completed' %}chip-ok{% endif %}">{{ c.get_status_display }}</span></div>
+  <p class="muted small">{% if is_client %}{% trans "Freelancer" %}{% else %}{% trans "Client" %}{% endif %}: <a href="{{ other.get_absolute_url }}">{{ other.full_name }}</a>{% if other.is_verified %} ✓{% endif %} · {% trans "Contract value" %} <b>PKR {{ c.amount|floatformat:"-2" }}</b> · <a href="{% url 'hire:gig' c.gig.pk %}">{% trans "View gig" %}</a></p>
+  <p class="muted xs">{% trans "Escrow: the client's money is held safely until the work is approved. If the client does not respond for 7 days after delivery, payment is released automatically." %} {% trans "Platform fee" %}: {{ fee }}%</p>
+  {% if can_review %}<a class="btn btn-primary btn-sm" href="{% url 'trust:review' 'gig' c.pk other.pk %}">{% trans "Rate your experience" %}</a>{% endif %}
+</div>
+{% if is_client %}<p class="muted xs">{% trans "Wallet balance" %}: <b>{{ wallet.balance }}</b> · <a href="{% url 'creator:hub' %}">{% trans "Add funds" %}</a></p>{% endif %}
+{% for m in ms %}<div class="card section ms ms-{{ m.status }}">
+  <div class="section-head"><h3 style="margin:0">{{ forloop.counter }}. {{ m.title }}</h3><span><b>PKR {{ m.amount|floatformat:"-2" }}</b> <span class="chip {% if m.status == 'released' %}chip-ok{% elif m.status == 'disputed' %}warn{% endif %}">{{ m.get_status_display }}</span></span></div>
+  {% if m.note and m.status != "pending" %}<p class="small muted">“{{ m.note }}”</p>{% endif %}
+  {% if c.status == "active" %}<div class="row-gap">
+    {% if is_client %}
+      {% if m.status == "pending" %}<form method="post" action="{% url 'hire:fund' m.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Fund escrow" %}</button></form>{% endif %}
+      {% if m.status == "funded" or m.status == "submitted" %}<form method="post" action="{% url 'hire:release' m.pk %}" data-confirm="{% trans 'Release this payment to the freelancer?' %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Release payment" %}</button></form>{% endif %}
+      {% if m.status == "submitted" %}<form class="inline-form" method="post" action="{% url 'hire:revision' m.pk %}">{% csrf_token %}<input name="note" maxlength="300" placeholder="{% trans 'What should change?' %}"><button class="btn btn-outline btn-sm" type="submit">{% trans "Ask for revision" %}</button></form>{% endif %}
+    {% else %}
+      {% if m.status == "funded" %}<form class="inline-form" method="post" action="{% url 'hire:submit' m.pk %}">{% csrf_token %}<input name="note" maxlength="300" placeholder="{% trans 'Delivery note or link' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Submit work" %}</button></form>{% endif %}
+      {% if m.status == "funded" or m.status == "submitted" %}<form method="post" action="{% url 'hire:refund' m.pk %}" data-confirm="{% trans 'Refund the client and cancel this milestone?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Refund client" %}</button></form>{% endif %}
+    {% endif %}
+    {% if m.status == "funded" or m.status == "submitted" %}<form class="inline-form" method="post" action="{% url 'hire:dispute' m.pk %}">{% csrf_token %}<input name="reason" maxlength="300" placeholder="{% trans 'Problem? Explain to a moderator' %}"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Open dispute" %}</button></form>{% endif %}
+  </div>{% endif %}
+</div>{% endfor %}
+{% if is_client and c.status == "active" and not locked %}
+<form class="card section" method="post" action="{% url 'hire:milestones' c.pk %}">{% csrf_token %}<h3>{% trans "Split into milestones (optional)" %}</h3><p class="muted xs">{% blocktrans with a=c.amount %}Up to 6 steps. Amounts must add up to {{ a }}.{% endblocktrans %}</p>
+  {% for i in "123456" %}<div class="inline-form"><input name="title" maxlength="120" placeholder="{% trans 'Milestone title' %}"><input name="amount" inputmode="decimal" placeholder="PKR"></div>{% endfor %}
+  <div class="form-actions"><button class="btn btn-outline btn-sm" type="submit">{% trans "Save milestones" %}</button></div></form>{% endif %}
+{% endblock %}

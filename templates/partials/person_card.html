@@ -1,0 +1,12 @@
+{% load i18n %}<div class="person">
+  <a href="{{ p.get_absolute_url }}">{% include "partials/avatar.html" with u=p size="lg" %}</a>
+  <div class="person-info">
+    <a class="person-name" href="{{ p.get_absolute_url }}">{{ p.full_name }}</a>{% include "partials/vbadge.html" with u=p %}
+    <div class="muted small">{{ p.headline|default:_("ProNet member") }}</div>
+    {% if p.location %}<div class="muted small">{{ p.location }}</div>{% endif %}
+    {% if p.smart_reasons %}<ul class="why">{% for r in p.smart_reasons|slice:":3" %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  <div class="person-action">
+    {% include "partials/connect_button.html" with uid=p.id status=p.rel_status pk=p.rel_pk %}
+  </div>
+</div>

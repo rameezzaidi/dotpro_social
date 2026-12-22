@@ -1,0 +1,9 @@
+{% load i18n %}
+<div class="kpis">
+  <div class="kpi"><span class="kpi-ic">{% include "partials/icon.html" with name="eye" %}</span><b>{{ m.impressions }}</b><span>{% trans "Impressions" %}</span></div>
+  <div class="kpi"><span class="kpi-ic">{% include "partials/icon.html" with name="network" %}</span><b>{{ m.reach }}</b><span>{% trans "Reach" %}</span></div>
+  <div class="kpi"><span class="kpi-ic">{% include "partials/icon.html" with name="like" %}</span><b>{{ m.likes }}</b><span>{% trans "Likes" %}</span></div>
+  <div class="kpi"><span class="kpi-ic">{% include "partials/icon.html" with name="comment" %}</span><b>{{ m.comments }}</b><span>{% trans "Comments" %}</span></div>
+  <div class="kpi"><span class="kpi-ic">{% include "partials/icon.html" with name="share" %}</span><b>{{ m.shares }}</b><span>{% trans "Shares" %}</span></div>
+  <div class="kpi"><span class="kpi-ic">{% include "partials/icon.html" with name="chart" %}</span><b>{{ m.rate }}%</b><span>{% trans "Engagement rate" %}</span></div>
+</div>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Colleague requests" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'trust:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Trust & reputation" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="network" %}</span><div><h1>{% trans "Colleague requests" %}</h1><p class="muted small">{% trans "Only confirm what you personally know. False confirmations can lower your own reputation." %}</p></div></div>
+{% for r in pending %}<div class="card section"><b>{{ r.experience.user.full_name }}</b> <span class="muted">{% if r.kind == "employment" %}{% blocktrans with t=r.experience.title c=r.experience.company %}worked as {{ t }} at {{ c }}{% endblocktrans %}{% else %}{% blocktrans with p=r.project_title c=r.experience.company %}contributed to “{{ p }}” at {{ c }}{% endblocktrans %}{% endif %}</span>
+  <form method="post" action="{% url 'trust:decide' r.pk %}" class="gap-acts">{% csrf_token %}<input type="text" name="note" maxlength="300" placeholder="{% trans 'Optional note' %}" style="flex:1;min-width:180px">
+    <button class="btn btn-primary btn-sm" name="action" value="confirm" type="submit">{% trans "Yes, I confirm" %}</button><button class="btn btn-ghost btn-sm" name="action" value="decline" type="submit">{% trans "Decline" %}</button></form></div>
+{% empty %}<div class="card section"><p class="muted">{% trans "No pending requests." %}</p></div>{% endfor %}
+{% if done %}<h3 class="section-title">{% trans "Answered" %}</h3>{% for r in done %}<div class="card section row-link"><span>{{ r.experience.user.full_name }} · {{ r.experience.company }}{% if r.project_title %} · {{ r.project_title }}{% endif %}</span> <span class="chip {% if r.status == 'confirmed' %}chip-ok{% endif %}">{{ r.get_status_display }}</span>
+  {% if r.status == "confirmed" %}<form method="post" action="{% url 'trust:decide' r.pk %}" data-confirm="{% trans 'Withdraw your confirmation?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" name="action" value="decline" type="submit">{% trans "Withdraw" %}</button></form>{% endif %}</div>{% endfor %}{% endif %}
+{% endblock %}

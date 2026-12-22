@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{% trans "Reputation" %} · {{ person.full_name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{{ person.get_absolute_url }}">{% include "partials/icon.html" with name="chevron" %}<span> {{ person.full_name }}</span></a>
+<div class="card section gap-head"><div><h1>{{ person.full_name }}</h1><p class="muted">{{ rep.label }}</p><p class="muted small">{% trans "Reputation is calculated from verified facts only. It cannot be bought, boosted or gifted." %}</p></div><div class="gap-ring" style="--p:{{ rep.score }}"><b>{{ rep.score }}</b><span>/100</span></div></div>
+<div class="card section"><h3>{% trans "How this score is made" %}</h3>
+  {% for key, title, pts, max, detail in rep.parts %}<div class="bar-row"><span>{{ title }}</span><div class="sbar"><i style="width:{% widthratio pts max 100 %}%"></i></div><b>{{ pts }}/{{ max }}</b></div><div class="muted xs" style="margin:-4px 0 8px 160px">{{ detail }}</div>{% endfor %}
+  {% if rep.penalty %}<p class="bad-text small">{% blocktrans with n=rep.penalty %}Conduct: -{{ n }} for recent moderation strikes.{% endblocktrans %}</p>{% endif %}</div>
+<div class="card section" id="feedback"><h3>{% trans "Client feedback" %}{% if feedback.n %} <span class="match">★ {{ feedback.avg }} · {{ feedback.n }}</span>{% endif %}</h3>
+  {% for r in reviews %}<div class="review"><b>{{ "★★★★★"|slice:r.rating }}<span class="muted">{{ "★★★★★"|slice:":0" }}</span></b> <span class="muted small">{{ r.reviewer.full_name }}{% if r.reviewer.is_verified %} ✓{% endif %} · {{ r.get_kind_display }}{% if r.context %}: {{ r.context }}{% endif %}</span>{% if r.text %}<div class="small rich">{{ r.text|rich }}</div>{% endif %}</div>
+  {% empty %}<p class="muted">{% trans "No feedback yet. Feedback can only be given after a real engagement." %}</p>{% endfor %}</div>
+{% endblock %}

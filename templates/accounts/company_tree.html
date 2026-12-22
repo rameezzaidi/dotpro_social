@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'accounts:companies' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Company networks" %}</span></a>
+<div class="org">
+  <div class="org-root card"><div class="job-logo xl"><span>{{ name|slice:":2"|upper }}</span></div>
+    <div><h1>{{ name }}</h1><div class="muted small">{{ current }} {% trans "current" %} · {{ total }} {% trans "people in total" %}</div>
+      {% if page %}<a class="small" href="{{ page.get_absolute_url }}">{% trans "Company page" %}</a>{% endif %}
+      {% if not me_in %}<div style="margin-top:8px"><a class="btn btn-primary btn-sm" href="{% url 'accounts:section_add' 'experience' %}">{% trans "I work / worked here" %}</a></div>{% endif %}</div></div>
+  <ul class="org-tree">
+    {% for lvl, label, items in tree %}
+    <li class="lvl lvl-{{ lvl }}"><div class="lvl-label">{{ label }} <span class="muted xs">{{ items|length }}</span></div>
+      <div class="lvl-people">{% for e in items %}{% include "accounts/_org_person.html" %}{% endfor %}</div></li>
+    {% endfor %}
+    {% if alumni %}<li class="lvl lvl-alumni"><div class="lvl-label">{% trans "Alumni (past employees)" %} <span class="muted xs">{{ alumni|length }}</span></div>
+      <div class="lvl-people">{% for e in alumni %}{% include "accounts/_org_person.html" %}{% endfor %}</div></li>{% endif %}
+  </ul>
+</div>
+{% endblock %}

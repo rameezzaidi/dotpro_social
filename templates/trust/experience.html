@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Verify experience" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'trust:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Trust & reputation" %}</span></a>
+<div class="card section gap-head"><div><h1>{{ exp.title }}</h1><p class="muted">{{ exp.company }} · {{ exp.start_date|date:"M Y" }} – {% if exp.is_current %}{% trans "Present" %}{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}</p>
+  {% if st.verified %}<span class="chip chip-ok">{% trans "Verified by colleagues" %} · {{ st.count }}</span>{% else %}<span class="chip">{% blocktrans with n=st.count m=need %}{{ n }} of {{ m }} confirmations{% endblocktrans %}</span>{% endif %}</div></div>
+{% if st.projects %}<div class="card section"><h3>{% trans "Confirmed project contributions" %}</h3>{% for t, c in st.projects %}<p class="small"><b>{{ t }}</b> · {% trans "confirmed by" %} <a href="{{ c.get_absolute_url }}">{{ c.full_name }}</a></p>{% endfor %}</div>{% endif %}
+<form class="card section" method="post">{% csrf_token %}
+  <h3>{% trans "Ask colleagues to confirm" %}</h3>
+  <p class="muted small">{% trans "Only people who worked at this company at the same time can confirm. They are asked once and can decline." %}</p>
+  {% for u in colleagues %}<label class="repo-row"><input type="checkbox" name="colleague" value="{{ u.id }}" {% if u.ask %}disabled{% endif %}><span><b>{{ u.full_name }}</b> <span class="muted xs">{{ u.headline }}</span>{% if u.ask %} <span class="chip {% if u.ask.status == 'confirmed' %}chip-ok{% endif %}">{{ u.ask.get_status_display }}</span>{% endif %}</span></label>
+  {% empty %}<p class="muted">{% trans "No colleagues found yet. People who add this company with overlapping dates will appear here." %}</p>{% endfor %}
+  {% if colleagues %}<label class="field"><span>{% trans "Also confirm a project we worked on (optional)" %}</span><input type="text" name="project" maxlength="140" placeholder="{% trans 'e.g. Customer portal rebuild' %}"></label>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Send requests" %}</button></div>{% endif %}
+</form>
+{% endblock %}

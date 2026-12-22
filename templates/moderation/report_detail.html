@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{% trans "Report" %} #{{ r.pk }}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'moderation:report_list' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to reports" %}</span></a>
+<div class="page-head">{% include "partials/avatar.html" with u=target size="lg" %}<div><h1><a href="{% url 'moderation:user_detail' target.pk %}">{{ target.full_name }}</a></h1><p class="muted small">{{ r.get_reason_display }} · {% if r.kind == "post" %}{% trans "Post" %}{% elif r.kind == "comment" %}{% trans "Comment" %}{% elif r.kind == "article" %}{% trans "Article" %}{% else %}{% trans "Profile" %}{% endif %} · <b>{{ r.get_status_display }}</b></p></div></div>
+<div class="grid-2 top">
+  <div>
+    <div class="card section"><h3>{% trans "Reported content" %}</h3>
+      {% if r.post %}<div class="quote">{{ r.post.body|rich|default:"-" }}</div>{% if r.post.image %}<img class="post-img" src="{{ r.post.image.url }}" alt="">{% endif %}<p class="muted xs">{% trans "Post state" %}: {{ r.post.mod_state|default:"visible" }} · <a href="{{ r.post.get_absolute_url }}">{% trans "Open post" %}</a></p>
+      {% elif r.comment %}<div class="quote">{{ r.comment.body|linebreaksbr }}</div>
+      {% else %}<div class="quote">{{ r.snapshot|default:target.headline|default:"-" }}</div><p class="muted xs"><a href="{{ target.get_absolute_url }}">{% trans "Open profile" %}</a></p>{% endif %}
+      {% if r.snapshot and not r.post and not r.comment and r.kind != "user" %}<p class="muted xs">{% trans "At the time of the report" %}: {{ r.snapshot }}</p>{% endif %}
+    </div>
+    <div class="card section"><h3>{% blocktrans with n=same|length w=open_weight %}{{ n }} report(s) on this · open weight {{ w }}{% endblocktrans %}</h3>
+      {% for x in same %}<div class="log-row"><b>{{ x.reporter.full_name }}</b> <span class="chip">{{ x.get_reason_display }}</span> <span class="muted xs">{% trans "weight" %} {{ x.weight }} · {{ x.get_status_display }}</span>{% if x.details %}<div class="small">{{ x.details }}</div>{% endif %}</div>{% endfor %}
+      <p class="muted xs">{% trans "Weight = reporter credibility. Posts are hidden automatically when open weight reaches the threshold." %}</p></div>
+    <div class="card section"><h3>{% trans "Record of this member" %}</h3>
+      <p class="muted small">{% blocktrans with n=other_reports %}{{ n }} other report(s) on different content.{% endblocktrans %}</p>
+      {% for s in history %}<div class="log-row"><span class="chip {% if s.status == 'active' %}warn{% endif %}">{{ s.get_kind_display }}</span> {{ s.get_rule_display }} <span class="muted xs">{{ s.starts|date:"d M Y" }} · {{ s.get_status_display }}</span></div>{% empty %}<p class="muted small">{% trans "No earlier decisions." %}</p>{% endfor %}</div>
+  </div>
+  <div>
+  {% if r.status == "open" %}
+    <div class="card section"><h3>{% trans "Decision" %}</h3>
+      {% if protected %}<p class="muted">{% trans "Staff accounts cannot be sanctioned here." %}</p>{% else %}
+      {% url 'moderation:report_decide' r.pk as du %}
+      {% include "moderation/_decision_form.html" with action_url=du default_rule=r.reason show_dismiss=True can_remove=r.post_id|default:r.comment_id %}{% endif %}
+    </div>
+  {% else %}
+    <div class="card section"><h3>{% trans "Handled" %}</h3><p>{{ r.get_status_display }}{% if r.handled_by %} · {{ r.handled_by.full_name }}{% endif %} · {{ r.handled_at|date:"DATETIME_FORMAT" }}</p>{% if r.resolution %}<p class="muted">{{ r.resolution }}</p>{% endif %}
+      {% if r.sanction %}<p class="small">{% trans "Decision" %}: <b>{{ r.sanction.get_kind_display }}</b> · {{ r.sanction.reason }}</p>{% endif %}</div>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

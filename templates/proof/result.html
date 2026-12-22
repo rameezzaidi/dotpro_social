@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Result" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card section center result-card {% if passed %}pass{% else %}fail{% endif %}">
+  <span class="ph-ic big">{% include "partials/icon.html" with name=passed|yesno:"shield,target" %}</span>
+  <h1>{{ score }}%</h1>
+  {% if reason %}<p class="bad-text">{{ reason }}</p>{% endif %}
+  <p>{% if passed %}<b>{% trans "Congratulations! You earned a verified badge:" %}</b> {{ a.skill_name }}{% else %}<b>{% trans "Not passed this time." %}</b> {% blocktrans with m=a.pass_mark %}You need {{ m }}% to pass. You can retry after 24 hours.{% endblocktrans %}{% endif %}</p>
+  <p class="muted small">{{ right }} / {{ total }} {% trans "correct" %}</p>
+  <a class="btn btn-primary" href="{% url 'proof:assessments' %}">{% trans "Back to tests" %}</a>
+</div>
+{% if passed %}<h3 class="section-title">{% trans "Review" %}</h3>
+{% for r in review %}<div class="card section"><p><b>{{ r.q.text }}</b></p><p class="small {% if r.ok %}ok-text{% else %}bad-text{% endif %}">{% if r.ok %}✓{% else %}✗{% endif %} {{ r.q.explanation }}</p></div>{% endfor %}{% endif %}
+{% endblock %}

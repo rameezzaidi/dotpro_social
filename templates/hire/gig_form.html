@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Post a gig" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'hire:gigs' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Hire & Pay" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="plus" %}</span><div><h1>{% trans "Post a gig" %}</h1><p class="muted small">{% trans "Describe the work and your budget. You only pay when you fund escrow with the person you choose." %}</p></div></div>
+<form class="card section" method="post">{% csrf_token %}{% include "partials/form_fields.html" %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Publish gig" %}</button></div></form>
+{% endblock %}

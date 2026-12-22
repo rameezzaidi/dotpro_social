@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block body_class %}auth-body{% endblock %}
+{% block main_class %}auth-main{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block content %}
+<div class="bg-orb o1"></div><div class="bg-orb o2"></div><div class="bg-orb o3"></div><div class="bg-grid"></div>
+
+<details class="auth-lang">
+  <summary>{% include "partials/icon.html" with name="globe" %} <span>{{ LANGUAGE_CODE|upper }}</span></summary>
+  <div class="menu">{% include "partials/lang_menu.html" %}</div>
+</details>
+
+<div class="auth-shell">
+  <section class="hero">
+    <a class="logo" href="/"><span class="logo-mark">P</span><span class="logo-text">Pro<b>Net</b></span></a>
+
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i> {% trans "Professional network, reimagined" %}</span>
+      <h1>{% block hero_title %}{% trans "Where careers connect and grow." %}{% endblock %}</h1>
+      <p>{% block hero_text %}{% trans "Build your professional identity, connect with the right people and discover new opportunities every day." %}{% endblock %}</p>
+
+      <ul class="features">
+        <li><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4.2 2.1 4.2 4.5"/></svg></span><div><b>{% trans "Smart networking" %}</b><span>{% trans "Direct connections with verified professionals" %}</span></div></li>
+        <li><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span><div><b>{% trans "A profile that stands out" %}</b><span>{% trans "Experience, education and skills in one place" %}</span></div></li>
+        <li><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>{% trans "Live professional feed" %}</b><span>{% trans "Updates, ideas and insights in real time" %}</span></div></li>
+      </ul>
+    </div>
+
+    <div class="net-art" aria-hidden="true">
+      <svg viewBox="0 0 520 220" fill="none">
+        <defs>
+          <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#a66bff"/></linearGradient>
+          <radialGradient id="nd"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#7aa2ff"/></radialGradient>
+        </defs>
+        <g stroke="url(#ln)" stroke-width="1.2" opacity=".55">
+          <path d="M60 150 L150 70 L260 120 L360 50 L460 110"/><path d="M150 70 L200 180 L260 120 L330 175 L460 110"/><path d="M60 150 L200 180"/><path d="M360 50 L330 175"/>
+        </g>
+        <g class="nodes">
+          <circle cx="60" cy="150" r="7" fill="url(#nd)"/><circle cx="150" cy="70" r="9" fill="url(#nd)"/>
+          <circle cx="260" cy="120" r="12" fill="url(#nd)"/><circle cx="360" cy="50" r="8" fill="url(#nd)"/>
+          <circle cx="460" cy="110" r="10" fill="url(#nd)"/><circle cx="200" cy="180" r="6" fill="url(#nd)"/><circle cx="330" cy="175" r="7" fill="url(#nd)"/>
+        </g>
+        <circle class="pulse" cx="260" cy="120" r="12" stroke="#7aa2ff" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="hero-stats">
+      <div><b>10K+</b><span>{% trans "Professionals" %}</span></div>
+      <div><b>500+</b><span>{% trans "Companies" %}</span></div>
+      <div><b>24/7</b><span>{% trans "Live feed" %}</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    {% block panel %}{% endblock %}
+    <p class="legal">© ProNet · {% trans "Secure, encrypted sessions" %}</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/auth.js' %}"></script>
+<script>
+(function(){
+  try{ var z=Intl.DateTimeFormat().resolvedOptions().timeZone; if(z){ document.cookie='pn_tz='+z+';path=/;max-age=31536000;samesite=lax'; var t=document.getElementById('tz-field'); if(t) t.value=z; } }catch(e){}
+  document.querySelectorAll('[data-toggle-pass]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=document.getElementById(b.dataset.togglePass); if(!i) return;
+      var show=i.type==='password'; i.type=show?'text':'password'; b.classList.toggle('on',show);
+    });
+  });
+  var f=document.querySelector('form.auth-form');
+  if(f) f.addEventListener('submit',function(){
+    var s=f.querySelector('button.cta'); if(s){ s.classList.add('loading'); setTimeout(function(){s.disabled=true;},0); }
+  });
+  var p=document.getElementById('id_password1'), m=document.getElementById('strength');
+  if(p&&m){ var labels=m.dataset.labels.split('|'); p.addEventListener('input',function(){
+    var v=p.value,sc=0;
+    if(v.length>=8)sc++; if(/[A-Z]/.test(v)&&/[a-z]/.test(v))sc++; if(/\d/.test(v))sc++; if(/[^A-Za-z0-9]/.test(v))sc++;
+    m.dataset.s=v?sc:0; m.querySelector('em').textContent=v?labels[sc||1]:'';
+  }); }
+})();
+</script>
+{% endblock %}

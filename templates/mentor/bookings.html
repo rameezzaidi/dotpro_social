@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My sessions" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "mentor/_tabs.html" with tab="sessions" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="users" %}</span><div><h1>{% trans "My sessions" %}</h1></div></div>
+{% for b in rows %}<a class="card job-card" href="{{ b.get_absolute_url }}"><div class="job-main"><b class="job-title">{{ b.topic }}</b><div class="muted small">{% if b.mentor_id == user.id %}{% trans "Mentee" %}: {{ b.mentee.full_name }}{% else %}{% trans "Mentor" %}: {{ b.mentor.full_name }}{% endif %} · {{ b.when|date:"d M Y, H:i" }}</div></div><div class="job-side"><span class="chip">{{ b.get_status_display }}</span><span class="chip chip-ok">PKR {{ b.price|floatformat:"-2" }}</span></div></a>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No sessions yet." %}</p><a class="btn btn-primary btn-sm" href="{% url 'mentor:list' %}">{% trans "Find a mentor" %}</a></div>{% endfor %}
+{% endblock %}

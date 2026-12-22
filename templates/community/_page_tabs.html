@@ -1,0 +1,9 @@
+{% load i18n %}
+<div class="page-head"><span class="job-logo sm"><span>{{ c.initials }}</span></span><div><h1>{{ c.name }}</h1><p class="muted small">{% trans "Page manager" %}</p></div></div>
+<nav class="tabs">
+  <a href="{{ c.get_absolute_url }}">{% trans "View page" %}</a>
+  <a class="{% if tab == 'analytics' %}on{% endif %}" href="{% url 'community:page_analytics' c.slug %}">{% trans "Analytics" %}</a>
+  <a class="{% if tab == 'inbox' %}on{% endif %}" href="{% url 'community:page_inbox' c.slug %}">{% trans "Inbox" %}</a>
+  {% if c.owner_id == user.id %}<a class="{% if tab == 'admins' %}on{% endif %}" href="{% url 'community:page_admins' c.slug %}">{% trans "Admins" %}</a>{% endif %}
+  {% if c.owner_id == user.id %}<a href="{% url 'careers:company_edit' c.slug %}">{% trans "Edit page" %}</a>{% endif %}
+</nav>

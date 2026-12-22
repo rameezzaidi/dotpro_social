@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Collaborate" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="users" %}</span><div><h1>{% trans "Collaborate" %}</h1><p class="muted small">{% trans "Start a project or startup, find co-founders and teammates, and build together." %}</p></div>
+  <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'collab:new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Start a project" %}</a></div>
+<form class="filters card section" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search projects, roles, skills' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+{% if mine %}<h3 class="section-title">{% trans "My projects" %}</h3>{% for p in mine %}{% include "collab/_card.html" %}{% endfor %}{% endif %}
+<h3 class="section-title">{% trans "Open projects" %}</h3>
+{% for p in items %}{% include "collab/_card.html" %}{% empty %}<div class="card section center"><p class="muted">{% trans "No projects found." %}</p></div>{% endfor %}
+{% endblock %}

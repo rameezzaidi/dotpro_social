@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n richtext %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{{ p.user.get_absolute_url }}">{% include "partials/icon.html" with name="chevron" %}<span> {{ p.user.full_name }}</span></a>
+<article class="card showcase">
+  {% if p.cover %}<div class="sc-cover"><img src="{{ p.cover.url }}" alt="{{ p.title }}"></div>{% endif %}
+  <div class="section">
+    <div class="section-head"><h1 style="margin:0">{{ p.title }}</h1>
+      {% if is_me %}<a class="btn btn-outline btn-sm" href="{% url 'proof:item_edit' 'project' p.pk %}">{% include "partials/icon.html" with name="pencil" %} {% trans "Edit" %}</a>{% endif %}</div>
+    <p class="muted small">
+      {% if p.role %}<b>{{ p.role }}</b> · {% endif %}{% if p.client %}{% trans "for" %} {{ p.client }} · {% endif %}{% if p.completed %}{{ p.completed|date:"M Y" }} · {% endif %}
+      <a href="{{ p.user.get_absolute_url }}">{{ p.user.full_name }}</a>{% if p.user.is_verified %} ✓{% endif %}</p>
+    {% if p.skill_list %}<div class="chips tight">{% for s in p.skill_list %}<span class="chip">{{ s }}</span>{% endfor %}</div>{% endif %}
+    {% if p.description %}<div class="rich" style="margin-top:12px">{{ p.description|rich }}</div>{% endif %}
+    {% if p.url %}<p><a class="btn btn-primary btn-sm" href="{{ p.url }}" target="_blank" rel="noopener nofollow">{% include "partials/icon.html" with name="link" %} {% trans "Open project link" %}</a></p>{% endif %}
+    {% if images %}<div class="shot-grid big">{% for im in images %}<a class="shot" href="{{ im.image.url }}" target="_blank" rel="noopener" data-no-ajax><img src="{{ im.image.url }}" alt="" loading="lazy"></a>{% endfor %}</div>{% endif %}
+    {% if not is_me and p.user.freelance.available %}<p style="margin-top:14px"><span class="chip chip-ok">● {% trans "Available for freelance work" %}</span> <a class="btn btn-ghost btn-sm" href="{{ p.user.get_absolute_url }}">{% trans "View profile" %}</a></p>{% endif %}
+  </div>
+</article>
+{% if others %}<div class="card section"><h3>{% blocktrans with n=p.user.first_name %}More from {{ n }}{% endblocktrans %}</h3>
+  <div class="proj-grid">{% for o in others %}{% include "proof/_project_card.html" with p=o %}{% endfor %}</div></div>{% endif %}
+{% endblock %}

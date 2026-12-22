@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Skill tests" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{% trans "Prove your skills" %}</h1><p class="muted small">{% trans "Pass a test or a practical challenge to earn a verified badge on your profile." %}</p></div></div>
+<div class="tabs"><a class="active" href="{% url 'proof:assessments' %}">{% trans "Skill tests" %}</a><a href="{% url 'proof:challenges' %}">{% trans "Practical challenges" %}</a></div>
+{% if badges %}<div class="card section"><h3>{% trans "Your verified skills" %}</h3><div class="chips">{% for b in badges %}<span class="chip chip-ok">{% include "partials/icon.html" with name="shield" %} {{ b.name }} · {{ b.detail }}</span>{% endfor %}</div></div>{% endif %}
+<div class="grid-2">
+{% for a in items %}
+  <div class="card section test-card"><span class="kpi-ic">{% include "partials/icon.html" with name="award" %}</span>
+    <h3>{{ a.title }}</h3><p class="muted small">{{ a.description }}</p>
+    <div class="muted xs">{{ a.q_count }} {% trans "questions" %} · {{ a.minutes }} {% trans "min" %} · {% trans "pass mark" %} {{ a.pass_mark }}%</div>
+    {% if a.best %}<p class="small">{% trans "Best score" %}: <b>{{ a.best.score }}%</b> {% if a.best.passed %}<span class="chip chip-ok">{% trans "Verified" %}</span>{% endif %}</p>{% endif %}
+    <a class="btn {% if a.best.passed %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" href="{{ a.get_absolute_url }}">{% if a.best %}{% trans "Retake" %}{% else %}{% trans "Start test" %}{% endif %}</a></div>
+{% empty %}<div class="card section"><p class="muted">{% trans "No tests available yet." %}</p></div>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Blocked people" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="ban" %}</span><div><h1>{% trans "Blocked people" %}</h1><p class="muted small">{% trans "Blocked people cannot see your profile or posts, message you or connect with you, and you do not see theirs." %}</p></div></div>
+<div class="card section">
+{% for b in rows %}<div class="person">{% include "partials/avatar.html" with u=b.blocked size="md" %}<div class="person-info"><b>{{ b.blocked.full_name }}</b><div class="muted xs">{% trans "Blocked" %} {{ b.created|timesince }} {% trans "ago" %}</div></div>
+  <form method="post" action="{% url 'moderation:unblock' b.blocked_id %}">{% csrf_token %}<button class="btn btn-outline btn-sm" type="submit">{% trans "Unblock" %}</button></form></div>
+{% empty %}<p class="muted">{% trans "You have not blocked anyone." %}</p>{% endfor %}
+</div>
+{% endblock %}

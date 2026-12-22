@@ -1,0 +1,7 @@
+{% load i18n %}
+<nav class="hire-tabs">
+  <a href="{% url 'blue:jobs' %}" class="{% if tab == 'jobs' %}on{% endif %}">{% trans "Jobs" %}</a>
+  <a href="{% url 'blue:workers' %}" class="{% if tab == 'workers' %}on{% endif %}">{% trans "Find workers" %}</a>
+  <a href="{% url 'blue:post' %}" class="{% if tab == 'post' %}on{% endif %}">{% trans "Post a job" %}</a>
+  <a href="{% url 'blue:me' %}" class="{% if tab == 'me' %}on{% endif %}">{% trans "My work profile" %}</a>
+</nav>

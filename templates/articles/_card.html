@@ -1,0 +1,9 @@
+{% load i18n richtext %}<a class="art-card card" href="{{ a.get_absolute_url }}">
+  <div class="art-cover{% if not a.cover %} none{% endif %}">{% if a.cover %}<img src="{{ a.cover.url }}" alt="" loading="lazy">{% else %}<span>{{ a.title|slice:":1"|upper }}</span>{% endif %}</div>
+  <div class="art-info">
+    <div class="art-by">{% include "partials/avatar.html" with u=a.author size="xs" %}<span>{{ a.author.full_name }}</span><span class="muted xs">· {{ a.published_at|date:"d M Y" }}</span></div>
+    <h3>{{ a.title }}</h3>
+    {% if a.subtitle %}<p class="muted small">{{ a.subtitle|truncatechars:130 }}</p>{% endif %}
+    <div class="art-meta muted xs"><span>{% blocktrans with n=a.reading_minutes %}{{ n }} min read{% endblocktrans %}</span><span>· {{ a.views }} {% trans "views" %}</span>{% if a.like_n %}<span>· {{ a.like_n }} {% trans "likes" %}</span>{% endif %}</div>
+  </div>
+</a>

@@ -1,0 +1,9 @@
+{% load i18n %}<button type="button" class="btn btn-ghost btn-sm js-poll-toggle">{% include "partials/icon.html" with name="chart" %} {% trans "Poll" %}</button>
+<div class="poll-box" hidden>
+  <p class="muted xs">{% trans "Your post text is the question. Add 2 to 6 options." %}</p>
+  <input type="text" name="poll_option" maxlength="80" placeholder="{% trans 'Option 1' %}" disabled>
+  <input type="text" name="poll_option" maxlength="80" placeholder="{% trans 'Option 2' %}" disabled>
+  <input type="text" name="poll_option" maxlength="80" placeholder="{% trans 'Option 3 (optional)' %}" disabled>
+  <input type="text" name="poll_option" maxlength="80" placeholder="{% trans 'Option 4 (optional)' %}" disabled>
+  <label class="field-inline">{% trans "Poll length" %} <select name="poll_days" disabled><option value="1">1 {% trans "day" %}</option><option value="3" selected>3 {% trans "days" %}</option><option value="7">7 {% trans "days" %}</option><option value="14">14 {% trans "days" %}</option></select></label>
+</div>

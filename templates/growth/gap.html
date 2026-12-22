@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Career Gap Detector" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'growth:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Growth tools" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="target" %}</span><div><h1>{% trans "Career Gap Detector" %}</h1><p class="muted small">{% trans "Tell us the job you want. We compare it with your skills and show what to learn." %}</p></div></div>
+<form class="card section" method="post">{% csrf_token %}
+  <label class="field"><span>{% trans "Desired job" %}</span><input type="text" name="target" maxlength="160" value="{{ target }}" placeholder="{% trans 'e.g. Python Developer, Data Analyst, Digital Marketer' %}"></label>
+  <label class="field"><span>{% trans "Or pick an open job" %}</span><select name="job"><option value="">—</option>{% for j in jobs %}<option value="{{ j.pk }}">{{ j.title }}</option>{% endfor %}</select></label>
+  {% if error %}<p class="bad-text">{{ error }}</p>{% endif %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% include "partials/icon.html" with name="sparkle" %} {% trans "Find my skill gaps" %}</button></div>
+</form>
+{% if reports %}<h3 class="section-title">{% trans "Previous reports" %}</h3>{% for r in reports %}<a class="card section row-link" href="{% url 'growth:gap_detail' r.pk %}"><b>{{ r.target }}</b> <span class="match">{{ r.percent }}%</span> <span class="muted xs">{{ r.created|timesince }}</span></a>{% endfor %}{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Edit profile" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="pencil" %}</span><div><h1>{% trans "Edit profile" %}</h1><p class="muted small">{% trans "Keep your professional details up to date." %}</p></div></div>
+<form class="card section" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors.0 }}</div>{% endif %}
+  <div class="grid-2">
+    <div><label>{{ form.first_name.label }} {{ form.first_name }}</label>{% for e in form.first_name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+    <div><label>{{ form.last_name.label }} {{ form.last_name }}</label>{% for e in form.last_name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+  </div>
+  <label>{{ form.headline.label }} {{ form.headline }}</label>{% for e in form.headline.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <label>{{ form.location.label }} {{ form.location }}</label>{% for e in form.location.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <label>{{ form.about.label }} {{ form.about }}</label>{% for e in form.about.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <label>{{ form.website.label }} {{ form.website }}</label>{% for e in form.website.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <div class="grid-2">
+    <div><label>{{ form.avatar.label }} {{ form.avatar }}</label>{% for e in form.avatar.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+    <div><label>{{ form.banner.label }} {{ form.banner }}</label>{% for e in form.banner.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+  </div>
+  <label class="check">{{ form.open_to_work }} {{ form.open_to_work.label }}</label>
+  <div class="form-actions">
+    <a class="btn btn-ghost" href="{{ user.get_absolute_url }}">{% trans "Cancel" %}</a>
+    <button class="btn btn-primary" type="submit">{% trans "Save" %}</button>
+  </div>
+</form>
+{% endblock %}

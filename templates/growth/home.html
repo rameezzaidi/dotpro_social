@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Growth tools" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="target" %}</span><div><h1>{% trans "Growth tools" %}</h1><p class="muted small">{% if api %}{% trans "Powered by AI." %}{% else %}{% trans "Built-in smart mode. Add a free GROQ or Gemini key for even smarter answers." %}{% endif %}</p></div></div>
+<div class="grid-2">
+  <a class="card section test-card" href="{% url 'growth:people' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="network" %}</span><h3>{% trans "Smart connections" %}</h3><p class="muted small">{% trans "People relevant to your skills, goals, company and hiring, with the reason for each." %}</p></a>
+  <a class="card section test-card" href="{% url 'growth:interview' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="message" %}</span><h3>{% trans "AI Interview Simulator" %}</h3><p class="muted small">{% trans "Practise a mock interview and get scored on communication, technical answers and problem solving." %}{% if interview %} <b>{% trans "Last score" %}: {{ interview.overall }}/100</b>{% endif %}</p></a>
+  <a class="card section test-card" href="{% url 'growth:gap' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="target" %}</span><h3>{% trans "Career Gap Detector" %}</h3><p class="muted small">{% trans "See which skills you are missing for your dream job and what to learn." %}{% if gap %} <b>{{ gap.target }}: {{ gap.percent }}%</b>{% endif %}</p></a>
+  <a class="card section test-card" href="{% url 'growth:github_account' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="shield" %}</span><h3>{% trans "Connect your GitHub account" %}</h3><p class="muted small">{% trans "Prove it is your account and show your repositories, stars and languages on your profile." %}</p></a>
+  <a class="card section test-card" href="{% url 'growth:github' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="briefcase" %}</span><h3>{% trans "Import from GitHub" %}</h3><p class="muted small">{% trans "Show real work: add your public repositories to your portfolio in one click." %}</p></a>
+  <a class="card section test-card" href="{% url 'growth:boosts' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="sparkle" %}</span><h3>{% trans "Free post boosts" %}</h3><p class="muted small">{% blocktrans with n=boosts_left t=boost_total %}{{ n }} of {{ t }} free boosts left this month.{% endblocktrans %}</p></a>
+  <a class="card section test-card" href="{% url 'growth:invite' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="send" %}</span><h3>{% trans "Invite on WhatsApp" %}</h3><p class="muted small">{% trans "Bring your colleagues and friends to ProNet with one tap." %}</p></a>
+</div>
+{% endblock %}

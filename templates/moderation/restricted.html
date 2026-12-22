@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Account standing" %}{% endblock %}
+{% block topbar %}{% if not user.restriction or user.restriction == "limit" %}{% include "partials/navbar.html" %}{% else %}
+<header class="topbar"><div class="topbar-inner"><span class="brand"><span class="brand-mark">P</span><span class="brand-name">Pro<b>Net</b></span></span>
+<nav class="topnav"><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% include "partials/icon.html" with name="logout" %} {% trans "Sign out" %}</button></form></nav></div></header>{% endif %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% if top %}
+<div class="card section standing {{ top.kind }}">
+  <span class="ph-ic big">{% if top.kind == "ban" %}{% include "partials/icon.html" with name="ban" %}{% else %}{% include "partials/icon.html" with name="lock" %}{% endif %}</span>
+  <div>
+    <h1>{% if top.kind == "ban" %}{% trans "Your account was permanently closed" %}{% elif top.kind == "suspend" %}{% trans "Your account is suspended" %}{% else %}{% trans "Your account is in read-only mode" %}{% endif %}</h1>
+    <p class="muted">{% if top.ends %}{% blocktrans with d=top.ends|date:"DATETIME_FORMAT" t=top.ends|timeuntil %}Until {{ d }} ({{ t }} left). It reopens automatically.{% endblocktrans %}{% else %}{% trans "This decision has no end date unless an appeal is accepted." %}{% endif %}</p>
+  </div>
+</div>
+{% else %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{% trans "Account standing" %}</h1><p class="muted small">{% if sanctions %}{% trans "Your account is open. Below is your moderation record." %}{% else %}{% trans "Your account is in good standing. Nothing to show." %}{% endif %}</p></div></div>
+{% endif %}
+
+{% for s in sanctions %}
+<div class="card section sanction {{ s.status }}">
+  <div class="s-head"><span class="chip {% if s.status == 'active' %}warn{% endif %}">{{ s.get_kind_display }}</span> <span class="chip">{{ s.get_rule_display }}</span>
+    <span class="muted xs">{{ s.starts|date:"DATETIME_FORMAT" }} · {{ s.get_status_display }}</span></div>
+  <p><b>{% trans "Reason" %}:</b> {{ s.reason }}</p>
+  {% if s.status == "lifted" and s.lift_reason %}<p class="muted small">{% trans "Lifted" %}: {{ s.lift_reason }}</p>{% endif %}
+
+  {% for a in s.appeal_list %}
+  <div class="appeal-row {{ a.status }}"><b>{% trans "Your appeal" %}</b> · {{ a.get_status_display }} <span class="muted xs">{{ a.created|date:"DATETIME_FORMAT" }}</span>
+    <div class="small">{{ a.message|linebreaksbr }}</div>
+    {% if a.reviewer_note %}<div class="small"><b>{% trans "Moderator reply" %}:</b> {{ a.reviewer_note }}</div>{% endif %}</div>
+  {% endfor %}
+
+  {% if s.status == "active" %}
+    {% if not s.block_reason %}
+    <form method="post" action="{% url 'moderation:appeal_create' s.pk %}" enctype="multipart/form-data" class="appeal-form">{% csrf_token %}
+      <h3>{% if s.kind == "ban" or s.kind == "suspend" %}{% trans "Claim your account back" %}{% else %}{% trans "Appeal this decision" %}{% endif %}</h3>
+      <p class="muted small">{% trans "A different moderator than the one who decided will read this. Be specific: what happened, and why the decision is wrong." %}</p>
+      <textarea name="message" rows="4" maxlength="1500" required minlength="20" placeholder="{% trans 'Explain what happened...' %}"></textarea>
+      <label class="small">{% trans "Evidence image (optional, JPG/PNG/WebP, max 5 MB)" %} <input type="file" name="evidence" accept="image/jpeg,image/png,image/webp"></label>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Send appeal" %}</button></div>
+    </form>
+    {% else %}<p class="muted small">{% include "partials/icon.html" with name="clock" %} {{ s.block_reason }}</p>{% endif %}
+  {% endif %}
+</div>
+{% endfor %}
+
+<div class="card section"><h3>{% trans "How decisions work" %}</h3>
+<ul class="how">
+  <li>{% trans "Every decision shows the rule that was broken and the reason." %}</li>
+  <li>{% trans "Temporary decisions end by themselves. Your account reopens automatically." %}</li>
+  <li>{% trans "Appeals are read by a second moderator, never the one who decided." %}</li>
+  <li>{% trans "You get up to two appeals per decision." %}</li>
+</ul>
+{% if user.restriction == "suspend" or user.restriction == "ban" %}<form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Sign out" %}</button></form>{% endif %}
+</div>
+{% endblock %}

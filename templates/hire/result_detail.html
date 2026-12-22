@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ r.position }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" %}
+<div class="card section"><div class="gap-head"><div><h1>{{ r.position }}</h1><p class="muted small">{{ r.employer.full_name }} → {{ r.candidate.full_name }} · PKR {{ r.monthly_salary }}/{% trans "month" %}</p></div><span class="chip">{{ r.get_status_display }}</span></div>
+  <p>{% trans "Success fee" %}: <b>PKR {{ r.fee|floatformat:"-2" }}</b> · {% trans "counted after" %} {{ r.hold_days }} {% trans "days" %}{% if r.due and r.status == "held" %} · {% trans "due" %} {{ r.due|date:"d M Y" }}{% endif %}</p>
+  {% if r.note %}<p class="muted small">{{ r.note }}</p>{% endif %}
+</div>
+{% if r.status == "offered" and not is_employer %}
+<div class="card section"><p>{% trans "Confirm only if you have actually joined this employer. The employer's fee is locked in escrow when you confirm; it does not cost you anything." %}</p>
+  <form method="post" action="{% url 'hire:result_action' r.pk 'accept' %}" style="display:inline">{% csrf_token %}<button class="btn btn-primary" type="submit">{% trans "I joined" %}</button></form>
+  <form method="post" action="{% url 'hire:result_action' r.pk 'decline' %}" style="display:inline">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Decline" %}</button></form></div>
+{% elif r.status == "held" %}
+  {% if is_employer %}<form class="card section" method="post" action="{% url 'hire:result_action' r.pk 'report' %}">{% csrf_token %}<h3>{% trans "Did the candidate leave early?" %}</h3><input type="text" name="note" maxlength="500" placeholder="{% trans 'What happened?' %}"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Report: candidate left" %}</button></form>
+  {% else %}<form class="card section" method="post" action="{% url 'hire:result_action' r.pk 'left' %}">{% csrf_token %}<h3>{% trans "Left this job?" %}</h3><button class="btn btn-ghost btn-sm" type="submit">{% trans "I left: refund the employer" %}</button></form>{% endif %}
+{% elif r.status == "left_reported" and not is_employer %}
+<div class="card section"><p>{% trans "The employer says you left. If that is wrong, dispute it within 3 days. Otherwise the fee is refunded to them." %}</p>
+  <form method="post" action="{% url 'hire:result_action' r.pk 'contest' %}">{% csrf_token %}<input type="text" name="reason" maxlength="500" required placeholder="{% trans 'Why this is wrong' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "I still work here: dispute" %}</button></form>
+  <form method="post" action="{% url 'hire:result_action' r.pk 'left' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Correct, I left" %}</button></form></div>
+{% endif %}
+{% endblock %}

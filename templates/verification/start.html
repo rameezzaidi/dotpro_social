@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Verify your identity" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="v-progress"><span class="on">1 · {% trans "Document" %}</span><span>2 · {% trans "Face video" %}</span><span>3 · {% trans "Review" %}</span></div>
+<form class="card section" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  <h3>{% trans "Choose one document" %}</h3>
+  {% for e in form.non_field_errors %}<div class="alert error">{{ e }}</div>{% endfor %}
+  <div class="doc-grid">
+    {% for radio in form.doc_type %}
+    <label class="doc-opt">{{ radio.tag }}<span><b>{{ radio.choice_label }}</b></span></label>
+    {% endfor %}
+  </div>
+  {% for e in form.doc_type.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <label for="id_id_number">{% trans "Document number" %}</label>
+  {{ form.id_number }}
+  <div class="muted xs">{% trans "CNIC: 13 digits. Passport and licence: letters and digits only." %}</div>
+  {% for e in form.id_number.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <label for="id_document">{% trans "Photo of the document (front side)" %}</label>
+  {{ form.document }}
+  <div class="muted xs">{% trans "All four corners visible, text readable, no glare. JPG, PNG or WebP, up to 8 MB." %}</div>
+  {% for e in form.document.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <div class="v-note">{% include "partials/icon.html" with name="lock" %}<span>{% trans "Your document is stored privately and only verification reviewers can see it. We keep only a one-way fingerprint of the number to stop it being used twice, and we delete the files after the decision." %}</span></div>
+  <div class="form-actions"><a class="btn btn-ghost" href="{% url 'verification:status' %}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Continue to face video" %}</button></div>
+</form>
+{% endblock %}

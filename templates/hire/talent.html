@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Verified Talent" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" with tab="talent" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="verified" %}</span><div><h1>{% trans "Verified Talent" %}</h1><p class="muted small">{% trans "Professionals who passed live, timed skill tests. Unlock a profile to see their email and WhatsApp." %}</p></div><a class="btn btn-ghost btn-sm" style="margin-inline-start:auto" href="{% url 'hire:talent_me' %}">{% trans "Get listed" %}</a></div>
+<form class="filters card section" method="get">
+  <select name="skill"><option value="">{% trans "Any skill" %}</option>{% for s in skills %}<option value="{{ s }}" {% if s == skill %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <input type="number" name="min" min="0" max="100" value="{{ min }}" placeholder="{% trans 'Min score %' %}">
+  <input type="search" name="city" value="{{ city }}" placeholder="{% trans 'City or country' %}" data-suggest="city" data-part="first" autocomplete="off">
+  <select name="avail"><option value="">{% trans "Any availability" %}</option><option value="fulltime" {% if avail == "fulltime" %}selected{% endif %}>{% trans "Full-time" %}</option><option value="contract" {% if avail == "contract" %}selected{% endif %}>{% trans "Contract / freelance" %}</option></select>
+  <button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+<p class="muted xs">{% blocktrans with p=price b=wallet.balance %}Unlocking one profile costs PKR {{ p }}. Your wallet: {{ b }}.{% endblocktrans %} <a href="{% url 'creator:hub' %}">{% trans "Add funds" %}</a></p>
+{% for r in rows %}<div class="card job-card talent"><div class="job-logo">{% include "partials/avatar.html" with u=r.u size="md" %}</div>
+  <div class="job-main"><a class="job-title" href="{{ r.u.get_absolute_url }}">{{ r.u.full_name }}{% if r.u.is_verified %} ✓{% endif %}</a><div class="muted small">{{ r.u.headline }}{% if r.u.location %} · {{ r.u.location }}{% endif %}</div>
+    <div class="chips tight">{% for skill, score in r.tests %}<span class="chip chip-ok">{{ skill }} · {{ score }}%</span>{% endfor %}<span class="chip">{{ r.u.talent.get_availability_display }}</span></div>
+    {% if r.u.talent.note %}<div class="muted small">“{{ r.u.talent.note }}”</div>{% endif %}</div>
+  <div class="job-side">{% if r.unlocked %}<a class="btn btn-outline btn-sm" href="{% url 'hire:talent_contact' r.u.pk %}">{% trans "View contact" %}</a>{% else %}<form method="post" action="{% url 'hire:talent_unlock' r.u.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Unlock contact" %}</button></form>{% endif %}</div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No verified talent matches these filters yet." %}</p></div>{% endfor %}
+{% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?page={{ page.previous_page_number }}&skill={{ skill }}&min={{ min }}&city={{ city }}&avail={{ avail }}">‹</a>{% endif %}<span class="muted small">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?page={{ page.next_page_number }}&skill={{ skill }}&min={{ min }}&city={{ city }}&avail={{ avail }}">›</a>{% endif %}</div>{% endif %}
+{% endblock %}

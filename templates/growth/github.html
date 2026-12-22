@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Import from GitHub" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'growth:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Growth tools" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "Import from GitHub" %}</h1><p class="muted small">{% trans "Show real work, not just a CV. Enter your GitHub username or a repository link, then choose what to add to your portfolio. Only public data is read." %}</p></div></div>
+<form class="card section" method="post">{% csrf_token %}<input type="hidden" name="action" value="lookup">
+  <label class="field"><span>{% trans "GitHub username or repository link" %}</span><input type="text" name="q" value="{{ q }}" maxlength="200" placeholder="octocat  or  github.com/octocat/hello-world"></label>
+  {% if error %}<p class="bad-text">{{ error }}</p>{% endif %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Find repositories" %}</button></div>
+</form>
+{% if repos %}
+<form class="card section" method="post">{% csrf_token %}<input type="hidden" name="action" value="import">
+  <h3>{% blocktrans with o=owner %}Repositories of {{ o }}{% endblocktrans %}</h3>
+  {% for r in repos %}<label class="repo-row"><input type="checkbox" name="repo" value="{{ r.full_name }}" {% if repos|length == 1 %}checked{% endif %}><span><b>{{ r.title }}</b> <span class="muted xs">{{ r.language }}{% if r.stars %} · ★ {{ r.stars }}{% endif %}</span><br><small class="muted">{{ r.description|truncatechars:140 }}</small></span></label>{% endfor %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Add selected to my portfolio" %}</button></div>
+</form>{% endif %}
+{% endblock %}

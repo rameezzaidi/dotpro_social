@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Page inbox" %} · {{ c.name }}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+{% include "community/_page_tabs.html" with tab="inbox" %}
+<div class="pm-layout">
+  <aside class="card pm-list">
+    <div class="pm-list-head"><b>{% trans "Messages" %}</b>{% if unread %}<span class="count-pill">{{ unread }}</span>{% endif %}</div>
+    {% for t in threads %}
+    <a class="pm-item {% if current and current.pk == t.pk %}active{% endif %}{% if t.admin_unread %} unread{% endif %}" href="{% url 'community:page_inbox_thread' c.slug t.pk %}">
+      {% include "partials/avatar.html" with u=t.user size="sm" %}<div><b>{{ t.user.full_name }}</b><div class="muted xs">{{ t.updated|timesince }} {% trans "ago" %}</div></div></a>
+    {% empty %}<p class="muted small" style="padding:14px">{% trans "No messages yet. When someone messages your page, it appears here." %}</p>{% endfor %}
+  </aside>
+  <section class="card pm-wrap">
+    {% if current %}
+    <div class="pm-head">{% include "partials/avatar.html" with u=current.user size="md" %}<div><a class="person-name" href="{{ current.user.get_absolute_url }}">{{ current.user.full_name }}</a><div class="muted xs">{{ current.user.headline }}</div></div></div>
+    <div class="pm-body">
+      {% for m in msgs %}
+      <div class="pm-msg {% if m.from_page %}mine{% else %}from-page{% endif %}"><div class="pm-bubble">{{ m.body|linebreaksbr }}</div><div class="muted xs">{% if m.from_page %}{{ m.sender.full_name }} {% trans "as" %} {{ c.name }} · {% endif %}{{ m.created|timesince }} {% trans "ago" %}</div></div>
+      {% endfor %}
+    </div>
+    <form method="post" class="pm-form">{% csrf_token %}{{ form.body }}<button class="btn btn-primary btn-sm" type="submit">{% include "partials/icon.html" with name="send" %} {% blocktrans with n=c.name %}Reply as {{ n }}{% endblocktrans %}</button></form>
+    {% else %}<div class="center muted" style="padding:60px 20px">{% include "partials/icon.html" with name="message" %}<p>{% trans "Select a conversation." %}</p></div>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+from django.urls import path
+
+from . import views
+
+app_name = "feed"
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("posts/create/", views.post_create, name="post_create"),
+    path("posts/<int:pk>/", views.post_detail, name="post_detail"),
+    path("posts/<int:pk>/delete/", views.post_delete, name="post_delete"),
+    path("posts/<int:pk>/like/", views.like_toggle, name="like"),
+    path("posts/<int:pk>/repost/", views.repost, name="repost"),
+    path("posts/<int:pk>/vote/", views.poll_vote, name="poll_vote"),
+    path("posts/<int:pk>/likes/", views.post_likes, name="likes"),
+    path("posts/<int:pk>/analytics/", views.post_analytics, name="post_analytics"),
+    path("reels/", views.reels, name="reels"),
+    path("reels/new/", views.reel_create, name="reel_new"),
+    path("media/<int:pk>/view/", views.media_view, name="media_view"),
+    path("tags/<str:tag>/", views.tag_detail, name="tag"),
+    path("mentions/", views.mention_lookup, name="mentions"),
+    path("analytics/", views.analytics, name="analytics"),
+    path("posts/<int:pk>/comment/", views.comment_add, name="comment"),
+    path("comments/<int:pk>/delete/", views.comment_delete, name="comment_delete"),
+]

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Invite on WhatsApp" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'growth:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Growth tools" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="send" %}</span><div><h1>{% trans "Invite on WhatsApp" %}</h1><p class="muted small">{% trans "Opens WhatsApp with a ready message. Pick any contact or group and press send." %}</p></div></div>
+<div class="card section"><p class="prewrap">{{ text }}</p><div class="form-actions" style="justify-content:flex-start"><a class="btn btn-wa" href="{{ wa }}" target="_blank" rel="noopener">{% include "partials/icon.html" with name="send" %} {% trans "Share on WhatsApp" %}</a></div></div>
+{% endblock %}

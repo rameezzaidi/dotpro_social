@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'proof:challenges' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "All challenges" %}</span></a>
+<div class="card section"><h1>{{ c.title }}</h1><div class="muted small">{% trans "By" %} <a href="{{ c.creator.get_absolute_url }}">{{ c.creator.full_name }}</a> · <span class="chip">{{ c.skill_name }}</span>{% if c.reward %} <span class="chip chip-ok">{{ c.reward }}</span>{% endif %}</div>
+  <div class="rich">{{ c.brief|rich }}</div></div>
+{% if sub %}<div class="card section"><h3>{% trans "Your submission" %}</h3><span class="chip {% if sub.status == 'approved' %}chip-ok{% endif %}">{{ sub.get_status_display }}</span> <a class="small" href="{{ sub.link }}" rel="noopener nofollow" target="_blank">{{ sub.link }}</a>{% if sub.feedback %}<p class="small muted-dark prewrap">{{ sub.feedback }}</p>{% endif %}</div>
+{% elif form %}<form class="card section" method="post">{% csrf_token %}<h3>{% trans "Submit your work" %}</h3>{% include "partials/form_fields.html" %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Submit" %}</button></div></form>{% endif %}
+{% if mine %}<h3 class="section-title">{% trans "Submissions" %} ({{ subs|length }})</h3>
+{% for s in subs %}<div class="card section"><div class="section-head"><div><a class="person-name" href="{{ s.user.get_absolute_url }}">{{ s.user.full_name }}</a> <span class="chip">{{ s.get_status_display }}</span></div><a class="small" href="{{ s.link }}" rel="noopener nofollow" target="_blank">{% trans "Open work" %}</a></div>
+  {% if s.notes %}<div class="small rich muted-dark">{{ s.notes|rich }}</div>{% endif %}
+  <form class="inline-form" method="post" action="{% url 'proof:review' s.pk %}">{% csrf_token %}<input type="text" name="feedback" value="{{ s.feedback }}" placeholder="{% trans 'Feedback (optional)' %}"><button class="btn btn-primary btn-sm" name="status" value="approved" type="submit">{% trans "Approve" %}</button><button class="btn btn-ghost btn-sm" name="status" value="needs_work" type="submit">{% trans "Needs work" %}</button></form></div>
+{% empty %}<div class="card section"><p class="muted">{% trans "No submissions yet." %}</p></div>{% endfor %}{% endif %}
+{% endblock %}

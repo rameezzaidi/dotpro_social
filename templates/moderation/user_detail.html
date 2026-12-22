@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ u.full_name }}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'moderation:user_list' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to members" %}</span></a>
+<div class="page-head">{% include "partials/avatar.html" with u=u size="lg" %}<div><h1><a href="{{ u.get_absolute_url }}">{{ u.full_name }}</a>{% include "partials/vbadge.html" with u=u %}</h1><p class="muted small">{{ u.email }} · {% if u.restriction %}<b>{{ u.get_restriction_label }}</b>{% else %}{% trans "In good standing" %}{% endif %} · {% blocktrans with n=blocked_by %}blocked by {{ n }} member(s){% endblocktrans %}</p></div></div>
+<div class="grid-2 top">
+  <div>
+    <div class="card section"><h3>{% trans "Decisions" %}</h3>
+    {% for s in sanctions %}<div class="sanction-row"><span class="chip {% if s.status == 'active' %}warn{% endif %}">{{ s.get_kind_display }}</span> <b>{{ s.get_rule_display }}</b> <span class="muted xs">{{ s.starts|date:"d M Y H:i" }}{% if s.ends %} → {{ s.ends|date:"d M Y H:i" }}{% endif %} · {{ s.get_status_display }}</span>
+      <div class="small">{{ s.reason }}</div>{% if s.internal_note %}<div class="muted xs">{% trans "Note" %}: {{ s.internal_note }}</div>{% endif %}
+      {% for a in s.appeals.all %}<div class="muted xs"><a href="{{ a.get_absolute_url }}">{% trans "Appeal" %}: {{ a.get_status_display }}</a></div>{% endfor %}
+      {% if s.status == "active" and s.kind != "warning" or s.status == "active" and not s.acknowledged and s.kind == "warning" %}
+      <form method="post" action="{% url 'moderation:sanction_lift' s.pk %}" class="inline-lift">{% csrf_token %}<input type="text" name="reason" placeholder="{% trans 'Why lift it?' %}" maxlength="300"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Lift" %}</button></form>{% endif %}
+    </div>{% empty %}<p class="muted">{% trans "No decisions yet." %}</p>{% endfor %}</div>
+    <div class="card section"><h3>{% trans "Reports about this member" %}</h3>
+    {% for r in reports %}<a class="log-row" style="display:block;color:inherit" href="{{ r.get_absolute_url }}"><span class="chip">{{ r.get_reason_display }}</span> <span class="muted xs">{{ r.reporter.full_name }} · {{ r.get_status_display }} · {{ r.created|timesince }} {% trans "ago" %}</span></a>{% empty %}<p class="muted">{% trans "None." %}</p>{% endfor %}</div>
+  </div>
+  <div class="card section"><h3>{% trans "Apply a decision" %}</h3>
+    {% if protected %}<p class="muted">{% trans "Staff accounts cannot be sanctioned here." %}</p>{% else %}
+    {% url 'moderation:user_sanction' u.pk as du %}
+    {% include "moderation/_decision_form.html" with action_url=du default_rule="other" show_dismiss=False can_remove=False %}{% endif %}
+  </div>
+</div>
+{% endblock %}

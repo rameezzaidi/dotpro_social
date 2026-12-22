@@ -1,0 +1,29 @@
+{% load i18n %}
+<dialog id="share-dialog" class="dlg" data-targets-url="{% url 'chat:share_targets' %}">
+  <div class="dlg-head"><h3>{% trans "Share post" %}</h3><button type="button" class="icon-btn" data-close title="{% trans 'Close' %}">{% include "partials/icon.html" with name="x" %}</button></div>
+  <div class="share-preview"><b id="share-author"></b><span id="share-excerpt" class="muted small"></span></div>
+  <div class="seg" role="tablist">
+    <button type="button" class="on" data-pane="repost">{% include "partials/icon.html" with name="repeat" %} {% trans "Repost" %}</button>
+    <button type="button" data-pane="send">{% include "partials/icon.html" with name="send" %} {% trans "Send in message" %}</button>
+    <button type="button" data-pane="whatsapp">{% include "partials/icon.html" with name="send" %} WhatsApp</button>
+    <button type="button" data-pane="copy">{% include "partials/icon.html" with name="copy" %} {% trans "Copy link" %}</button>
+  </div>
+  <form id="pane-repost" class="pane" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <p class="muted small" id="share-own-note" hidden>{% trans "You cannot repost your own post." %}</p>
+    <textarea name="body" rows="3" maxlength="3000" placeholder="{% trans 'Add your thoughts (optional)...' %}"></textarea>
+    <div class="dlg-actions"><button class="btn btn-primary" type="submit" id="share-repost-btn">{% include "partials/icon.html" with name="repeat" %} {% trans "Repost to my feed" %}</button></div>
+  </form>
+  <form id="pane-send" class="pane" method="post" hidden>{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <input type="search" id="share-filter" placeholder="{% trans 'Search your connections...' %}" autocomplete="off">
+    <div class="targets" id="share-targets"><p class="muted small">{% trans "Loading..." %}</p></div>
+    <input type="text" name="note" maxlength="500" placeholder="{% trans 'Add a message (optional)...' %}">
+    <div class="dlg-actions"><button class="btn btn-primary" type="submit">{% include "partials/icon.html" with name="send" %} {% trans "Send" %}</button></div>
+  </form>
+  <div id="pane-whatsapp" class="pane" hidden>
+    <p class="muted small">{% trans "Opens WhatsApp with this post's link ready to send to any contact or group." %}</p>
+    <div class="dlg-actions"><a class="btn btn-primary wa-btn" id="share-wa" target="_blank" rel="noopener" href="https://wa.me/">{% trans "Share on WhatsApp" %}</a></div>
+  </div>
+  <div id="pane-copy" class="pane" hidden>
+    <div class="copy-row"><input type="text" id="share-link" readonly><button type="button" class="btn btn-primary" id="share-copy-btn" data-done="{% trans 'Copied!' %}" data-label="{% trans 'Copy' %}">{% trans "Copy" %}</button></div>
+  </div>
+</dialog>

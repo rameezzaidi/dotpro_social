@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{% trans "Post analytics" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'feed:analytics' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "All analytics" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="chart" %}</span><div><h1>{% trans "Post analytics" %}</h1><p class="muted small">{{ post.created|date:"DATETIME_FORMAT" }}</p></div></div>
+<div class="card section">
+  <div class="embed-plain">{% if post.is_repost %}<span class="muted">↻ </span>{% endif %}{{ post.body|plain|default:_("(photo)")|truncatechars:240 }}</div>
+  <a class="small" href="{{ post.get_absolute_url }}">{% trans "Open post" %}</a>
+</div>
+<div class="card section">{% include "feed/_metrics.html" %}</div>
+<div class="card section">
+  <h3>{% trans "Impressions per day" %}</h3>
+  <p class="muted xs">{% trans "Last 14 days" %}</p>
+  {% include "feed/_bars.html" %}
+</div>
+<div class="card section">
+  <div class="section-head"><h3>{% trans "Recent likes" %}</h3><a class="small" href="{% url 'feed:likes' post.pk %}">{% trans "See all" %}</a></div>
+  {% for l in likers %}
+  <div class="person compact"><a href="{{ l.user.get_absolute_url }}">{% include "partials/avatar.html" with u=l.user size="md" %}</a>
+    <div class="person-info"><a class="person-name" href="{{ l.user.get_absolute_url }}">{{ l.user.full_name }}</a><div class="muted xs">{{ l.user.headline|default:_("ProNet member")|truncatechars:60 }}</div></div>
+    <span class="muted xs">{% blocktrans with t=l.created|timesince %}{{ t }} ago{% endblocktrans %}</span></div>
+  {% empty %}<p class="muted small">{% trans "No likes yet." %}</p>{% endfor %}
+</div>
+{% endblock %}

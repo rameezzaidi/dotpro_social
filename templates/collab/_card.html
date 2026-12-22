@@ -1,0 +1,5 @@
+{% load i18n %}
+<div class="card job-card"><div class="job-logo"><span>{{ p.title|slice:":2"|upper }}</span></div>
+  <div class="job-main"><a class="job-title" href="{{ p.get_absolute_url }}">{{ p.title }}</a><div class="muted small">{{ p.pitch }}</div>
+    <div class="skill-row">{% for r in p.roles %}<span class="sk">{{ r }}</span>{% endfor %}</div></div>
+  <div class="job-side"><span class="chip">{{ p.get_stage_display }}</span>{% if p.is_open %}<span class="chip chip-ok">{% trans "Open" %}</span>{% endif %}<span class="muted xs">{{ p.owner.full_name }}</span></div></div>

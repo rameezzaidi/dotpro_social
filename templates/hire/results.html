@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Pay-per-Result" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="verified" %}</span><div><h1>{% trans "Pay-per-Result Hiring" %}</h1><p class="muted small">{% blocktrans with p=pct %}Employers pay a {{ p }}% success fee only if the hire stays 30, 60 or 90 days. No ghost hires, no wasted fees.{% endblocktrans %}</p></div></div>
+{% for r in rows %}<a class="card job-card" href="{{ r.get_absolute_url }}"><div class="job-main"><b class="job-title">{{ r.position }}</b><div class="muted small">{% if r.employer_id == user.id %}{% trans "Candidate" %}: {{ r.candidate.full_name }}{% else %}{% trans "Employer" %}: {{ r.employer.full_name }}{% endif %} · {{ r.hold_days }} {% trans "days" %}</div></div><div class="job-side"><span class="chip">{{ r.get_status_display }}</span><span class="chip chip-ok">PKR {{ r.fee|floatformat:"-2" }}</span></div></a>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No Pay-per-Result hires yet. Open one of your jobs, pick an applicant and choose Hire: pay on result." %}</p><a class="btn btn-primary btn-sm" href="{% url 'careers:my_jobs' %}">{% trans "My jobs" %}</a></div>{% endfor %}
+{% endblock %}

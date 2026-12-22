@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Jobs" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "Jobs & projects" %}</h1><p class="muted small">{% trans "Find your next role, freelance project or client." %}</p></div>
+  <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'careers:job_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Post a job" %}</a></div>
+{% include "careers/_tabs.html" with tab="jobs" %}
+<form class="card section filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search title, skill or company...' %}">
+  <select name="kind"><option value="">{% trans "All types" %}</option>{% for k,l in kinds %}<option value="{{ k }}" {% if kind == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="workplace"><option value="">{% trans "Any workplace" %}</option>{% for k,l in workplaces %}<option value="{{ k }}" {% if workplace == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="sort"><option value="">{% trans "Newest" %}</option><option value="match" {% if sort == "match" %}selected{% endif %}>{% trans "Best match" %}</option></select>
+  <button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button>
+</form>
+{% for j in jobs %}{% include "careers/_job_card.html" %}{% empty %}<div class="card section center"><p class="muted">{% trans "No jobs found." %}</p></div>{% endfor %}
+{% include "partials/pager.html" %}
+{% endblock %}

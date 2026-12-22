@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{% trans "Applicants" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'careers:my_jobs' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "My postings" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="network" %}</span><div><h1>{{ job.title }}</h1><p class="muted small">{{ apps|length }} {% trans "applicants" %} · {% trans "sorted by skill match" %}</p></div></div>
+{% for a in apps %}
+<div class="card section">
+  <div class="person" style="border:0;padding:0">
+    <a href="{{ a.applicant.get_absolute_url }}">{% include "partials/avatar.html" with u=a.applicant size="lg" %}</a>
+    <div class="person-info"><a class="person-name" href="{{ a.applicant.get_absolute_url }}">{{ a.applicant.full_name }}</a><div class="muted small">{{ a.applicant.headline|default:_("ProNet member") }}</div>
+      {% if a.match is not None %}<div class="muted xs">{{ a.match }}% {% trans "match" %}{% if a.missing %} · {% trans "missing:" %} {{ a.missing|join:", " }}{% endif %}</div>{% endif %}</div>
+    {% if a.proposed_rate %}<span class="chip chip-ok">{{ job.currency }} {{ a.proposed_rate }}</span>{% endif %}
+  </div>
+  {% if a.cover_letter %}<div class="rich small muted-dark">{{ a.cover_letter|rich }}</div>{% endif %}
+  <form class="inline-form" method="post" action="{% url 'careers:application_status' a.pk %}">{% csrf_token %}
+    <select name="status">{% for k,l in statuses %}<option value="{{ k }}" {% if a.status == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <button class="btn btn-primary btn-sm" type="submit">{% trans "Update" %}</button>
+    <a class="btn btn-ghost btn-sm" href="{% url 'chat:thread' a.applicant.id %}">{% trans "Message" %}</a>
+    <a class="btn btn-outline btn-sm" href="{% url 'hire:result_new' a.pk %}" title="{% trans 'Pay the success fee only if the hire sticks' %}">{% trans "Hire: pay on result" %}</a></form>
+</div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No applicants yet." %}</p></div>{% endfor %}
+{% endblock %}

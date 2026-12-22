@@ -1,0 +1,14 @@
+{% load i18n %}{# expects post; uses post.media (prefetched) #}
+{% with items=post.media.all %}{% if items %}
+<div class="pm">
+  <div class="pm-grid n{{ post.media_images|length }}">{% for m in post.media_images %}<a href="{{ m.file.url }}" target="_blank" rel="noopener"><img src="{{ m.file.url }}" alt="{{ m.name }}" loading="lazy"></a>{% endfor %}</div>
+  {% for m in post.media_videos %}
+  <div class="pm-vwrap">
+    {% if m.status == "processing" %}<div class="pm-doc"><span class="pm-badge pm-vid">VID</span><div class="pm-meta"><b>{{ m.name }}</b><span class="muted xs">{% trans "Video is being processed. It will play here shortly." %}</span></div></div>
+    {% elif m.playable %}<video class="pm-video" controls preload="metadata" playsinline data-mid="{{ m.id }}" {% if m.poster %}poster="{{ m.poster.url }}"{% endif %} src="{{ m.file.url }}"></video>
+    <div class="pm-vmeta muted xs"><span data-views="{{ m.id }}">{{ m.view_count }}</span> {% trans "views" %}{% if m.duration_label %} · {{ m.duration_label }}{% endif %}{% if post.is_reel %} · <a href="{% url 'feed:reels' %}?start={{ post.pk }}">{% trans "Watch as reel" %}</a>{% endif %}</div>
+    {% else %}<div class="pm-doc"><span class="pm-badge pm-vid">{{ m.ext|upper }}</span><div class="pm-meta"><b>{{ m.name }}</b><span class="muted xs">{{ m.size_label }} · {% trans "This video format cannot be played in the browser. Download it to watch." %}</span></div><a class="btn btn-ghost btn-sm" href="{{ m.file.url }}" download="{{ m.name }}">{% trans "Download" %}</a></div>{% endif %}
+  </div>{% endfor %}
+  {% for m in post.media_docs %}<div class="pm-doc"><span class="pm-badge pm-{{ m.ext }}">{{ m.icon }}</span><div class="pm-meta"><b>{{ m.name }}</b><span class="muted xs">{{ m.size_label }}</span></div>
+    {% if m.ext == "pdf" %}<a class="btn btn-outline btn-sm" href="{{ m.file.url }}" target="_blank" rel="noopener">{% trans "View" %}</a>{% endif %}<a class="btn btn-ghost btn-sm" href="{{ m.file.url }}" download="{{ m.name }}">{% trans "Download" %}</a></div>{% endfor %}
+</div>{% endif %}{% endwith %}

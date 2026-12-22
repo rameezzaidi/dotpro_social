@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "AI Interview Simulator" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'growth:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Growth tools" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="message" %}</span><div><h1>{% trans "AI Interview Simulator" %}</h1><p class="muted small">{% trans "Answer 5 questions in your own words. You get a score for communication, technical answers and problem solving, plus tips." %}</p></div></div>
+<form class="card section" method="post">{% csrf_token %}
+  <label class="field"><span>{% trans "Role you are interviewing for" %}</span><input type="text" name="role" maxlength="160" value="{{ request.GET.role }}" placeholder="{% trans 'e.g. Python Developer' %}"></label>
+  <label class="field"><span>{% trans "Or practise for an open job" %}</span><select name="job"><option value="">—</option>{% for j in jobs %}<option value="{{ j.pk }}">{{ j.title }}</option>{% endfor %}</select></label>
+  {% if error %}<p class="bad-text">{{ error }}</p>{% endif %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Start interview" %}</button></div>
+</form>
+{% if sessions %}<h3 class="section-title">{% trans "Your practice history" %}</h3>{% for s in sessions %}<a class="card section row-link" href="{% if s.finished %}{% url 'growth:interview_result' s.pk %}{% else %}{% url 'growth:interview_step' s.pk %}{% endif %}"><b>{{ s.role }}</b> {% if s.finished %}<span class="match">{{ s.overall }}/100</span>{% else %}<span class="chip warn">{% trans "In progress" %}</span>{% endif %} <span class="muted xs">{{ s.created|timesince }}</span></a>{% endfor %}{% endif %}
+{% endblock %}

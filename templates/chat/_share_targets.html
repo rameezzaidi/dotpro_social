@@ -1,0 +1,8 @@
+{% load i18n %}{% for p in people %}
+<label class="target" data-name="{{ p.full_name|lower }}">
+  <input type="checkbox" name="to" value="{{ p.id }}">
+  {% include "partials/avatar.html" with u=p size="sm" %}
+  <span><b>{{ p.full_name }}</b><small class="muted xs">{{ p.headline|default:_("ProNet member")|truncatechars:44 }}</small></span>
+  <i class="tick">{% include "partials/icon.html" with name="check" %}</i>
+</label>
+{% empty %}<p class="muted small">{% trans "You have no connections yet." %}</p>{% endfor %}

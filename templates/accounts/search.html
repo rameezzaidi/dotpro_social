@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Search" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="search" %}</span>
+  <div><h1>{% if q %}{% blocktrans %}Results for “{{ q }}”{% endblocktrans %}{% else %}{% trans "Search" %}{% endif %}</h1></div></div>
+<div class="s-tabs">
+  <a class="{% if kind == 'people' %}active{% endif %}" href="?type=people&q={{ q|urlencode }}">{% trans "People" %}</a>
+  <a class="{% if kind == 'posts' %}active{% endif %}" href="?type=posts&q={{ q|urlencode }}">{% trans "Posts" %}</a>
+  <a href="{% url 'careers:jobs' %}?q={{ q|urlencode }}">{% trans "Jobs" %}</a>
+</div>
+{% if kind == "people" %}
+<form class="card section" method="get">
+  <input type="hidden" name="type" value="people">
+  <div class="s-filters">
+    <label>{% trans "Name or keyword" %}<input type="search" name="q" value="{{ q }}"></label>
+    <label>{% trans "Company" %}<input type="text" name="company" value="{{ f.company }}"></label>
+    <label>{% trans "Skill" %}<input type="text" name="skill" value="{{ f.skill }}" data-suggest="skill" data-all autocomplete="off"></label>
+    <label>{% trans "City or country" %}<input type="text" name="location" value="{{ f.location }}" data-suggest="city" data-part="first" autocomplete="off"></label>
+    <label class="s-chk"><input type="checkbox" name="open" value="1" {% if f.open %}checked{% endif %}> {% trans "Open to work" %}</label>
+    <label class="s-chk"><input type="checkbox" name="verified" value="1" {% if f.verified %}checked{% endif %}> {% trans "Verified only" %}</label>
+    <button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button>
+  </div>
+  {% if not q and not has_filter %}<p class="muted small">{% trans "Find people by name, skill, company, city or headline. Use # to search hashtags in posts." %}</p>{% endif %}
+</form>
+<div class="card section">
+  {% for p in results %}{% include "partials/person_card.html" %}{% empty %}{% if q or has_filter %}<p class="muted">{% trans "No matching people found." %}</p>{% else %}<p class="muted">{% trans "Results will appear here." %}</p>{% endif %}{% endfor %}
+</div>
+{% else %}
+{% if not q %}<div class="card section"><p class="muted">{% trans "Type something in the search box to search posts. Try a #hashtag." %}</p></div>{% endif %}
+{% for post in posts %}{% include "partials/post.html" %}{% empty %}{% if q %}<div class="card section center"><p class="muted">{% trans "No matching posts found." %}</p></div>{% endif %}{% endfor %}
+{% endif %}
+{% if page and page.has_other_pages %}
+<div class="pager">
+  {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{{ keep }}&page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+  <span class="muted small">{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+  {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{{ keep }}&page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

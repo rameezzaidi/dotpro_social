@@ -1,0 +1,2 @@
+{% load i18n %}
+<form class="filters card section" method="get"><select name="trade"><option value="">{% trans "All work types" %}</option>{% for k,l in trades %}<option value="{{ k }}" {% if trade == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select><input type="search" name="city" value="{{ city }}" placeholder="{% trans 'City' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>

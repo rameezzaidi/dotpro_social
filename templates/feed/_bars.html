@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="bars" role="img" aria-label="{% trans 'Impressions per day' %}">
+  {% for s in series %}
+  <div class="bar" title="{{ s.date|date:'j M' }}: {{ s.value }}"><span class="bar-v">{{ s.value }}</span><i style="height:{{ s.pct }}%"></i><span class="bar-d">{{ s.date|date:'j' }}</span></div>
+  {% endfor %}
+</div>

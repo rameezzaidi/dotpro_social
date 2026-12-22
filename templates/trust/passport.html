@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{% trans "Skill Passport" %} · {{ person.full_name }}{% endblock %}
+{% block main_class %}container narrow passport-page{% endblock %}
+{% block content %}
+<div class="card section pp-head">
+  <div class="pp-id">{% include "partials/avatar.html" with u=person size="xl" %}
+    <div><span class="pp-tag">{% trans "ProNet Skill Passport" %}</span><h1>{{ person.full_name }}{% if person.is_verified %} {% include "partials/vbadge.html" %}{% endif %}</h1><p class="muted">{{ person.headline }}{% if person.location %} · {{ person.location }}{% endif %}</p></div></div>
+  <div class="gap-ring" style="--p:{{ rep.score }}"><b>{{ rep.score }}</b><span>/100</span></div>
+</div>
+<p class="muted small pp-note">{% trans "Everything on this page is verified by ProNet: skill tests, confirmed jobs, completed work and client feedback. Nothing here is typed in by the owner." %}</p>
+
+<div class="pp-stats">
+  <div><b>{{ badges|length }}</b><span>{% trans "Verified skills" %}</span></div>
+  <div><b>{{ verified_jobs }}</b><span>{% trans "Verified jobs" %}</span></div>
+  {% if show_gigs %}<div><b>{{ gigs_done }}</b><span>{% trans "Gigs completed" %}</span></div>{% endif %}
+  <div><b>{% if feedback.n %}★ {{ feedback.avg }}{% else %}—{% endif %}</b><span>{% blocktrans with n=feedback.n %}{{ n }} reviews{% endblocktrans %}</span></div>
+</div>
+
+<div class="card section"><h3>{% trans "Verified skills" %}</h3>
+  {% for b in badges %}<span class="chip chip-ok" title="{{ b.date|date:'d M Y' }}">✓ {{ b.name }} · {{ b.detail }}</span> {% empty %}<p class="muted">{% trans "No verified skills yet." %}</p>{% endfor %}
+  {% if skills %}<p class="muted xs" style="margin-top:10px">{% trans "Other listed skills (not verified):" %} {{ skills|join:", " }}</p>{% endif %}</div>
+
+<div class="card section"><h3>{% trans "Experience" %}</h3>
+  {% for e in experiences %}<div class="pp-row"><div><b>{{ e.title }}</b> · {{ e.company }}<div class="muted xs">{{ e.start|date:"M Y" }} – {% if e.current %}{% trans "Present" %}{% elif e.end %}{{ e.end|date:"M Y" }}{% endif %}</div></div>
+    {% if e.verified %}<span class="chip chip-ok">✓ {% blocktrans with n=e.count %}Confirmed by {{ n }} colleagues{% endblocktrans %}</span>{% elif e.count %}<span class="chip">{% blocktrans with n=e.count %}{{ n }} colleague confirmed{% endblocktrans %}</span>{% else %}<span class="chip chip-bad">{% trans "Not confirmed" %}</span>{% endif %}</div>
+  {% empty %}<p class="muted">{% trans "No experience added." %}</p>{% endfor %}</div>
+
+<div class="card section"><h3>{% trans "Reputation breakdown" %}</h3>
+  {% for key, title, pts, max, detail in rep.parts %}<div class="bar-row"><span>{{ title }}</span><div class="sbar"><i style="width:{% widthratio pts max 100 %}%"></i></div><b>{{ pts }}/{{ max }}</b></div>{% endfor %}</div>
+
+{% if reviews %}<div class="card section"><h3>{% trans "Client feedback" %}</h3>
+  {% for r in reviews %}<div class="review"><b>{{ "★★★★★"|slice:r.rating }}</b> <span class="muted small">{{ r.reviewer.full_name }} · {{ r.get_kind_display }}{% if r.context %}: {{ r.context }}{% endif %}</span>{% if r.text %}<div class="small rich">{{ r.text|rich }}</div>{% endif %}</div>{% endfor %}</div>{% endif %}
+
+{% if projects %}<div class="card section"><h3>{% trans "Projects" %}</h3>{% for p in projects %}<div class="pp-row"><div><b>{{ p.title }}</b><div class="muted xs">{{ p.role|default:"" }}</div></div></div>{% endfor %}</div>{% endif %}
+{% if certs %}<div class="card section"><h3>{% trans "Certificates" %}</h3>{% for c in certs %}<div class="pp-row"><div><b>{{ c.name }}</b><div class="muted xs">{{ c.issuer }}</div></div></div>{% endfor %}</div>{% endif %}
+
+{% if is_me %}
+<form class="card section no-print" method="post" action="{% url 'trust:passport_settings' %}">{% csrf_token %}
+  <h3>{% trans "Share your passport" %}</h3>
+  <label class="check"><input type="checkbox" name="public" {% if setting.public %}checked{% endif %}> {% trans "Anyone with the link can view this passport (no login needed)" %}</label>
+  <label class="check"><input type="checkbox" name="show_gigs" {% if not setting or setting.show_gigs %}checked{% endif %}> {% trans "Show completed gigs count" %}</label>
+  {% if setting.public %}<p class="small"><input type="text" readonly value="{{ public_url }}" onclick="this.select()" style="width:100%"></p>{% endif %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save" %}</button> <button class="btn btn-ghost" type="button" onclick="window.print()">{% trans "Download / print as PDF" %}</button></div>
+</form>{% endif %}
+{% endblock %}

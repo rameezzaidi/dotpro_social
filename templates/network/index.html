@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My network" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="network" %}</span><div><h1>{% trans "My network" %}</h1><p class="muted small">{% trans "Manage your connections and invitations." %}</p></div></div>
+
+{% if received %}
+<div class="card section">
+  <h3>{% trans "Invitations" %} ({{ received|length }})</h3>
+  {% for c in received %}
+  <div class="person">
+    <a href="{{ c.sender.get_absolute_url }}">{% include "partials/avatar.html" with u=c.sender size="lg" %}</a>
+    <div class="person-info">
+      <a class="person-name" href="{{ c.sender.get_absolute_url }}">{{ c.sender.full_name }}</a>
+      <div class="muted small">{{ c.sender.headline|default:_("ProNet member") }}</div>
+    </div>
+    <div class="person-action">
+      <form method="post" action="{% url 'network:respond' c.pk 'ignore' %}" style="display:inline">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Ignore" %}</button></form>
+      <form method="post" action="{% url 'network:respond' c.pk 'accept' %}" style="display:inline">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Accept" %}</button></form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if sent %}
+<div class="card section">
+  <h3>{% trans "Sent requests" %} ({{ sent|length }})</h3>
+  {% for c in sent %}
+  <div class="person">
+    <a href="{{ c.receiver.get_absolute_url }}">{% include "partials/avatar.html" with u=c.receiver size="lg" %}</a>
+    <div class="person-info">
+      <a class="person-name" href="{{ c.receiver.get_absolute_url }}">{{ c.receiver.full_name }}</a>
+      <div class="muted small">{{ c.receiver.headline|default:_("ProNet member") }}</div>
+    </div>
+    <div class="person-action"><form method="post" action="{% url 'network:withdraw' c.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Withdraw" %}</button></form></div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="card section">
+  <h3>{% trans "Connections" %} ({{ my_connections|length }})</h3>
+  {% for person, c in my_connections %}
+  <div class="person">
+    <a href="{{ person.get_absolute_url }}">{% include "partials/avatar.html" with u=person size="lg" %}</a>
+    <div class="person-info">
+      <a class="person-name" href="{{ person.get_absolute_url }}">{{ person.full_name }}</a>
+      <div class="muted small">{{ person.headline|default:_("ProNet member") }}</div>
+    </div>
+    <div class="person-action"><a class="btn btn-outline btn-sm" href="{% url 'chat:thread' person.id %}">{% include "partials/icon.html" with name="message" %} {% trans "Message" %}</a><form method="post" action="{% url 'network:remove' person.id %}" data-confirm="{% trans 'Remove this connection?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Remove" %}</button></form></div>
+  </div>
+  {% empty %}<p class="muted">{% trans "No connections yet. Start with the suggestions below." %}</p>{% endfor %}
+</div>
+
+<div class="card section">
+  <h3>{% trans "People you may know" %} <a class="small" href="{% url 'growth:people' %}">{% trans "See smart matches" %}</a></h3>
+  {% for p in suggested %}{% include "partials/person_card.html" %}{% empty %}<p class="muted">{% trans "No suggestions right now." %}</p>{% endfor %}
+</div>
+{% endblock %}

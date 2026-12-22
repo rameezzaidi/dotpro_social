@@ -1,0 +1,5 @@
+{% load i18n %}{% if show %}
+<div class="card section">
+  {% if jobs %}<h3>{% trans "Projects for you" %}</h3>{% for g, pct in jobs %}<div class="person"><div class="person-info"><a class="person-name" href="{{ g.get_absolute_url }}">{{ g.title|truncatechars:34 }}</a><div class="muted xs">PKR {{ g.budget|floatformat:"-2" }} · <span class="match">{{ pct }}%</span></div></div></div>{% endfor %}<a class="small" href="{% url 'hire:hunt' %}">{% trans "See all matching projects" %}</a>{% endif %}
+  {% if people %}<h3{% if jobs %} style="margin-top:14px"{% endif %}>{% trans "Freelancers for your gig" %}</h3>{% for f, pct, g in people %}<div class="person"><div class="person-info"><a class="person-name" href="{{ f.user.get_absolute_url }}">{{ f.user.full_name }}</a><div class="muted xs">{{ f.headline|default:f.user.headline|truncatechars:34 }} · <span class="match">{{ pct }}%</span></div></div></div>{% endfor %}<a class="small" href="{% url 'hire:freelancers' %}">{% trans "Browse freelancers" %}</a>{% endif %}
+</div>{% endif %}

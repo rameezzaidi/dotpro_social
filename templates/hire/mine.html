@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My work" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" with tab="mine" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="wallet" %}</span><div><h1>{% trans "My work" %}</h1></div><a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'hire:gig_new' %}">{% trans "Post a gig" %}</a></div>
+<div class="kpis"><div class="kpi card"><span>{% trans "Wallet balance" %}</span><b>{{ wallet.balance }}</b></div><div class="kpi card"><span>{% trans "Held in escrow" %}</span><b>{{ held }}</b></div></div>
+<div class="card section"><h3>{% trans "Contracts" %}</h3>{% for c in contracts %}<div class="person"><div class="person-info"><a class="person-name" href="{{ c.get_absolute_url }}">{{ c.gig.title }}</a><div class="muted xs">{% if c.client_id == user.id %}{% trans "Hired" %} {{ c.freelancer.full_name }}{% else %}{% trans "Client" %}: {{ c.client.full_name }}{% endif %}</div></div><span class="chip">PKR {{ c.amount|floatformat:"-2" }} · {{ c.get_status_display }}</span></div>{% empty %}<p class="muted small">{% trans "No contracts yet." %}</p>{% endfor %}</div>
+<div class="card section"><h3>{% trans "My gigs" %}</h3>{% for g in my_gigs %}<div class="person"><div class="person-info"><a class="person-name" href="{{ g.get_absolute_url }}">{{ g.title }}</a><div class="muted xs">{{ g.proposals.count }} {% trans "proposals" %}</div></div><span class="chip">{{ g.get_status_display }}</span></div>{% empty %}<p class="muted small">{% trans "You have not posted a gig." %}</p>{% endfor %}</div>
+<div class="card section"><h3>{% trans "My pending proposals" %}</h3>{% for p in bids %}<div class="person"><a class="person-name" href="{{ p.gig.get_absolute_url }}">{{ p.gig.title }}</a><span class="chip">PKR {{ p.price|floatformat:"-2" }}</span></div>{% empty %}<p class="muted small">{% trans "No pending proposals." %}</p>{% endfor %}</div>
+{% if suggested %}<div class="card section"><h3>{% trans "Suggested freelancers for your gigs" %}</h3>
+  {% for s in suggested %}<div class="person"><div class="person-info"><a class="person-name" href="{{ s.f.user.get_absolute_url }}">{{ s.f.user.full_name }}</a> <span class="match">{{ s.pct }}%</span><div class="muted xs">{{ s.f.headline|default:s.f.user.headline }} · {% trans "for" %} {{ s.gig.title|truncatechars:30 }}</div></div>
+    {% if s.invited %}<span class="chip">{% trans "Invited" %}</span>{% else %}<form method="post" action="{% url 'hire:invite' s.gig.pk s.f.user_id %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Invite" %}</button></form>{% endif %}</div>{% endfor %}</div>{% endif %}
+{% endblock %}

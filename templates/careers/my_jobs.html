@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My postings" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "My postings" %}</h1></div><a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'careers:job_new' %}">{% trans "Post a job" %}</a></div>
+{% include "careers/_tabs.html" with tab="my_jobs" %}
+<div class="card section">
+{% for j in jobs %}
+  <div class="person"><div class="person-info"><a class="person-name" href="{{ j.get_absolute_url }}">{{ j.title }}</a><div class="muted small">{{ j.get_kind_display }} · {{ j.created|date:"DATE_FORMAT" }} · {% if j.is_open %}{% trans "Open" %}{% else %}{% trans "Closed" %}{% endif %}</div></div>
+  <div class="person-action"><a class="btn btn-outline btn-sm" href="{% url 'careers:applicants' j.pk %}">{{ j.app_count }} {% trans "applicants" %}</a>
+  <form method="post" action="{% url 'careers:job_toggle' j.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% if j.is_open %}{% trans "Close" %}{% else %}{% trans "Reopen" %}{% endif %}</button></form></div></div>
+{% empty %}<p class="muted">{% trans "You have not posted anything yet." %}</p>{% endfor %}
+</div>
+{% endblock %}

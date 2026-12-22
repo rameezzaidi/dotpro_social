@@ -1,0 +1,7 @@
+{% load i18n %}<nav class="tabs mod-tabs">
+  <a class="{% if tab == 'dashboard' %}active{% endif %}" href="{% url 'moderation:dashboard' %}">{% trans "Overview" %}</a>
+  <a class="{% if tab == 'reports' %}active{% endif %}" href="{% url 'moderation:report_list' %}">{% trans "Reports" %}{% if tabcounts.reports %} <b class="badge">{{ tabcounts.reports }}</b>{% endif %}</a>
+  <a class="{% if tab == 'appeals' %}active{% endif %}" href="{% url 'moderation:appeal_list' %}">{% trans "Appeals" %}{% if tabcounts.appeals %} <b class="badge">{{ tabcounts.appeals }}</b>{% endif %}</a>
+  <a class="{% if tab == 'users' %}active{% endif %}" href="{% url 'moderation:user_list' %}">{% trans "Members" %}</a>
+  <a class="{% if tab == 'log' %}active{% endif %}" href="{% url 'moderation:log_list' %}">{% trans "Audit log" %}</a>
+</nav>

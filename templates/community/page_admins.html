@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Page admins" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "community/_page_tabs.html" with tab="admins" %}
+<div class="card section"><h3>{% trans "Who can manage this page" %}</h3>
+  <p class="muted small">{% trans "Admins can post, comment and reply as the page, read the inbox and see analytics." %}</p>
+  <div class="person"><a href="{{ c.owner.get_absolute_url }}">{% include "partials/avatar.html" with u=c.owner size="md" %}</a><div class="person-info"><b>{{ c.owner.full_name }}</b><div class="muted xs">{% trans "Owner" %}</div></div></div>
+  {% for a in admins %}<div class="person"><a href="{{ a.get_absolute_url }}">{% include "partials/avatar.html" with u=a size="md" %}</a><div class="person-info"><b>{{ a.full_name }}</b><div class="muted xs">{% trans "Admin" %}</div></div>
+    <form method="post" class="person-action">{% csrf_token %}<input type="hidden" name="remove" value="{{ a.pk }}"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Remove" %}</button></form></div>{% endfor %}
+</div>
+<form class="card section" method="post" novalidate>{% csrf_token %}<h3>{% trans "Add an admin" %}</h3>
+  {{ form.email }}{% for e in form.email.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <button class="btn btn-primary btn-sm" type="submit" style="margin-top:10px">{% trans "Add admin" %}</button></form>
+{% endblock %}

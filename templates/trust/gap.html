@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Skill gap plan" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{{ job.get_absolute_url }}">{% include "partials/icon.html" with name="chevron" %}<span> {{ job.title }}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="target" %}</span><div><h1>{% trans "Your gap plan" %}</h1><p class="muted small">{{ job.title }}{% if job.company %} · {{ job.company.name }}{% endif %}</p></div></div>
+<div class="card section gap-head"><div><h3>{% blocktrans with p=ready.pct %}You match {{ p }}% of this job{% endblocktrans %}</h3>
+  <p class="muted small">{% blocktrans with v=ready.verified m=ready.matched %}{{ v }} of your {{ m }} matching skills are verified by a live test.{% endblocktrans %}</p></div><div class="gap-ring" style="--p:{{ ready.pct }}"><b>{{ ready.pct }}</b><span>%</span></div></div>
+{% for s in steps %}
+<div class="card section"><h3>{% blocktrans with sk=s.skill %}Missing: {{ sk }}{% endblocktrans %}</h3>
+  <ul class="gap-steps">
+    <li>{% if s.test %}<a class="btn btn-primary btn-sm" href="{{ s.test.get_absolute_url }}">{% trans "Take the" %} {{ s.test.title }}</a>{% else %}<a class="btn btn-ghost btn-sm" href="{% url 'proof:challenges' %}">{% trans "Do a practical challenge" %}</a>{% endif %}</li>
+    {% for m in s.mentors %}<li>{% trans "Mentor:" %} <a href="{% url 'mentor:detail' m.user.pk %}">{{ m.user.full_name }}</a> · PKR {{ m.price }}</li>{% endfor %}
+    {% for p in s.products %}<li>{% trans "Learn:" %} <a href="{{ p.get_absolute_url }}">{{ p.title }}</a></li>{% endfor %}
+    <li><a href="{% url 'ai:home' %}">{% trans "Ask the AI Career Coach for a study plan" %}</a></li>
+  </ul></div>
+{% empty %}<div class="card section"><p>{% trans "You have every skill this job asks for. Apply with confidence." %}</p></div>{% endfor %}
+{% if to_verify %}<div class="card section"><h3>{% trans "Prove what you already have" %}</h3><p class="muted small">{% trans "Employers trust verified skills far more than typed ones." %}</p>
+  {% for v in to_verify %}<div class="pp-row"><span>{{ v.skill }}</span>{% if v.test %}<a class="btn btn-outline btn-sm" href="{{ v.test.get_absolute_url }}">{% trans "Verify now" %}</a>{% endif %}</div>{% endfor %}</div>{% endif %}
+<a class="btn btn-ghost" href="{{ job.get_absolute_url }}">{% trans "Back to the job" %}</a>
+{% endblock %}

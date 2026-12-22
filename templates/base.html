@@ -1,0 +1,33 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("pn_theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}ProNet{% endblock %} · ProNet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" data-uid="{{ user.pk|default:0 }}" {% if user.is_authenticated %}data-tz="{{ user.timezone }}" data-lang="{{ LANGUAGE_CODE }}" data-unread-url="{% url 'chat:unread' %}"{% endif %}>
+<div id="pn-chrome">{% block topbar %}{% if user.is_authenticated %}{% include "partials/navbar.html" %}{% endif %}{% endblock %}
+{% if user.is_authenticated %}{% include "moderation/_banners.html" %}{% endif %}</div>
+<div class="toasts">
+  {% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}
+</div>
+<main class="{% block main_class %}container{% endblock %}">
+  {% block content %}{% endblock %}
+</main>
+{% if user.is_authenticated %}{% include "partials/share_dialog.html" %}{% block dock %}{% include "partials/chat_dock.html" %}{% endblock %}{% endif %}
+<script>window.PRO_TEXT = {ok: "{% trans 'OK' as t %}{{ t|escapejs }}", cancel: "{% trans 'Cancel' as t %}{{ t|escapejs }}", sure: "{% trans 'Are you sure?' as t %}{{ t|escapejs }}", yes: "{% trans 'Yes, continue' as t %}{{ t|escapejs }}", requestSent: "{% trans 'Message request sent' as t %}{{ t|escapejs }}", error: "{% trans 'Something went wrong.' as t %}{{ t|escapejs }}", cantSend: "{% trans 'Message not sent' as t %}{{ t|escapejs }}", edBold: "{% trans 'Bold' as t %}{{ t|escapejs }}", edItalic: "{% trans 'Italic' as t %}{{ t|escapejs }}", edUnderline: "{% trans 'Underline' as t %}{{ t|escapejs }}", edHeading: "{% trans 'Heading' as t %}{{ t|escapejs }}", edUl: "{% trans 'Bullet list' as t %}{{ t|escapejs }}", edOl: "{% trans 'Numbered list' as t %}{{ t|escapejs }}", edQuote: "{% trans 'Quote' as t %}{{ t|escapejs }}", edLink: "{% trans 'Link' as t %}{{ t|escapejs }}", edEmoji: "{% trans 'Emoji' as t %}{{ t|escapejs }}", edClear: "{% trans 'Clear formatting' as t %}{{ t|escapejs }}", edUrl: "{% trans 'Paste or type a link' as t %}{{ t|escapejs }}", edAdd: "{% trans 'Add' as t %}{{ t|escapejs }}", edOf: "{% trans 'characters' as t %}{{ t|escapejs }}", voice: "{% trans 'Speak to type' as t %}{{ t|escapejs }}", voiceLang: "{% trans 'Voice language' as t %}{{ t|escapejs }}", voiceDenied: "{% trans 'Microphone permission is blocked. Allow it in the browser address bar and try again.' as t %}{{ t|escapejs }}"};</script>
+<script src="{% static 'js/app.js' %}"></script>
+{% if user.is_authenticated %}<script src="{% static 'js/dock.js' %}"></script>{% endif %}
+<script src="{% static 'js/editor.js' %}"></script>
+{% if user.is_authenticated %}<script src="{% static 'js/media.js' %}"></script><script src="{% static 'js/suggest.js' %}"></script>{% endif %}
+<div id="page-scripts">{% block scripts %}{% endblock %}</div>
+<script src="{% static 'js/ajax.js' %}"></script>
+</body>
+</html>

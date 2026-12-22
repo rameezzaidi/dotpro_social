@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Blocked" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card section center-card">
+  <span class="ph-ic big">{% include "partials/icon.html" with name="ban" %}</span>
+  <h2>{% blocktrans with n=profile.full_name %}You blocked {{ n }}{% endblocktrans %}</h2>
+  <p class="muted">{% trans "Their profile and posts are hidden from you." %}</p>
+  <form method="post" action="{% url 'moderation:unblock' profile.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ profile.get_absolute_url }}"><button class="btn btn-primary" type="submit">{% trans "Unblock" %}</button></form>
+</div>
+{% endblock %}

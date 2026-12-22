@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Face video" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="v-progress"><span class="done">1 · {% trans "Document" %}</span><span class="on">2 · {% trans "Face video" %}</span><span>3 · {% trans "Review" %}</span></div>
+<div class="card section">
+  <h3>{% trans "Show that a real person is here" %}</h3>
+  <p class="muted small">{% trans "Allow the camera. Keep your face inside the oval, in good light. When we ask, turn your head slowly in the direction shown. The order is random every time." %}</p>
+  <div class="v-stage" dir="ltr">
+    <video id="v-video" playsinline muted autoplay></video>
+    <div class="v-oval"></div>
+    <div class="v-hud"><div id="v-arrow" class="v-arrow" aria-hidden="true"></div><div id="v-instr" class="v-instr">{% trans "Press Start camera" %}</div></div>
+    <canvas id="v-canvas" hidden></canvas>
+  </div>
+  <div class="v-dots" id="v-dots">{% for s in cfg.steps %}<i></i>{% endfor %}</div>
+  <div id="v-msg" class="muted small center" role="status"></div>
+  <div class="form-actions" style="justify-content:center">
+    <button class="btn btn-ghost" id="v-cam" type="button">{% trans "Start camera" %}</button>
+    <button class="btn btn-primary" id="v-go" type="button" disabled>{% trans "Begin check" %}</button>
+  </div>
+  <p class="muted xs center">{% trans "Only you should be in the picture. Do not use a photo or a video of a screen." %}</p>
+</div>
+{{ cfg|json_script:"v-cfg" }}
+<div id="v-i18n" hidden
+  data-cam-denied="{% trans 'The camera could not be opened. Allow camera access in the browser and try again.' %}"
+  data-ready="{% trans 'Camera is on. Press Begin check.' %}"
+  data-straight="{% trans 'Look straight at the camera' %}" data-left="{% trans 'Slowly turn your head to your LEFT' %}"
+  data-right="{% trans 'Slowly turn your head to your RIGHT' %}" data-up="{% trans 'Slowly tilt your head UP' %}" data-down="{% trans 'Slowly tilt your head DOWN' %}"
+  data-uploading="{% trans 'Uploading...' %}" data-loading="{% trans 'Loading face check...' %}" data-assist-off="{% trans 'Automatic checking is not available here. A reviewer will check your video.' %}"
+  data-done="{% trans 'Done. Sending your video...' %}" data-fail="{% trans 'Could not send. Please try again.' %}" data-multi="{% trans 'Only one face should be visible' %}" data-hold="{% trans 'Good. Hold still...' %}"></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/verify.js' %}"></script>{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load richtext hire_tags %}
+{% load i18n static %}
+{% block title %}{{ profile.full_name }}{% endblock %}
+{% block content %}
+<div class="profile-layout">
+  <section>
+    <div class="card profile-head premium">
+      <div class="banner" {% if profile.banner %}style="background-image:url('{{ profile.banner.url }}')"{% endif %}><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid-fx"></span></div>
+      <div class="profile-body">
+        <div class="profile-avatar"><span class="av-ring{% if profile.is_verified %} verified{% endif %}">{% include "partials/avatar.html" with u=profile size="xl" %}</span></div>
+        <div class="profile-top">
+          <div>
+            {% if profile.restriction and user.is_staff %}<div class="mod-note bad">{% include "partials/icon.html" with name="ban" %} {% blocktrans with s=profile.get_restriction_label %}Staff view: this account is {{ s }}.{% endblocktrans %} <a href="{% url 'moderation:user_detail' profile.pk %}">{% trans "Open in moderation" %}</a></div>{% endif %}
+            <h1>{{ profile.full_name }}{% include "partials/vbadge.html" with u=profile %}</h1>
+            <a class="trust-chip" href="{% url 'trust:score' profile.slug %}" title="{% trans 'Reputation cannot be bought' %}">{% include "partials/icon.html" with name="shield" %} {% trans "Reputation" %} {{ rep.score }} · {{ rep.label }}</a>
+            {% if profile.pk == user.pk or profile.passport_setting.public %}<a class="trust-chip" href="{% url 'trust:passport' profile.slug %}">{% include "partials/icon.html" with name="verified" %} {% trans "Skill Passport" %}</a>{% endif %}
+            <p class="headline">{{ profile.headline|default:_("No headline yet") }}</p>
+            <p class="muted small">
+              {% if profile.location %}{% include "partials/icon.html" with name="pin" %} {{ profile.location }} · {% endif %}
+              {% blocktrans count n=connection_count %}<b>{{ n }}</b> connection{% plural %}<b>{{ n }}</b> connections{% endblocktrans %}
+              {% if profile.website %} · <a href="{{ profile.website }}" rel="noopener nofollow" target="_blank">{% include "partials/icon.html" with name="link" %} {% trans "Website" %}</a>{% endif %}
+            </p>
+            {% if profile.open_to_work %}<span class="chip chip-ok">{% trans "Open to work" %}</span>{% endif %}
+            {% if profile.freelance.available %}<a class="chip frl" href="{% if is_me %}{% url 'hire:hunt' %}{% else %}#showcase{% endif %}" title="{% trans 'Available for freelance projects' %}">● {% trans "Active freelancer" %}{% if profile.freelance.headline %} · {{ profile.freelance.headline }}{% endif %}{% if profile.freelance.rate %} · PKR {{ profile.freelance.rate }}/{% trans "hr" %}{% endif %}</a>{% elif is_me and profile.freelance %}<span class="chip frl busy">{% trans "Freelance: busy" %}</span>{% endif %}
+            {% if profile.github.verified %}<a class="chip gh-chip" href="{{ profile.github.html_url }}" target="_blank" rel="noopener nofollow" title="{% trans 'Verified GitHub account' %}">{% include "partials/icon.html" with name="link" %} GitHub · {{ profile.github.login }} ✓{% if profile.github.public_repos %} · {{ profile.github.public_repos }} {% trans "repos" %}{% endif %}{% if profile.github.stars %} · ★ {{ profile.github.stars }}{% endif %}</a>{% elif is_me %}<a class="chip" href="{% url 'growth:github_account' %}">+ {% trans "Connect GitHub" %}</a>{% endif %}
+          </div>
+          <div class="profile-actions">
+            {% if is_me %}
+              {% if not profile.is_verified %}<a class="btn btn-primary" href="{% url 'verification:status' %}">{% include "partials/icon.html" with name="verified" %} {% trans "Get verified" %}</a>{% endif %}{% if profile.freelance.available %}<a class="btn btn-primary" href="{% url 'hire:hunt' %}">{% trans "Find projects" %}</a>{% endif %}<a class="btn btn-ghost" href="{% url 'hire:freelance_me' %}">{% trans "Freelance status" %}</a><a class="btn btn-outline" href="{% url 'accounts:profile_edit' %}">{% include "partials/icon.html" with name="pencil" %} {% trans "Edit profile" %}</a>
+            {% else %}
+              {% include "partials/connect_button.html" with uid=profile.id status=rel_status pk=rel_pk %}
+              {% invite_menu profile %}
+              {% if rel_status == "connected" %}
+              <a class="btn btn-primary btn-sm" href="{% url 'chat:thread' profile.id %}">{% include "partials/icon.html" with name="message" %} {% trans "Message" %}</a>
+              <form method="post" action="{% url 'network:remove' profile.id %}" data-confirm="{% trans 'Remove this connection?' %}" style="display:inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Remove" %}</button></form>
+              {% endif %}
+              {% if wa_url %}<a class="btn btn-wa btn-sm" href="{{ wa_url }}" target="_blank" rel="noopener">{% include "partials/icon.html" with name="send" %} WhatsApp</a>{% endif %}
+              <a class="btn btn-ghost btn-sm" href="{% url 'moderation:report' 'user' profile.id %}?next={{ request.get_full_path|urlencode }}">{% include "partials/icon.html" with name="flag" %} {% trans "Report" %}</a>
+              <form method="post" action="{% url 'moderation:block' profile.id %}" data-confirm="{% trans 'Block this person? You will not see each other any more.' %}" style="display:inline">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% include "partials/icon.html" with name="ban" %} {% trans "Block" %}</button></form>
+              <details class="tip-drop"><summary class="btn btn-ghost btn-sm">{% include "partials/icon.html" with name="wallet" %} {% trans "Tip" %}</summary>
+                <form method="post" action="{% url 'creator:tip' profile.id %}" class="tip-form">{% csrf_token %}<input type="number" name="amount" min="1" step="1" value="100" required><button class="btn btn-primary btn-sm" type="submit">{% trans "Send" %}</button></form></details>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="pstats">
+        <a class="pstat" href="{% if is_me %}{% url 'network:index' %}{% else %}#{% endif %}"><b data-count="{{ connection_count }}">{{ connection_count }}</b><span>{% trans "Connections" %}</span></a>
+        <a class="pstat" href="{% url 'trust:score' profile.slug %}"><b data-count="{{ rep.score }}">{{ rep.score }}</b><span>{% trans "Reputation" %}</span></a>
+        <div class="pstat"><b data-count="{{ verified|length }}">{{ verified|length }}</b><span>{% trans "Verified skills" %}</span></div>
+        <div class="pstat"><b data-count="{{ skills|length }}">{{ skills|length }}</b><span>{% trans "Skills" %}</span></div>
+      </div>
+    </div>
+
+    {% if is_me and strength_score < 100 %}{% include "proof/_strength.html" %}{% endif %}
+
+    {% if profile.about %}
+    <div class="card section reveal"><h3>{% trans "About" %}</h3><div class="rich">{{ profile.about|rich }}</div></div>
+    {% elif is_me %}
+    <div class="card section reveal"><h3>{% trans "About" %}</h3><p class="muted">{% trans "Tell people about yourself." %} <a href="{% url 'accounts:profile_edit' %}">{% trans "Add now" %}</a></p></div>
+    {% endif %}
+
+    <div class="card section reveal">
+      <div class="section-head"><h3>{% trans "Experience" %}</h3>{% if is_me %}<a class="icon-btn" title="{% trans 'Add experience' %}" href="{% url 'accounts:section_add' 'experience' %}">{% include "partials/icon.html" with name="plus" %}</a>{% endif %}</div>
+      {% for e in experiences %}
+      <div class="entry">
+        <div class="entry-icon{% if e.logo_url %} has-logo{% endif %}">{% if e.logo_url %}<img src="{{ e.logo_url }}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentNode.classList.remove('has-logo');this.remove()">{% endif %}{% include "partials/icon.html" with name="briefcase" %}</div>
+        <div class="entry-main">
+          <b>{{ e.title }}</b>
+          <div>{% if e.company_key %}<a href="{% url 'accounts:company_tree' e.company_key %}" title="{% trans 'See colleagues' %}">{{ e.company }}</a>{% else %}{{ e.company }}{% endif %}{% if e.location %} · {{ e.location }}{% endif %}</div>
+          <div class="muted small">{{ e.start_date|date:"M Y" }} – {% if e.is_current %}{% trans "Present" %}{% else %}{{ e.end_date|date:"M Y" }}{% endif %}</div>
+          {% if e.description %}<div class="small rich">{{ e.description|rich }}</div>{% endif %}
+          {% if e.trust.verified %}<div class="vexp">✓ {% blocktrans with n=e.trust.count %}Verified by {{ n }} colleagues{% endblocktrans %}</div>{% elif e.trust.count %}<div class="muted xs">{{ e.trust.count }} {% trans "colleague confirmed" %}</div>{% endif %}
+          {% for t, c in e.trust.projects %}<div class="vexp">✓ {{ t }} · <a href="{{ c.get_absolute_url }}">{{ c.full_name }}</a></div>{% endfor %}
+          {% if is_me %}<a class="small" href="{% url 'trust:experience' e.pk %}">{% trans "Ask colleagues to verify" %}</a>{% endif %}
+        </div>
+        {% if is_me %}<div class="entry-actions">
+          <a class="icon-btn" title="{% trans 'Edit' %}" href="{% url 'accounts:section_edit' 'experience' e.pk %}">{% include "partials/icon.html" with name="pencil" %}</a>
+          <form method="post" action="{% url 'accounts:section_delete' 'experience' e.pk %}" data-confirm="{% trans 'Delete this entry?' %}">{% csrf_token %}<button class="icon-btn" title="{% trans 'Delete' %}" type="submit">{% include "partials/icon.html" with name="trash" %}</button></form>
+        </div>{% endif %}
+      </div>
+      {% empty %}<p class="muted small">{% trans "No experience added yet." %}</p>{% endfor %}
+    </div>
+
+    <div class="card section reveal">
+      <div class="section-head"><h3>{% trans "Education" %}</h3>{% if is_me %}<a class="icon-btn" title="{% trans 'Add education' %}" href="{% url 'accounts:section_add' 'education' %}">{% include "partials/icon.html" with name="plus" %}</a>{% endif %}</div>
+      {% for ed in educations %}
+      <div class="entry">
+        <div class="entry-icon{% if ed.logo_url %} has-logo{% endif %}">{% if ed.logo_url %}<img src="{{ ed.logo_url }}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentNode.classList.remove('has-logo');this.remove()">{% endif %}{% include "partials/icon.html" with name="school" %}</div>
+        <div class="entry-main">
+          <b>{{ ed.school }}</b>
+          <div>{{ ed.degree }}{% if ed.degree and ed.field_of_study %}, {% endif %}{{ ed.field_of_study }}</div>
+          <div class="muted small">{% if ed.start_year %}{{ ed.start_year|stringformat:"d" }}{% endif %}{% if ed.start_year or ed.end_year %} – {% endif %}{% if ed.end_year %}{{ ed.end_year|stringformat:"d" }}{% endif %}</div>
+        </div>
+        {% if is_me %}<div class="entry-actions">
+          <a class="icon-btn" title="{% trans 'Edit' %}" href="{% url 'accounts:section_edit' 'education' ed.pk %}">{% include "partials/icon.html" with name="pencil" %}</a>
+          <form method="post" action="{% url 'accounts:section_delete' 'education' ed.pk %}" data-confirm="{% trans 'Delete this entry?' %}">{% csrf_token %}<button class="icon-btn" title="{% trans 'Delete' %}" type="submit">{% include "partials/icon.html" with name="trash" %}</button></form>
+        </div>{% endif %}
+      </div>
+      {% empty %}<p class="muted small">{% trans "No education added yet." %}</p>{% endfor %}
+    </div>
+
+    <div class="card section reveal">
+      <h3>{% trans "Skills" %}</h3>
+      <div class="chips">
+        {% for s in skills %}
+        <span class="chip">{{ s.name }}{% if s.endorse_total %} <b class="endorse-n" title="{% trans 'Endorsements' %}">{{ s.endorse_total }}</b>{% endif %}{% if not is_me and rel_status == "connected" %}<form method="post" action="{% url 'proof:endorse' s.pk %}" style="display:inline;margin:0">{% csrf_token %}<button class="chip-x endorse-btn {% if s.endorsed %}on{% endif %}" title="{% if s.endorsed %}{% trans 'Remove endorsement' %}{% else %}{% trans 'Endorse' %}{% endif %}" type="submit">{% if s.endorsed %}✓{% else %}+{% endif %}</button></form>{% endif %}{% if is_me %}<form method="post" action="{% url 'accounts:skill_delete' s.pk %}" style="display:inline;margin:0">{% csrf_token %}<button class="chip-x" title="{% trans 'Remove' %}" type="submit">×</button></form>{% endif %}</span>
+        {% empty %}<span class="muted small">{% trans "No skills added yet." %}</span>{% endfor %}
+      </div>
+      {% if is_me %}
+      <form class="inline-form" method="post" action="{% url 'accounts:skill_add' %}">{% csrf_token %}{{ skill_form.name }}<button class="btn btn-outline btn-sm" type="submit">{% trans "Add" %}</button></form>
+      {% endif %}
+    </div>
+
+    {% include "proof/_profile_sections.html" %}
+
+    {% if articles %}<div class="card section reveal"><h3>{% trans "Articles" %}</h3>{% for a in articles %}<a class="art-line" href="{{ a.get_absolute_url }}"><b>{{ a.title }}</b><span class="muted xs">{{ a.published_at|date:"d M Y" }} · {% blocktrans with n=a.reading_minutes %}{{ n }} min read{% endblocktrans %} · {{ a.views }} {% trans "views" %}</span></a>{% endfor %}{% if is_me %}<a class="btn btn-ghost btn-sm" href="{% url 'articles:mine' %}">{% trans "Manage my articles" %}</a>{% endif %}</div>{% elif is_me %}<div class="card section reveal"><h3>{% trans "Articles" %}</h3><p class="muted small">{% trans "Share what you know. A good article builds your reputation." %}</p><a class="btn btn-outline btn-sm" href="{% url 'articles:write' %}">{% trans "Write your first article" %}</a></div>{% endif %}
+
+    <h3 class="section-title reveal">{% trans "Activity" %}</h3>
+    {% for post in posts %}<div class="reveal">{% include "partials/post.html" %}</div>{% empty %}<div class="card section reveal"><p class="muted">{% trans "No posts yet." %}</p></div>{% endfor %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/profile.js' %}"></script>{% if is_me %}<script src="{% static 'js/suggest.js' %}"></script>{% endif %}{% endblock %}

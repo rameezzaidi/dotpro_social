@@ -1,0 +1,12 @@
+{% load i18n %}
+{% if request_count %}<a class="dk-req" href="{% url 'chat:inbox' %}?box=requests">{% include "partials/icon.html" with name="message" %} {% blocktrans count n=request_count %}{{ n }} message request{% plural %}{{ n }} message requests{% endblocktrans %}</a>{% endif %}
+{% for c in convs %}
+<button type="button" class="dk-item{% if c.unread %} unread{% endif %}" data-uid="{{ c.other_user.id }}" data-name="{{ c.other_user.full_name|lower }}">
+  {% include "partials/avatar.html" with u=c.other_user size="md" %}
+  <span class="dk-txt"><b>{{ c.other_user.full_name }}</b><span class="muted xs dk-last">{% if c.last_sender == user.id %}{% trans "You" %}: {% endif %}{% if c.last_shared %}{% trans "Shared a post" %}{% else %}{{ c.last_body|truncatechars:42 }}{% endif %}</span></span>
+  {% if c.unread %}<span class="dk-badge">{{ c.unread }}</span>{% endif %}
+</button>
+{% endfor %}
+{% if starters %}<div class="dk-sub">{% trans "Start a chat" %}</div>
+{% for u in starters %}<button type="button" class="dk-item" data-uid="{{ u.id }}" data-name="{{ u.full_name|lower }}">{% include "partials/avatar.html" with u=u size="md" %}<span class="dk-txt"><b>{{ u.full_name }}</b><span class="muted xs dk-last">{{ u.headline|truncatechars:40 }}</span></span></button>{% endfor %}{% endif %}
+{% if not convs and not starters %}<p class="muted small center" style="padding:24px 12px">{% trans "No conversations yet. Connect with people to start chatting." %}</p>{% endif %}

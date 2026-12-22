@@ -1,0 +1,9 @@
+{% extends "chat/_chat_base.html" %}
+{% load i18n %}
+{% block pane %}
+<div class="chat-empty">
+  <span class="ph-ic big">{% include "partials/icon.html" with name="message" %}</span>
+  <h3>{% trans "Your messages" %}</h3>
+  <p class="muted">{% trans "Select a conversation or start a new one with a connection." %}</p>
+</div>
+{% endblock %}

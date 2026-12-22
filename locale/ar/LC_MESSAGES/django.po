@@ -1,0 +1,3075 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ProNet 1.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "%(n)s likes"
+msgstr "%(n)s إعجاب"
+
+msgid "(photo)"
+msgstr "(صورة)"
+
+msgid "A message cannot be empty."
+msgstr "لا يمكن أن تكون الرسالة فارغة."
+
+msgid "Add a message (optional)..."
+msgstr "أضف رسالة (اختياري)..."
+
+msgid "Add your thoughts (optional)..."
+msgstr "أضف رأيك (اختياري)..."
+
+msgid "All analytics"
+msgstr "كل التحليلات"
+
+msgid "Analytics"
+msgstr "التحليلات"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Back to post"
+msgstr "العودة إلى المنشور"
+
+msgid "Choose at least one connection."
+msgstr "اختر اتصالًا واحدًا على الأقل."
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Comments"
+msgstr "التعليقات"
+
+msgid "Connect with people to start chatting."
+msgstr "تواصل مع الآخرين لبدء المحادثة."
+
+msgid "Copied!"
+msgstr "تم النسخ!"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+msgid "Create your first post"
+msgstr "أنشئ أول منشور لك"
+
+msgid "Engagement rate"
+msgstr "معدل التفاعل"
+
+msgid "How your posts performed in the last 28 days."
+msgstr "أداء منشوراتك خلال آخر 28 يومًا."
+
+msgid "Impressions"
+msgstr "مرات الظهور"
+
+msgid ""
+"Impressions count each time your post is shown to someone else (once per 30 "
+"minutes per person). Reach counts the unique people who saw it."
+msgstr ""
+"تُحتسب مرات الظهور كلما عُرض منشورك لشخص آخر (مرة واحدة كل 30 دقيقة لكل "
+"شخص). الوصول يحتسب الأشخاص الفريدين الذين شاهدوه."
+
+msgid "Impressions per day"
+msgstr "مرات الظهور يوميًا"
+
+msgid "Last 14 days"
+msgstr "آخر 14 يومًا"
+
+msgid "Likes"
+msgstr "الإعجابات"
+
+msgid "Loading..."
+msgstr "جارٍ التحميل..."
+
+msgid "Message"
+msgstr "مراسلة"
+
+msgid "Messages"
+msgstr "الرسائل"
+
+msgid "No likes yet."
+msgstr "لا توجد إعجابات بعد."
+
+msgid "Open post"
+msgstr "فتح المنشور"
+
+msgid "People who liked this"
+msgstr "من أعجبهم هذا"
+
+msgid "Jobs"
+msgstr "الوظائف"
+
+msgid "Explore"
+msgstr "استكشاف"
+
+msgid "Companies"
+msgstr "الشركات"
+
+msgid "Services"
+msgstr "الخدمات"
+
+msgid "Collaborate"
+msgstr "تعاون"
+
+msgid "Skill tests"
+msgstr "اختبارات المهارات"
+
+msgid "Practical challenges"
+msgstr "تحديات عملية"
+
+msgid "Knowledge store"
+msgstr "متجر المعرفة"
+
+msgid "Creator hub"
+msgstr "مركز المبدعين"
+
+msgid "AI Career Coach"
+msgstr "مدرب المسار المهني بالذكاء الاصطناعي"
+
+msgid "My applications"
+msgstr "طلباتي"
+
+msgid "My jobs"
+msgstr "وظائفي"
+
+msgid "Tip"
+msgstr "إكرامية"
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Verified skills"
+msgstr "المهارات الموثقة"
+
+msgid "Portfolio"
+msgstr "معرض الأعمال"
+
+msgid "Certifications"
+msgstr "الشهادات"
+
+msgid "Profile strength"
+msgstr "قوة الملف الشخصي"
+
+msgid "Endorse"
+msgstr "تأييد"
+
+msgid "Wallet balance"
+msgstr "رصيد المحفظة"
+
+msgid "Task board"
+msgstr "لوحة المهام"
+
+msgid "Start a project"
+msgstr "ابدأ مشروعًا"
+
+msgid "Company networks"
+msgstr "شبكات الشركات"
+
+msgid "Leadership"
+msgstr "القيادة"
+
+msgid "Management"
+msgstr "الإدارة"
+
+msgid "Senior & Leads"
+msgstr "كبار وقادة الفرق"
+
+msgid "Alumni (past employees)"
+msgstr "الموظفون السابقون"
+
+msgid "joined your company"
+msgstr "انضم إلى شركتك"
+
+msgid "also added your company to their experience"
+msgstr "أضاف شركتك إلى خبراته أيضًا"
+
+msgid "I work / worked here"
+msgstr "أعمل / عملت هنا"
+
+msgid "For you"
+msgstr "لك"
+
+msgid "Matches your skills"
+msgstr "يطابق مهاراتك"
+
+msgid "Create a company page"
+msgstr "أنشئ صفحة شركة"
+
+msgid "Page"
+msgstr "صفحة"
+
+msgid "Page updates"
+msgstr "تحديثات الصفحة"
+
+msgid "Personalise your feed"
+msgstr "خصّص خلاصتك"
+
+msgid "Add skills"
+msgstr "أضف مهارات"
+
+msgid "Profile views"
+msgstr "مشاهدات الملف الشخصي"
+
+msgid "Groups"
+msgstr "المجموعات"
+
+msgid "Pages & companies"
+msgstr "الصفحات والشركات"
+
+msgid "Pages & businesses"
+msgstr "الصفحات والأعمال"
+
+msgid "Create page"
+msgstr "إنشاء صفحة"
+
+msgid "Create group"
+msgstr "إنشاء مجموعة"
+
+msgid "Who viewed your profile"
+msgstr "من شاهد ملفك الشخصي"
+
+msgid "Recent viewers"
+msgstr "أحدث المشاهدين"
+
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+
+msgid "Browse profiles privately"
+msgstr "تصفح الملفات بشكل خاص"
+
+msgid "Page analytics"
+msgstr "تحليلات الصفحة"
+
+msgid "Page visits"
+msgstr "زيارات الصفحة"
+
+msgid "Unique visitors"
+msgstr "زوار فريدون"
+
+msgid "New followers"
+msgstr "متابعون جدد"
+
+msgid "Followers"
+msgstr "المتابعون"
+
+msgid "Top posts"
+msgstr "أفضل المنشورات"
+
+msgid "Inbox"
+msgstr "صندوق الوارد"
+
+msgid "Members"
+msgstr "الأعضاء"
+
+msgid "Join group"
+msgstr "انضم إلى المجموعة"
+
+msgid "Request to join"
+msgstr "طلب انضمام"
+
+msgid "Leave"
+msgstr "مغادرة"
+
+msgid "Approve"
+msgstr "موافقة"
+
+msgid "Decline"
+msgstr "رفض"
+
+msgid "Join requests"
+msgstr "طلبات الانضمام"
+
+msgid "Private group"
+msgstr "مجموعة خاصة"
+
+msgid "Public group"
+msgstr "مجموعة عامة"
+
+msgid "Post to group"
+msgstr "انشر في المجموعة"
+
+msgid "Discussion"
+msgstr "النقاش"
+
+msgid "Your groups"
+msgstr "مجموعاتك"
+
+msgid "Discover groups"
+msgstr "اكتشف المجموعات"
+
+msgid "Add admin"
+msgstr "إضافة مشرف"
+
+msgid "Admins"
+msgstr "المشرفون"
+
+msgid "Reply as %(n)s"
+msgstr "الرد كـ %(n)s"
+
+msgid "Messages received"
+msgstr "الرسائل المستلمة"
+
+msgid "Follower locations"
+msgstr "مواقع المتابعين"
+
+msgid "Follower skills"
+msgstr "مهارات المتابعين"
+
+msgid "Overview, last %(days)s days"
+msgstr "نظرة عامة، آخر %(days)s يومًا"
+
+msgid "as %(n)s"
+msgstr "كـ %(n)s"
+
+msgid "%(n)s unread conversations in your inbox"
+msgstr "%(n)s محادثات غير مقروءة في صندوقك"
+
+msgid "Page manager"
+msgstr "مدير الصفحة"
+
+msgid "Posted as %(name)s."
+msgstr "تم النشر كـ %(name)s."
+
+msgid "Start the conversation. Say hello to the page."
+msgstr "ابدأ المحادثة. قل مرحبًا للصفحة."
+
+msgid "Select a conversation."
+msgstr "اختر محادثة."
+
+msgid "This group is private"
+msgstr "هذه المجموعة خاصة"
+
+msgid "You joined the group."
+msgstr "انضممت إلى المجموعة."
+
+msgid "Request sent. A group admin will review it."
+msgstr "تم إرسال الطلب. سيراجعه مشرف المجموعة."
+
+msgid "Group created."
+msgstr "تم إنشاء المجموعة."
+
+msgid "Get verified"
+msgstr "احصل على التوثيق"
+
+msgid "Identity verification"
+msgstr "التحقق من الهوية"
+
+msgid "Verified identity"
+msgstr "هوية موثقة"
+
+msgid "Verification review"
+msgstr "مراجعة التحقق"
+
+msgid "Start verification"
+msgstr "ابدأ التحقق"
+
+msgid "Under review"
+msgstr "قيد المراجعة"
+
+msgid "Not approved"
+msgstr "لم تتم الموافقة"
+
+msgid "You are verified"
+msgstr "تم توثيقك"
+
+msgid "How it works"
+msgstr "كيف يعمل"
+
+msgid "Choose one document"
+msgstr "اختر وثيقة واحدة"
+
+msgid "Document number"
+msgstr "رقم الوثيقة"
+
+msgid "Continue to face video"
+msgstr "المتابعة إلى فيديو الوجه"
+
+msgid "Face video"
+msgstr "فيديو الوجه"
+
+msgid "Start camera"
+msgstr "تشغيل الكاميرا"
+
+msgid "Begin check"
+msgstr "ابدأ الفحص"
+
+msgid "Show that a real person is here"
+msgstr "أثبت أنك شخص حقيقي"
+
+msgid "Slowly turn your head to your LEFT"
+msgstr "أدر رأسك ببطء إلى اليسار"
+
+msgid "Slowly turn your head to your RIGHT"
+msgstr "أدر رأسك ببطء إلى اليمين"
+
+msgid "Slowly tilt your head UP"
+msgstr "ارفع رأسك ببطء للأعلى"
+
+msgid "Slowly tilt your head DOWN"
+msgstr "اخفض رأسك ببطء للأسفل"
+
+msgid "Look straight at the camera"
+msgstr "انظر مباشرة إلى الكاميرا"
+
+msgid "Approve and give badge"
+msgstr "وافق وامنح الشارة"
+
+msgid "Reject"
+msgstr "رفض"
+
+msgid "Remove badge"
+msgstr "إزالة الشارة"
+
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+msgid "Rejected"
+msgstr "مرفوض"
+
+msgid "Report"
+msgstr "إبلاغ"
+
+msgid "Block"
+msgstr "حظر"
+
+msgid "Unblock"
+msgstr "إلغاء الحظر"
+
+msgid "Blocked people"
+msgstr "الأشخاص المحظورون"
+
+msgid "My reports"
+msgstr "بلاغاتي"
+
+msgid "Account standing"
+msgstr "حالة الحساب"
+
+msgid "Moderation"
+msgstr "الإشراف"
+
+msgid "Report this post"
+msgstr "الإبلاغ عن هذا المنشور"
+
+msgid "Report this comment"
+msgstr "الإبلاغ عن هذا التعليق"
+
+msgid "Report this profile"
+msgstr "الإبلاغ عن هذا الملف"
+
+msgid "What is wrong?"
+msgstr "ما المشكلة؟"
+
+msgid "Send report"
+msgstr "إرسال البلاغ"
+
+msgid "Spam or misleading promotion"
+msgstr "رسائل مزعجة أو ترويج مضلل"
+
+msgid "Fake profile or impersonation"
+msgstr "حساب مزيف أو انتحال شخصية"
+
+msgid "Harassment or bullying"
+msgstr "تحرش أو تنمر"
+
+msgid "Hate speech or discrimination"
+msgstr "خطاب كراهية أو تمييز"
+
+msgid "Scam, fraud or fake job/offer"
+msgstr "احتيال أو وظيفة/عرض وهمي"
+
+msgid "Nudity or sexual content"
+msgstr "عري أو محتوى جنسي"
+
+msgid "Violence or threats"
+msgstr "عنف أو تهديدات"
+
+msgid "Shares private information"
+msgstr "ينشر معلومات خاصة"
+
+msgid "Something else"
+msgstr "شيء آخر"
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "Read-only mode"
+msgstr "وضع القراءة فقط"
+
+msgid "Temporary suspension"
+msgstr "تعليق مؤقت"
+
+msgid "Permanent ban"
+msgstr "حظر دائم"
+
+msgid "Your account is suspended"
+msgstr "حسابك معلّق"
+
+msgid "Your account was permanently closed"
+msgstr "تم إغلاق حسابك نهائيًا"
+
+msgid "Your account is in read-only mode"
+msgstr "حسابك في وضع القراءة فقط"
+
+msgid "Claim your account back"
+msgstr "استعد حسابك"
+
+msgid "Appeal this decision"
+msgstr "استأنف هذا القرار"
+
+msgid "Send appeal"
+msgstr "إرسال الاستئناف"
+
+msgid "I understand"
+msgstr "فهمت"
+
+msgid "You received a warning"
+msgstr "تلقيت تحذيرًا"
+
+msgid "Reason"
+msgstr "السبب"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Reports"
+msgstr "البلاغات"
+
+msgid "Appeals"
+msgstr "الاستئنافات"
+
+msgid "Audit log"
+msgstr "سجل التدقيق"
+
+msgid "Apply decision"
+msgstr "تطبيق القرار"
+
+msgid "This post was removed because it broke our rules."
+msgstr "تمت إزالة هذا المنشور لأنه خالف قواعدنا."
+
+msgid ""
+"This post is hidden from others while our team reviews reports about it."
+msgstr "هذا المنشور مخفي عن الآخرين أثناء مراجعة فريقنا للبلاغات."
+
+msgid "Block this person? You will not see each other any more."
+msgstr "حظر هذا الشخص؟ لن ترى أحدكما الآخر بعد الآن."
+
+msgid "Your report is private. The person is never told who reported them."
+msgstr "بلاغك سري. لا يُخبَر الشخص أبدًا بمن أبلغ عنه."
+
+msgid "Appeals are read by a second moderator, never the one who decided."
+msgstr "يقرأ الاستئناف مشرف ثانٍ وليس من أصدر القرار."
+
+msgid ""
+"Thank you. Our team will review your report. You can follow it under My "
+"reports."
+msgstr "شكرًا لك. سيراجع فريقنا بلاغك. يمكنك متابعته من «بلاغاتي»."
+
+msgid "You cannot connect with this person."
+msgstr "لا يمكنك التواصل مع هذا الشخص."
+
+msgid ""
+"Your account is in read-only mode, so this action is not available right "
+"now."
+msgstr "حسابك في وضع القراءة فقط، لذا هذا الإجراء غير متاح الآن."
+
+msgid "issued a warning on your account"
+msgstr "أصدر تحذيرًا على حسابك"
+
+msgid "put your account in read-only mode"
+msgstr "وضع حسابك في وضع القراءة فقط"
+
+msgid "suspended your account"
+msgstr "علّق حسابك"
+
+msgid "permanently closed your account"
+msgstr "أغلق حسابك نهائيًا"
+
+msgid "restored your account"
+msgstr "أعاد حسابك"
+
+msgid "removed one of your posts or comments"
+msgstr "أزال أحد منشوراتك أو تعليقاتك"
+
+msgid "accepted your appeal"
+msgstr "قبل استئنافك"
+
+msgid "reviewed your appeal and kept the decision"
+msgstr "راجع استئنافك وأبقى القرار"
+
+msgid "reviewed your report. Thank you for helping keep ProNet safe"
+msgstr "راجع بلاغك. شكرًا لمساعدتك في إبقاء ProNet آمنًا"
+
+msgid "filed an appeal against a moderation decision"
+msgstr "قدّم استئنافًا ضد قرار إشراف"
+
+msgid "hid your post while it is being reviewed"
+msgstr "أخفى منشورك أثناء المراجعة"
+
+msgid "A post was hidden automatically after several reports"
+msgstr "تم إخفاء منشور تلقائيًا بعد عدة بلاغات"
+
+msgid "Requests"
+msgstr "الطلبات"
+
+msgid "Archived"
+msgstr "المؤرشفة"
+
+msgid "Archive"
+msgstr "أرشفة"
+
+msgid "Unarchive"
+msgstr "إلغاء الأرشفة"
+
+msgid "Archive this conversation"
+msgstr "أرشفة هذه المحادثة"
+
+msgid "Move back to inbox"
+msgstr "إعادة إلى الوارد"
+
+msgid "Conversation archived."
+msgstr "تمت أرشفة المحادثة."
+
+msgid "Conversation moved back to your inbox."
+msgstr "أُعيدت المحادثة إلى الوارد."
+
+msgid "Accept the message request to reply."
+msgstr "اقبل طلب الرسالة للرد."
+
+msgid "Request accepted. You can reply now."
+msgstr "تم قبول الطلب. يمكنك الرد الآن."
+
+msgid "Request ignored. They are not told."
+msgstr "تم تجاهل الطلب. لن يُبلَّغ."
+
+msgid ""
+"You are not connected. They cannot see whether you read this. Accept to "
+"reply, or block or ignore."
+msgstr "أنتما غير متصلين. لا يرى إن كنت قد قرأت. اقبل للرد أو احظر أو تجاهل."
+
+msgid ""
+"No message requests. Messages from people outside your network wait here "
+"until you accept them."
+msgstr "لا طلبات رسائل. تنتظر هنا رسائل من خارج شبكتك حتى تقبلها."
+
+msgid ""
+"Nothing archived. Archived chats come back to your inbox when someone writes"
+" again."
+msgstr ""
+"لا شيء مؤرشف. تعود المحادثات المؤرشفة إلى الوارد عند وصول رسالة جديدة."
+
+msgid "You cannot send messages here."
+msgstr "لا يمكنك إرسال رسائل هنا."
+
+msgid "You cannot message this person."
+msgstr "لا يمكنك مراسلة هذا الشخص."
+
+msgid "You cannot message yourself."
+msgstr "لا يمكنك مراسلة نفسك."
+
+msgid "Auto-reply"
+msgstr "رد تلقائي"
+
+msgid "Message request sent"
+msgstr "أُرسل طلب الرسالة"
+
+msgid "Message not sent"
+msgstr "لم تُرسل الرسالة"
+
+msgid "Something went wrong."
+msgstr "حدث خطأ ما."
+
+msgid "Are you sure?"
+msgstr "هل أنت متأكد؟"
+
+msgid "Yes, continue"
+msgstr "نعم، تابع"
+
+msgid "OK"
+msgstr "حسنًا"
+
+msgid "Privacy & messaging"
+msgstr "الخصوصية والرسائل"
+
+msgid "Privacy settings saved."
+msgstr "تم حفظ إعدادات الخصوصية."
+
+msgid "Save privacy settings"
+msgstr "حفظ إعدادات الخصوصية"
+
+msgid ""
+"You decide who can reach you, who can find you and what others see about "
+"your activity."
+msgstr "أنت تقرر من يصل إليك ومن يجدك وماذا يرى الآخرون من نشاطك."
+
+msgid "Who can message me"
+msgstr "من يمكنه مراسلتي"
+
+msgid "Who can see my profile"
+msgstr "من يمكنه رؤية ملفي"
+
+msgid "Everyone (non-connections go to message requests)"
+msgstr "الجميع (غير المتصلين إلى طلبات الرسائل)"
+
+msgid "My connections only"
+msgstr "اتصالاتي فقط"
+
+msgid "Nobody new"
+msgstr "لا أحد جديد"
+
+msgid "Everyone on ProNet"
+msgstr "الجميع على ProNet"
+
+msgid ""
+"Connections always land in your inbox. Other people can send one message "
+"request, which waits until you accept, ignore or block it."
+msgstr ""
+"رسائل الاتصالات تصل دائمًا إلى الوارد. يمكن للآخرين إرسال طلب رسالة واحد "
+"ينتظر قبولك أو تجاهلك أو حظرك."
+
+msgid "Show me in search and people suggestions"
+msgstr "أظهرني في البحث واقتراحات الأشخاص"
+
+msgid ""
+"Turn off to stay out of search results and “People you may know”. Your "
+"connections still see you."
+msgstr ""
+"أوقفه لتبقى خارج نتائج البحث و«أشخاص قد تعرفهم». اتصالاتك ما زالوا يرونك."
+
+msgid "Read receipts"
+msgstr "إيصالات القراءة"
+
+msgid ""
+"Show “Seen” in chats. If you turn this off you will not see it from others "
+"either."
+msgstr ""
+"إظهار «تمت المشاهدة» في الدردشات. إن أوقفته فلن تراه من الآخرين أيضًا."
+
+msgid "Reply automatically when someone messages me"
+msgstr "الرد تلقائيًا عند مراسلتي"
+
+msgid ""
+"Sent once per conversation every 24 hours, only to your connections and "
+"accepted chats. It is marked “Auto-reply”."
+msgstr ""
+"يُرسل مرة لكل محادثة كل 24 ساعة، لاتصالاتك والمحادثات المقبولة فقط، ويُعلَّم"
+" «رد تلقائي»."
+
+msgid "Write the message that should be sent automatically."
+msgstr "اكتب الرسالة التي ستُرسل تلقائيًا."
+
+msgid "This profile is private. Only connections can see the rest."
+msgstr "هذا الملف خاص. الاتصالات فقط يرون الباقي."
+
+msgid ""
+"Who can message you, who can find you and your auto-reply live on a separate"
+" page."
+msgstr "من يراسلك ومن يجدك والرد التلقائي في صفحة منفصلة."
+
+msgid "Block %(n)s? You will not see each other any more."
+msgstr "حظر %(n)s؟ لن ترى أحدكما الآخر بعد الآن."
+
+msgid "Growth tools"
+msgstr "أدوات النمو"
+
+msgid "Smart connections"
+msgstr "اتصالات ذكية"
+
+msgid "AI Interview Simulator"
+msgstr "محاكي المقابلات بالذكاء الاصطناعي"
+
+msgid "Interview Simulator"
+msgstr "محاكي المقابلات"
+
+msgid "Career Gap Detector"
+msgstr "كاشف فجوة المهارات"
+
+msgid "Import from GitHub"
+msgstr "استيراد من GitHub"
+
+msgid "Free post boosts"
+msgstr "تعزيز المنشورات مجانًا"
+
+msgid "Invite on WhatsApp"
+msgstr "ادعُ عبر واتساب"
+
+msgid "Share on WhatsApp"
+msgstr "مشاركة عبر واتساب"
+
+msgid "Ask on WhatsApp"
+msgstr "اسأل عبر واتساب"
+
+msgid "Boost"
+msgstr "تعزيز"
+
+msgid "Boosted"
+msgstr "معزَّز"
+
+msgid "Your post is boosted"
+msgstr "منشورك معزَّز"
+
+msgid "Free boost"
+msgstr "تعزيز مجاني"
+
+msgid "Boost it"
+msgstr "عزّزه"
+
+msgid ""
+"Boost this post for free? It will be shown to more people for 48 hours. You "
+"get a few free boosts every month."
+msgstr ""
+"تعزيز هذا المنشور مجانًا؟ سيظهر لعدد أكبر من الناس لمدة 48 ساعة. تحصل على "
+"بضع تعزيزات مجانية كل شهر."
+
+msgid "You can only boost your own posts."
+msgstr "يمكنك تعزيز منشوراتك فقط."
+
+msgid "This post cannot be boosted."
+msgstr "لا يمكن تعزيز هذا المنشور."
+
+msgid "This post is already boosted."
+msgstr "هذا المنشور معزَّز بالفعل."
+
+msgid "You have used all %(n)s free boosts this month."
+msgstr "استخدمت كل التعزيزات المجانية (%(n)s) هذا الشهر."
+
+msgid ""
+"Post boosted for %(h)s hours. You have %(n)s free boosts left this month."
+msgstr ""
+"تم تعزيز المنشور لمدة %(h)s ساعة. بقي لديك %(n)s تعزيزات مجانية هذا الشهر."
+
+msgid "Find my skill gaps"
+msgstr "اكتشف فجوات مهاراتي"
+
+msgid "Desired job"
+msgstr "الوظيفة المطلوبة"
+
+msgid "You already have"
+msgstr "لديك بالفعل"
+
+msgid "Skills to learn"
+msgstr "مهارات للتعلم"
+
+msgid "Your plan"
+msgstr "خطتك"
+
+msgid "Take the skill test"
+msgstr "اجتز اختبار المهارة"
+
+msgid "Do a challenge"
+msgstr "شارك في تحدٍّ"
+
+msgid "Add a project"
+msgstr "أضف مشروعًا"
+
+msgid "Start interview"
+msgstr "ابدأ المقابلة"
+
+msgid "Try again"
+msgstr "حاول مرة أخرى"
+
+msgid "Skip"
+msgstr "تخطَّ"
+
+msgid "Finish"
+msgstr "إنهاء"
+
+msgid "Communication"
+msgstr "التواصل"
+
+msgid "Technical answers"
+msgstr "الإجابات التقنية"
+
+msgid "Problem solving"
+msgstr "حل المشكلات"
+
+msgid "Your scores"
+msgstr "نتائجك"
+
+msgid "Find repositories"
+msgstr "ابحث عن المستودعات"
+
+msgid "Add selected to my portfolio"
+msgstr "أضف المحدد إلى معرض أعمالي"
+
+msgid "WhatsApp number"
+msgstr "رقم واتساب"
+
+msgid "Use international format, e.g. +923001234567."
+msgstr "استخدم الصيغة الدولية، مثل ‎+923001234567."
+
+msgid "Who sees my WhatsApp button"
+msgstr "من يرى زر واتساب الخاص بي"
+
+msgid "See smart matches"
+msgstr "شاهد التوصيات الذكية"
+
+msgid "Is hiring for skills you have"
+msgstr "يوظّف لمهارات تملكها"
+
+msgid "Practise an interview for this role"
+msgstr "تدرّب على مقابلة لهذا الدور"
+
+msgid "Find people who can help"
+msgstr "ابحث عن أشخاص يمكنهم المساعدة"
+
+msgid "Trust & reputation"
+msgstr "الثقة والسمعة"
+
+msgid "Reputation"
+msgstr "السمعة"
+
+msgid "Reputation cannot be bought"
+msgstr "لا يمكن شراء السمعة"
+
+msgid "Your reputation score"
+msgstr "درجة سمعتك"
+
+msgid "How this score is made"
+msgstr "كيف تُحسب هذه الدرجة"
+
+msgid "Client feedback"
+msgstr "آراء العملاء"
+
+msgid "Feedback to give"
+msgstr "آراء لتقديمها"
+
+msgid "Give feedback"
+msgstr "قدّم رأيك"
+
+msgid "Send feedback"
+msgstr "إرسال الرأي"
+
+msgid "Thank you for your feedback."
+msgstr "شكرًا على رأيك."
+
+msgid "Nothing to rate right now."
+msgstr "لا شيء لتقييمه الآن."
+
+msgid "Highly trusted"
+msgstr "موثوق للغاية"
+
+msgid "Trusted"
+msgstr "موثوق"
+
+msgid "Established"
+msgstr "راسخ"
+
+msgid "Emerging"
+msgstr "ناشئ"
+
+msgid "New"
+msgstr "جديد"
+
+msgid "Identity & profile"
+msgstr "الهوية والملف"
+
+msgid "Live-verified skills"
+msgstr "مهارات موثّقة مباشرة"
+
+msgid "Verified experience"
+msgstr "خبرة موثّقة"
+
+msgid "Completed work"
+msgstr "أعمال منجزة"
+
+msgid "Verify your experience"
+msgstr "وثّق خبرتك"
+
+msgid "Ask colleagues to verify"
+msgstr "اطلب من الزملاء التوثيق"
+
+msgid "Ask colleagues to confirm"
+msgstr "اطلب تأكيد الزملاء"
+
+msgid "Colleague requests"
+msgstr "طلبات الزملاء"
+
+msgid "Send requests"
+msgstr "إرسال الطلبات"
+
+msgid "Yes, I confirm"
+msgstr "نعم، أؤكد"
+
+msgid "Verified by colleagues"
+msgstr "موثّق من الزملاء"
+
+msgid "Verified"
+msgstr "موثّق"
+
+msgid "Not verified"
+msgstr "غير موثّق"
+
+msgid "Verified by %(n)s colleagues"
+msgstr "موثّق من %(n)s زملاء"
+
+msgid "Live skill tests"
+msgstr "اختبارات المهارات المباشرة"
+
+msgid "Submit test"
+msgstr "إرسال الاختبار"
+
+msgid "Leave for now"
+msgstr "غادر الآن"
+
+msgid "Time ran out before you submitted."
+msgstr "انتهى الوقت قبل الإرسال."
+
+msgid "You left the test tab too many times, so the attempt was ended."
+msgstr "غادرت تبويب الاختبار مرات كثيرة فانتهت المحاولة."
+
+msgid ""
+"Only people who worked at this company at the same time can confirm. They "
+"are asked once and can decline."
+msgstr "يمكن فقط لمن عمل في هذه الشركة في الوقت نفسه التأكيد."
+
+msgid ""
+"Only confirm what you personally know. False confirmations can lower your "
+"own reputation."
+msgstr "أكّد فقط ما تعرفه شخصيًا."
+
+msgid ""
+"Reputation is calculated from verified facts only. It cannot be bought, "
+"boosted or gifted."
+msgstr ""
+"تُحسب السمعة من حقائق موثّقة فقط. لا يمكن شراؤها أو تعزيزها أو إهداؤها."
+
+msgid "You can only give feedback after working together."
+msgstr "يمكن تقديم الرأي فقط بعد العمل معًا."
+
+msgid "Chat"
+msgstr "دردشة"
+
+msgid "Messaging"
+msgstr "المراسلة"
+
+msgid "Search chats"
+msgstr "ابحث في المحادثات"
+
+msgid "Start a chat"
+msgstr "ابدأ محادثة"
+
+msgid "Open full chat"
+msgstr "افتح المحادثة كاملة"
+
+msgid "Open request"
+msgstr "افتح الطلب"
+
+msgid "You"
+msgstr "أنت"
+
+msgid "No conversations yet. Connect with people to start chatting."
+msgstr "لا توجد محادثات بعد. تواصل مع الناس لبدء الدردشة."
+
+msgid ""
+"Your message request is waiting. You can write again once they accept it."
+msgstr "طلب رسالتك قيد الانتظار. يمكنك الكتابة مجددًا بعد قبوله."
+
+msgid "This is a message request. Open it to accept, ignore or block."
+msgstr "هذا طلب رسالة. افتحه للقبول أو التجاهل أو الحظر."
+
+msgid "%(n)s message request"
+msgstr "%(n)s طلب رسالة"
+
+msgid "%(n)s message requests"
+msgstr "%(n)s طلبات رسائل"
+
+msgid ""
+"Tip: pick your company from the suggestions. Its logo is added automatically"
+" and colleagues at the same company are connected and notified."
+msgstr ""
+"نصيحة: اختر شركتك من الاقتراحات. يُضاف شعارها تلقائيًا ويتم ربط زملائك في "
+"الشركة نفسها وإشعارهم."
+
+msgid ""
+"Tip: pick your university from the suggestions and its logo is added "
+"automatically."
+msgstr "نصيحة: اختر جامعتك من الاقتراحات ويُضاف شعارها تلقائيًا."
+
+msgid "Bold"
+msgstr "غامق"
+
+msgid "Italic"
+msgstr "مائل"
+
+msgid "Underline"
+msgstr "تسطير"
+
+msgid "Heading"
+msgstr "عنوان"
+
+msgid "Bullet list"
+msgstr "قائمة نقطية"
+
+msgid "Numbered list"
+msgstr "قائمة مرقمة"
+
+msgid "Quote"
+msgstr "اقتباس"
+
+msgid "Link"
+msgstr "رابط"
+
+msgid "Emoji"
+msgstr "رموز تعبيرية"
+
+msgid "Clear formatting"
+msgstr "إزالة التنسيق"
+
+msgid "Paste or type a link"
+msgstr "الصق رابطًا أو اكتبه"
+
+msgid "characters"
+msgstr "حرف"
+
+msgid "This text is too long."
+msgstr "هذا النص طويل جدًا."
+
+msgid "Please keep this under %(n)s characters."
+msgstr "يرجى إبقاءه أقل من %(n)s حرفًا."
+
+msgid "Trending hashtags"
+msgstr "الهاشتاغات الرائجة"
+
+msgid "No posts with this hashtag yet."
+msgstr "لا توجد منشورات بهذا الوسم بعد."
+
+msgid "mentioned you in a post"
+msgstr "أشار إليك في منشور"
+
+msgid "People"
+msgstr "الأشخاص"
+
+msgid "Posts"
+msgstr "المنشورات"
+
+msgid "Name or keyword"
+msgstr "الاسم أو كلمة مفتاحية"
+
+msgid "Skill"
+msgstr "المهارة"
+
+msgid "City or country"
+msgstr "المدينة أو الدولة"
+
+msgid "Verified only"
+msgstr "الموثّقون فقط"
+
+msgid ""
+"Find people by name, skill, company, city or headline. Use # to search "
+"hashtags in posts."
+msgstr ""
+"ابحث عن الأشخاص بالاسم أو المهارة أو الشركة أو المدينة أو العنوان. استخدم # "
+"للبحث عن الوسوم في المنشورات."
+
+msgid "Results will appear here."
+msgstr "ستظهر النتائج هنا."
+
+msgid "Type something in the search box to search posts. Try a #hashtag."
+msgstr "اكتب شيئًا في مربع البحث للبحث في المنشورات. جرّب #وسمًا."
+
+msgid "No matching posts found."
+msgstr "لم يتم العثور على منشورات مطابقة."
+
+msgid "Attach"
+msgstr "إرفاق"
+
+msgid "Photos, videos, PDF, PowerPoint, Word, Excel"
+msgstr "صور وفيديوهات وPDF وPowerPoint وWord وExcel"
+
+msgid "A post cannot be empty: add text or an attachment."
+msgstr "لا يمكن أن يكون المنشور فارغًا: أضف نصًا أو مرفقًا."
+
+msgid "You can attach up to %(n)s files to one post."
+msgstr "يمكنك إرفاق ما يصل إلى %(n)s ملفات في المنشور الواحد."
+
+msgid "“%(name)s”: this file type is not allowed."
+msgstr "“%(name)s”: نوع الملف هذا غير مسموح."
+
+msgid "“%(name)s” is larger than %(mb)s MB."
+msgstr "“%(name)s” أكبر من %(mb)s ميغابايت."
+
+msgid "“%(name)s” does not look like a valid %(ext)s file."
+msgstr "“%(name)s” لا تبدو ملف %(ext)s صالحًا."
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Connect your GitHub account"
+msgstr "اربط حساب GitHub الخاص بك"
+
+msgid ""
+"Prove it is your account and show your repositories, stars and languages on "
+"your profile."
+msgstr "أثبت أنه حسابك واعرض مستودعاتك ونجومك ولغاتك على ملفك."
+
+msgid "Connect GitHub"
+msgstr "ربط GitHub"
+
+msgid "repos"
+msgstr "مستودعات"
+
+msgid "Verified GitHub account"
+msgstr "حساب GitHub موثّق"
+
+msgid "GitHub account"
+msgstr "حساب GitHub"
+
+msgid "Your GitHub account"
+msgstr "حسابك على GitHub"
+
+msgid ""
+"Link your GitHub account to prove your work. Only public data is shown on "
+"your profile, and ProNet never stores a GitHub password or token."
+msgstr ""
+"اربط حساب GitHub لإثبات عملك. تُعرض البيانات العامة فقط، ولا يخزّن ProNet "
+"كلمة مرور أو رمز GitHub."
+
+msgid "GitHub account verified and linked."
+msgstr "تم التحقق من حساب GitHub وربطه."
+
+msgid "GitHub data refreshed."
+msgstr "تم تحديث بيانات GitHub."
+
+msgid "GitHub account disconnected."
+msgstr "تم فصل حساب GitHub."
+
+msgid "Verified"
+msgstr "موثّق"
+
+msgid "Repositories"
+msgstr "المستودعات"
+
+msgid "Stars"
+msgstr "النجوم"
+
+msgid "Top languages"
+msgstr "اللغات الأبرز"
+
+msgid "Import repositories to my portfolio"
+msgstr "استيراد المستودعات إلى معرض أعمالي"
+
+msgid "Refresh data"
+msgstr "تحديث البيانات"
+
+msgid "Disconnect"
+msgstr "فصل"
+
+msgid "Disconnect your GitHub account?"
+msgstr "هل تريد فصل حساب GitHub؟"
+
+msgid "Open your GitHub profile settings and edit your Bio."
+msgstr "افتح إعدادات ملفك على GitHub وعدّل السيرة (Bio)."
+
+msgid "Add this code anywhere in the bio, then save:"
+msgstr "أضف هذا الرمز في أي مكان من السيرة ثم احفظ:"
+
+msgid "Come back here and press Verify. You can remove the code afterwards."
+msgstr "عد إلى هنا واضغط تحقق. يمكنك حذف الرمز بعد ذلك."
+
+msgid "Verify"
+msgstr "تحقق"
+
+msgid "Use another account"
+msgstr "استخدم حسابًا آخر"
+
+msgid "Sign in with GitHub"
+msgstr "سجّل الدخول عبر GitHub"
+
+msgid "The quickest way. GitHub confirms that the account is yours."
+msgstr "الطريقة الأسرع. يؤكد GitHub أن الحساب لك."
+
+msgid "Continue with GitHub"
+msgstr "المتابعة عبر GitHub"
+
+msgid "Link with your username"
+msgstr "الربط عبر اسم المستخدم"
+
+msgid "GitHub username or profile link"
+msgstr "اسم مستخدم GitHub أو رابط الملف"
+
+msgid ""
+"Next you will paste a short code into your GitHub bio so we can confirm the "
+"account is yours."
+msgstr ""
+"في الخطوة التالية ستضع رمزًا قصيرًا في سيرتك على GitHub لنتأكد أن الحساب لك."
+
+msgid "Continue"
+msgstr "متابعة"
+
+msgid "Please enter a personal GitHub account, not an organization."
+msgstr "يرجى إدخال حساب شخصي على GitHub وليس منظمة."
+
+msgid "This GitHub account is already linked to another member."
+msgstr "حساب GitHub هذا مرتبط بالفعل بعضو آخر."
+
+msgid ""
+"The code was not found in your GitHub bio yet. Save it on GitHub and try "
+"again."
+msgstr "لم يُعثر على الرمز في سيرتك بعد. احفظه على GitHub وحاول مرة أخرى."
+
+msgid "GitHub sign-in was not completed."
+msgstr "لم يكتمل تسجيل الدخول عبر GitHub."
+
+msgid "Poll"
+msgstr "استطلاع"
+
+msgid "Reels"
+msgstr "ريلز"
+
+msgid "Reel"
+msgstr "ريل"
+
+msgid "Create reel"
+msgstr "إنشاء ريل"
+
+msgid "Create a reel"
+msgstr "إنشاء ريل"
+
+msgid "Share reel"
+msgstr "مشاركة الريل"
+
+msgid "Your reel is live."
+msgstr "ريلك منشور الآن."
+
+msgid "No reels yet"
+msgstr "لا توجد ريلز بعد"
+
+msgid "Be the first to share a short video."
+msgstr "كن أول من يشارك فيديو قصيرا."
+
+msgid "Choose a video for your reel."
+msgstr "اختر فيديو للريل."
+
+msgid "A reel must be a video."
+msgstr "يجب أن يكون الريل فيديو."
+
+msgid "This video is longer than the reel limit."
+msgstr "هذا الفيديو أطول من حد الريل."
+
+msgid "This video is still being processed."
+msgstr "جار معالجة هذا الفيديو."
+
+msgid "Video is being processed. It will play here shortly."
+msgstr "جار معالجة الفيديو وسيعمل قريبا."
+
+msgid ""
+"This video format cannot be played in the browser. Download it to watch."
+msgstr "لا يمكن تشغيل هذا الفيديو في المتصفح. نزّله لمشاهدته."
+
+msgid "views"
+msgstr "مشاهدات"
+
+msgid "Watch as reel"
+msgstr "شاهد كريل"
+
+msgid "Sound"
+msgstr "الصوت"
+
+msgid "Caption"
+msgstr "التعليق"
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "Say something about your reel..."
+msgstr "اكتب شيئا عن الريل..."
+
+msgid "you can use #hashtags and @mentions"
+msgstr "يمكنك استخدام #الوسوم و @الإشارات"
+
+msgid "Your post text is the question. Add 2 to 6 options."
+msgstr "نص منشورك هو السؤال. أضف من 2 إلى 6 خيارات."
+
+msgid "Option 1"
+msgstr "الخيار 1"
+
+msgid "Option 2"
+msgstr "الخيار 2"
+
+msgid "Option 3 (optional)"
+msgstr "الخيار 3 (اختياري)"
+
+msgid "Option 4 (optional)"
+msgstr "الخيار 4 (اختياري)"
+
+msgid "Poll length"
+msgstr "مدة الاستطلاع"
+
+msgid "day"
+msgstr "يوم"
+
+msgid "days"
+msgstr "أيام"
+
+msgid "Poll ended"
+msgstr "انتهى الاستطلاع"
+
+msgid "This poll has ended."
+msgstr "انتهى هذا الاستطلاع."
+
+msgid "Choose one of the options."
+msgstr "اختر أحد الخيارات."
+
+msgid "You have already voted in this poll."
+msgstr "لقد صوّتّ بالفعل."
+
+msgid "A poll needs at least two options."
+msgstr "يحتاج الاستطلاع إلى خيارين على الأقل."
+
+msgid "Write your question in the post text to start a poll."
+msgstr "اكتب سؤالك في نص المنشور لبدء استطلاع."
+
+msgid "Poll options must be different."
+msgstr "يجب أن تكون خيارات الاستطلاع مختلفة."
+
+msgid "mentioned your page in a post"
+msgstr "أشار إلى صفحتك في منشور"
+
+msgid "Company page"
+msgstr "صفحة شركة"
+
+msgid "Hire & Pay"
+msgstr "التوظيف والدفع"
+
+msgid "Post a gig"
+msgstr "انشر مهمة"
+
+msgid ""
+"Post a gig, pick a verified professional and pay safely through escrow. "
+"Money is released only when you are happy."
+msgstr ""
+"انشر مهمة، اختر محترفا موثقا وادفع بأمان عبر الضمان. لا تُصرف الأموال إلا "
+"عند رضاك."
+
+msgid "My work"
+msgstr "أعمالي"
+
+msgid "Post or find a gig"
+msgstr "انشر أو ابحث عن مهمة"
+
+msgid "Client funds escrow"
+msgstr "العميل يودع المبلغ في الضمان"
+
+msgid "Work is delivered"
+msgstr "يتم تسليم العمل"
+
+msgid "Payment is released"
+msgstr "يتم صرف المبلغ"
+
+msgid "Verified talent"
+msgstr "مواهب موثقة"
+
+msgid "Verified Talent"
+msgstr "مواهب موثقة"
+
+msgid "proposals"
+msgstr "عروض"
+
+msgid "No open gigs yet. Be the first to post one."
+msgstr "لا توجد مهام مفتوحة بعد. كن أول من ينشر."
+
+msgid "Search gigs by title or skill"
+msgstr "ابحث عن المهام بالعنوان أو المهارة"
+
+msgid "Held in escrow"
+msgstr "المبلغ المحجوز في الضمان"
+
+msgid "Contracts"
+msgstr "العقود"
+
+msgid "Hired"
+msgstr "تم توظيف"
+
+msgid "Client"
+msgstr "العميل"
+
+msgid "No contracts yet."
+msgstr "لا توجد عقود بعد."
+
+msgid "My gigs"
+msgstr "مهامي"
+
+msgid "You have not posted a gig."
+msgstr "لم تنشر أي مهمة."
+
+msgid "My pending proposals"
+msgstr "عروضي المعلقة"
+
+msgid "No pending proposals."
+msgstr "لا توجد عروض معلقة."
+
+msgid "Freelancer"
+msgstr "المستقل"
+
+msgid "Contract value"
+msgstr "قيمة العقد"
+
+msgid "View gig"
+msgstr "عرض المهمة"
+
+msgid "Rate your experience"
+msgstr "قيّم تجربتك"
+
+msgid "Add funds"
+msgstr "أضف رصيدا"
+
+msgid "Fund escrow"
+msgstr "موّل الضمان"
+
+msgid "Release payment"
+msgstr "صرف الدفعة"
+
+msgid "Ask for revision"
+msgstr "اطلب تعديلا"
+
+msgid "Submit work"
+msgstr "سلّم العمل"
+
+msgid "Refund client"
+msgstr "استرد المبلغ للعميل"
+
+msgid "Open dispute"
+msgstr "افتح نزاعا"
+
+msgid "Split into milestones (optional)"
+msgstr "قسّم إلى مراحل (اختياري)"
+
+msgid "Save milestones"
+msgstr "احفظ المراحل"
+
+msgid "Release this payment to the freelancer?"
+msgstr "هل تصرف هذه الدفعة للمستقل؟"
+
+msgid "What should change?"
+msgstr "ما الذي يجب تغييره؟"
+
+msgid "Delivery note or link"
+msgstr "ملاحظة التسليم أو الرابط"
+
+msgid "Refund the client and cancel this milestone?"
+msgstr "هل تسترد المبلغ للعميل وتلغي هذه المرحلة؟"
+
+msgid "Problem? Explain to a moderator"
+msgstr "مشكلة؟ اشرحها للمشرف"
+
+msgid "Milestone title"
+msgstr "عنوان المرحلة"
+
+msgid ""
+"Professionals who passed live, timed skill tests. Unlock a profile to see "
+"their email and WhatsApp."
+msgstr ""
+"محترفون اجتازوا اختبارات مهارات مباشرة ومحددة الوقت. افتح الملف لرؤية بريدهم"
+" وواتساب."
+
+msgid "Any skill"
+msgstr "أي مهارة"
+
+msgid "Any availability"
+msgstr "أي توفر"
+
+msgid "Full-time"
+msgstr "دوام كامل"
+
+msgid "Contract / freelance"
+msgstr "عقد / عمل حر"
+
+msgid "View contact"
+msgstr "عرض بيانات التواصل"
+
+msgid "Unlock contact"
+msgstr "افتح بيانات التواصل"
+
+msgid "No verified talent matches these filters yet."
+msgstr "لا توجد مواهب موثقة تطابق هذه المرشحات."
+
+msgid "Min score %"
+msgstr "أدنى درجة %"
+
+msgid "Open contract"
+msgstr "افتح العقد"
+
+msgid "Close gig"
+msgstr "أغلق المهمة"
+
+msgid "Close this gig?"
+msgstr "هل تغلق هذه المهمة؟"
+
+msgid "Proposals"
+msgstr "العروض"
+
+msgid "Reputation"
+msgstr "السمعة"
+
+msgid "Accept & start contract"
+msgstr "اقبل وابدأ العقد"
+
+msgid "No proposals yet."
+msgstr "لا توجد عروض بعد."
+
+msgid "Update your proposal"
+msgstr "حدّث عرضك"
+
+msgid "Send a proposal"
+msgstr "أرسل عرضا"
+
+msgid "Send proposal"
+msgstr "أرسل العرض"
+
+msgid "Your proposal"
+msgstr "عرضك"
+
+msgid "ProNet keeps a small fee from each payment you receive."
+msgstr "يحتفظ ProNet برسوم بسيطة من كل دفعة تستلمها."
+
+msgid ""
+"Escrow: the client's money is held safely until the work is approved. If the"
+" client does not respond for 7 days after delivery, payment is released "
+"automatically."
+msgstr ""
+"الضمان: يُحفظ مبلغ العميل بأمان حتى يُعتمد العمل. إذا لم يرد العميل خلال 7 "
+"أيام من التسليم يُصرف المبلغ تلقائيا."
+
+msgid "Platform fee"
+msgstr "رسوم المنصة"
+
+msgid "Up to 6 steps. Amounts must add up to %(a)s."
+msgstr "حتى 6 مراحل. يجب أن يكون مجموع المبالغ %(a)s."
+
+msgid "Unlocking one profile costs PKR %(p)s. Your wallet: %(b)s."
+msgstr "فتح ملف واحد يكلف %(p)s روبية. محفظتك: %(b)s."
+
+msgid "Get listed"
+msgstr "أدرج نفسك"
+
+msgid "Get found by employers"
+msgstr "اجعل أصحاب العمل يجدونك"
+
+msgid ""
+"Pass a skill test, then list yourself. Employers see your name, headline and"
+" test results. Your email and WhatsApp stay hidden until they unlock your "
+"profile."
+msgstr ""
+"اجتز اختبار مهارة ثم أدرج نفسك. يرى أصحاب العمل اسمك وعنوانك ونتائجك. يبقى "
+"بريدك وواتسابك مخفيين حتى يفتحوا ملفك."
+
+msgid "You have not passed a skill test yet."
+msgstr "لم تجتز أي اختبار مهارة بعد."
+
+msgid "Take a skill test"
+msgstr "قدّم اختبار مهارة"
+
+msgid "You can unlist yourself at any time. Blocked members never see you."
+msgstr "يمكنك إلغاء الإدراج في أي وقت. لا يراك الأعضاء المحظورون."
+
+msgid ""
+"Describe the work and your budget. You only pay when you fund escrow with "
+"the person you choose."
+msgstr ""
+"صف العمل وميزانيتك. لا تدفع إلا عندما تموّل الضمان مع الشخص الذي تختاره."
+
+msgid "Publish gig"
+msgstr "انشر المهمة"
+
+msgid "Message on ProNet"
+msgstr "راسل على ProNet"
+
+msgid "Availability"
+msgstr "التوفر"
+
+msgid ""
+"This member chose to be contacted by employers. Please be respectful and do "
+"not share these details."
+msgstr ""
+"اختار هذا العضو أن يتواصل معه أصحاب العمل. يرجى الاحترام وعدم مشاركة هذه "
+"البيانات."
+
+msgid "%(n)s employer unlocked your contact details."
+msgstr "فتح %(n)s صاحب عمل بيانات تواصلك."
+
+msgid "Your account is restricted right now."
+msgstr "حسابك مقيّد حاليا."
+
+msgid "You cannot bid on your own gig."
+msgstr "لا يمكنك التقدم لمهمتك الخاصة."
+
+msgid "This gig is no longer open."
+msgstr "لم تعد هذه المهمة مفتوحة."
+
+msgid "You cannot bid on this gig."
+msgstr "لا يمكنك التقدم لهذه المهمة."
+
+msgid "Only the client can accept a proposal."
+msgstr "العميل وحده يستطيع قبول العرض."
+
+msgid "This proposal can no longer be accepted."
+msgstr "لم يعد بالإمكان قبول هذا العرض."
+
+msgid "Full project"
+msgstr "المشروع كاملا"
+
+msgid "Not allowed."
+msgstr "غير مسموح."
+
+msgid "Milestones cannot be changed after funding has started."
+msgstr "لا يمكن تغيير المراحل بعد بدء التمويل."
+
+msgid "Use 1 to 6 milestones."
+msgstr "استخدم من 1 إلى 6 مراحل."
+
+msgid "Milestone amounts must add up to %(amount)s."
+msgstr "يجب أن يكون مجموع مبالغ المراحل %(amount)s."
+
+msgid "Only the client can fund this."
+msgstr "العميل وحده يستطيع تمويل ذلك."
+
+msgid "This milestone is already funded."
+msgstr "تم تمويل هذه المرحلة بالفعل."
+
+msgid "Your wallet balance is too low. Add funds first."
+msgstr "رصيد محفظتك غير كاف. أضف رصيدا أولا."
+
+msgid "Work can only be submitted for a funded milestone."
+msgstr "يمكن تسليم العمل لمرحلة ممولة فقط."
+
+msgid "Only the client can release payment."
+msgstr "العميل وحده يستطيع صرف الدفعة."
+
+msgid "Nothing to release."
+msgstr "لا شيء لصرفه."
+
+msgid "Please explain the problem."
+msgstr "يرجى شرح المشكلة."
+
+msgid "Not in dispute."
+msgstr "ليس في نزاع."
+
+msgid "This member is not listed."
+msgstr "هذا العضو غير مدرج."
+
+msgid "Your gig is live. Proposals will appear here."
+msgstr "مهمتك منشورة. ستظهر العروض هنا."
+
+msgid "Proposal sent."
+msgstr "تم إرسال العرض."
+
+msgid "Please check your proposal: "
+msgstr "يرجى مراجعة عرضك: "
+
+msgid "Proposal accepted. Fund the first milestone to start the work."
+msgstr "تم قبول العرض. موّل المرحلة الأولى لبدء العمل."
+
+msgid "Gig closed."
+msgstr "تم إغلاق المهمة."
+
+msgid "Enter valid amounts."
+msgstr "أدخل مبالغ صحيحة."
+
+msgid "Milestones saved."
+msgstr "تم حفظ المراحل."
+
+msgid "Money is now held safely in escrow."
+msgstr "المبلغ محفوظ الآن في الضمان."
+
+msgid "Work submitted. The client can now release payment."
+msgstr "تم تسليم العمل. يستطيع العميل الآن صرف الدفعة."
+
+msgid "Payment released."
+msgstr "تم صرف الدفعة."
+
+msgid "Revision requested."
+msgstr "تم طلب تعديل."
+
+msgid "The client was refunded."
+msgstr "تم استرداد المبلغ للعميل."
+
+msgid "Dispute opened. A ProNet moderator will review it."
+msgstr "تم فتح النزاع. سيراجعه مشرف ProNet."
+
+msgid "Contact details unlocked."
+msgstr "تم فتح بيانات التواصل."
+
+msgid "Pass at least one skill test first, then you can be listed."
+msgstr "اجتز اختبار مهارة واحدا على الأقل أولا ثم يمكنك الإدراج."
+
+msgid "Budget must be between 100 and 5,000,000."
+msgstr "يجب أن تكون الميزانية بين 100 و5,000,000."
+
+msgid "Choose 1 to 365 days."
+msgstr "اختر من 1 إلى 365 يوما."
+
+msgid "Price must be between 100 and 5,000,000."
+msgstr "يجب أن يكون السعر بين 100 و5,000,000."
+
+msgid "Open"
+msgstr "مفتوحة"
+
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Closed"
+msgstr "مغلقة"
+
+msgid "What needs to be done"
+msgstr "ما المطلوب إنجازه"
+
+msgid "Skills needed (comma separated)"
+msgstr "المهارات المطلوبة (مفصولة بفاصلة)"
+
+msgid "Budget (PKR)"
+msgstr "الميزانية (PKR)"
+
+msgid "Delivery time (days)"
+msgstr "مدة التسليم (أيام)"
+
+msgid "Accepted"
+msgstr "مقبول"
+
+msgid "Declined"
+msgstr "مرفوض"
+
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+msgid "Why you are the right person"
+msgstr "لماذا أنت الشخص المناسب"
+
+msgid "Your price (PKR)"
+msgstr "سعرك (PKR)"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Not funded"
+msgstr "غير ممول"
+
+msgid "In escrow"
+msgstr "في الضمان"
+
+msgid "Work submitted"
+msgstr "تم تسليم العمل"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Refunded"
+msgstr "مُسترد"
+
+msgid "In dispute"
+msgstr "في نزاع"
+
+msgid "Full-time or contract"
+msgstr "دوام كامل أو عقد"
+
+msgid "List me in Verified Talent"
+msgstr "أدرجني في المواهب الموثقة"
+
+msgid "Short note for employers"
+msgstr "ملاحظة قصيرة لأصحاب العمل"
+
+msgid "sent a proposal for your gig"
+msgstr "أرسل عرضا لمهمتك"
+
+msgid "accepted your proposal"
+msgstr "قبل عرضك"
+
+msgid "funded a milestone in escrow"
+msgstr "موّل مرحلة في الضمان"
+
+msgid "submitted work for your review"
+msgstr "سلّم عملا لمراجعتك"
+
+msgid "asked for a revision"
+msgstr "طلب تعديلا"
+
+msgid "released your payment"
+msgstr "صرف دفعتك"
+
+msgid "refunded the escrow payment"
+msgstr "استرد مبلغ الضمان"
+
+msgid "opened a dispute on a milestone"
+msgstr "فتح نزاعا على مرحلة"
+
+msgid "unlocked your contact details in Verified Talent"
+msgstr "فتح بيانات تواصلك في المواهب الموثقة"
+
+msgid "Escrow funded"
+msgstr "تمويل الضمان"
+
+msgid "Escrow payment"
+msgstr "دفعة الضمان"
+
+msgid "Escrow refund"
+msgstr "استرداد الضمان"
+
+msgid "Talent unlock"
+msgstr "فتح موهبة"
+
+msgid "Gig"
+msgstr "مهمة"
+
+msgid "Freelancers"
+msgstr "المستقلون"
+
+msgid "Gigs"
+msgstr "المهام"
+
+msgid "Find projects"
+msgstr "ابحث عن مشاريع"
+
+msgid "Active freelancers"
+msgstr "المستقلون النشطون"
+
+msgid "Active freelancer"
+msgstr "مستقل نشط"
+
+msgid ""
+"Members who are available for projects right now. Invite them to your gig."
+msgstr "أعضاء متاحون للمشاريع الآن. ادعُهم إلى مهمتك."
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "hr"
+msgstr "ساعة"
+
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+msgid "No active freelancers found."
+msgstr "لم يتم العثور على مستقلين نشطين."
+
+msgid "Search by skill, name or what they do"
+msgstr "ابحث بالمهارة أو الاسم أو التخصص"
+
+msgid ""
+"Open client projects ranked by how well they fit the skills on your profile."
+msgstr "مشاريع العملاء المفتوحة مرتبة حسب توافقها مع مهارات ملفك."
+
+msgid "You are active"
+msgstr "أنت نشط"
+
+msgid "Freelance status"
+msgstr "حالة العمل الحر"
+
+msgid ""
+"Turn on “Active freelancer” so clients can find you and you get notified "
+"about matching projects."
+msgstr "فعّل «مستقل نشط» ليجدك العملاء وتصلك إشعارات بالمشاريع المناسبة."
+
+msgid "I am available for freelance work"
+msgstr "أنا متاح للعمل الحر"
+
+msgid "Search results"
+msgstr "نتائج البحث"
+
+msgid "No open projects match your search."
+msgstr "لا توجد مشاريع مفتوحة تطابق بحثك."
+
+msgid "Matching your skills"
+msgstr "مطابقة لمهاراتك"
+
+msgid ""
+"No open project matches your skills right now. We will notify you when one "
+"is posted."
+msgstr "لا يوجد مشروع مفتوح يطابق مهاراتك الآن. سنخبرك عند نشر مشروع."
+
+msgid "Add skills to your profile to see matching projects."
+msgstr "أضف مهارات إلى ملفك لرؤية المشاريع المطابقة."
+
+msgid "Browse all gigs"
+msgstr "تصفح كل المهام"
+
+msgid "Search all open projects by title or skill"
+msgstr "ابحث في كل المشاريع بالعنوان أو المهارة"
+
+msgid "Invite to a gig"
+msgstr "ادعُه إلى مهمة"
+
+msgid "match"
+msgstr "تطابق"
+
+msgid "Suggested freelancers for your gigs"
+msgstr "مستقلون مقترحون لمهامك"
+
+msgid "for"
+msgstr "لـ"
+
+msgid "Invited"
+msgstr "تمت الدعوة"
+
+msgid "Invite"
+msgstr "ادعُ"
+
+msgid ""
+"When you are available, your profile shows an “Active freelancer” badge, you"
+" see projects that match your skills, and clients looking for your skills "
+"are told about you."
+msgstr ""
+"عند توفرك تظهر على ملفك شارة «مستقل نشط»، وترى المشاريع المطابقة لمهاراتك، "
+"ويُخبَر العملاء الباحثون عن مهاراتك بشأنك."
+
+msgid ""
+"Add your skills to your profile first: matching only works with the skills "
+"you list."
+msgstr ""
+"أضف مهاراتك إلى ملفك أولا: التطابق يعتمد على المهارات التي تدرجها فقط."
+
+msgid "Projects for you"
+msgstr "مشاريع لك"
+
+msgid "See all matching projects"
+msgstr "عرض كل المشاريع المطابقة"
+
+msgid "Freelancers for your gig"
+msgstr "مستقلون لمهمتك"
+
+msgid "Browse freelancers"
+msgstr "تصفح المستقلين"
+
+msgid "Suggested freelancers"
+msgstr "مستقلون مقترحون"
+
+msgid "Active freelancers whose skills match this gig."
+msgstr "مستقلون نشطون تطابق مهاراتهم هذه المهمة."
+
+msgid "Issued"
+msgstr "صدرت"
+
+msgid "Expired"
+msgstr "منتهية"
+
+msgid "Valid until"
+msgstr "صالحة حتى"
+
+msgid "Credential ID"
+msgstr "معرّف الاعتماد"
+
+msgid "Open PDF"
+msgstr "افتح PDF"
+
+msgid "No certificate file uploaded."
+msgstr "لم يتم رفع ملف الشهادة."
+
+msgid "Verify on issuer website"
+msgstr "تحقق على موقع الجهة المانحة"
+
+msgid "Open project link"
+msgstr "افتح رابط المشروع"
+
+msgid "Available for freelance work"
+msgstr "متاح للعمل الحر"
+
+msgid "More from {{ n }}"
+msgstr "المزيد من {{ n }}"
+
+msgid "Featured"
+msgstr "مميز"
+
+msgid "Project showcase"
+msgstr "معرض المشاريع"
+
+msgid "Certificates"
+msgstr "الشهادات"
+
+msgid "No certificates yet."
+msgstr "لا توجد شهادات بعد."
+
+msgid ""
+"Show your best work: a cover, screenshots, your role and what you achieved."
+msgstr "اعرض أفضل أعمالك: غلاف ولقطات ودورك وما حققته."
+
+msgid "Upload a photo or PDF of the certificate so visitors can see it."
+msgstr "ارفع صورة أو PDF للشهادة ليراها الزوار."
+
+msgid "Screenshots (you can pick several)"
+msgstr "لقطات الشاشة (يمكنك اختيار عدة)"
+
+msgid "Current screenshots"
+msgstr "اللقطات الحالية"
+
+msgid "Up to {{ n }} images per project."
+msgstr "حتى {{ n }} صور لكل مشروع."
+
+msgid "Freelance: busy"
+msgstr "العمل الحر: مشغول"
+
+msgid "Available for freelance projects"
+msgstr "متاح لمشاريع العمل الحر"
+
+msgid "%(n)d freelancer(s) with matching skills were told about it."
+msgstr "تم إخبار %(n)d مستقل(ين) بمهارات مطابقة."
+
+msgid "You are now shown as an active freelancer."
+msgstr "تظهر الآن كمستقل نشط."
+
+msgid "Your freelance status is saved (not available)."
+msgstr "تم حفظ حالتك (غير متاح)."
+
+msgid "You are shown as busy."
+msgstr "تظهر كمشغول."
+
+msgid "Invitation sent to %(n)s."
+msgstr "تم إرسال الدعوة إلى %(n)s."
+
+msgid "You already invited %(n)s to this gig."
+msgstr "لقد دعوت %(n)s إلى هذه المهمة بالفعل."
+
+msgid "That rate looks too high."
+msgstr "هذا السعر يبدو مرتفعا جدا."
+
+msgid "I am available for freelance projects"
+msgstr "أنا متاح لمشاريع العمل الحر"
+
+msgid "What you do (e.g. Django developer)"
+msgstr "ماذا تعمل (مثل مطور Django)"
+
+msgid "Hourly rate (PKR, optional)"
+msgstr "السعر بالساعة (روبية، اختياري)"
+
+msgid "Cover image"
+msgstr "صورة الغلاف"
+
+msgid "Your role"
+msgstr "دورك"
+
+msgid "Client / company (optional)"
+msgstr "العميل / الشركة (اختياري)"
+
+msgid "Completed on"
+msgstr "تاريخ الإنجاز"
+
+msgid "Show first on my profile"
+msgstr "اعرضه أولا في ملفي"
+
+msgid "Expiry date (leave empty if it does not expire)"
+msgstr "تاريخ الانتهاء (اتركه فارغا إن لم تنتهِ)"
+
+msgid "Certificate image or PDF"
+msgstr "صورة الشهادة أو PDF"
+
+msgid "Expiry cannot be before the issue date."
+msgstr "لا يمكن أن يسبق الانتهاء تاريخ الإصدار."
+
+msgid "You can have up to %(n)d screenshots per project."
+msgstr "يمكنك إضافة حتى %(n)d لقطات لكل مشروع."
+
+msgid "“%(n)s”: allowed types are %(t)s."
+msgstr "«%(n)s»: الأنواع المسموحة هي %(t)s."
+
+msgid "“%(n)s” is too large."
+msgstr "«%(n)s» كبير جدا."
+
+msgid "“%(n)s” does not look like a valid %(e)s file."
+msgstr "«%(n)s» لا يبدو ملف %(e)s صالحا."
+
+msgid "posted a gig that matches your skills"
+msgstr "نشر مهمة تطابق مهاراتك"
+
+msgid "is available for freelance work that matches your gig"
+msgstr "متاح للعمل الحر بما يطابق مهمتك"
+
+msgid "invited you to send a proposal"
+msgstr "دعاك لإرسال عرض"
+
+msgid "Fresh from your network"
+msgstr "جديد من شبكتك"
+
+msgid "Create"
+msgstr "إنشاء"
+
+msgid "Light / dark mode"
+msgstr "الوضع الفاتح / الداكن"
+
+msgid "Love"
+msgstr "أحببته"
+
+msgid "Haha"
+msgstr "هاها"
+
+msgid "Wow"
+msgstr "واو"
+
+msgid "Sad"
+msgstr "حزين"
+
+msgid "Angry"
+msgstr "غاضب"
+
+msgid "Reactions"
+msgstr "التفاعلات"
+
+msgid "Skill Passport"
+msgstr "جواز المهارات"
+
+msgid "My Skill Passport"
+msgstr "جواز مهاراتي"
+
+msgid "Verified jobs"
+msgstr "وظائف موثقة"
+
+msgid "Gigs completed"
+msgstr "مشاريع مكتملة"
+
+msgid "Share your passport"
+msgstr "شارك جوازك"
+
+msgid "Download / print as PDF"
+msgstr "تنزيل / طباعة PDF"
+
+msgid "Your gap plan"
+msgstr "خطة سد الفجوة"
+
+msgid "See your gap plan"
+msgstr "اعرض خطة سد الفجوة"
+
+msgid "Prove what you already have"
+msgstr "أثبت ما لديك"
+
+msgid "Mentors"
+msgstr "المرشدون"
+
+msgid "Mentor marketplace"
+msgstr "سوق المرشدين"
+
+msgid "Find a mentor"
+msgstr "ابحث عن مرشد"
+
+msgid "Become a mentor"
+msgstr "كن مرشداً"
+
+msgid "My sessions"
+msgstr "جلساتي"
+
+msgid "Request a session"
+msgstr "اطلب جلسة"
+
+msgid "Join the session"
+msgstr "انضم إلى الجلسة"
+
+msgid "Pay-per-Result"
+msgstr "الدفع مقابل النتيجة"
+
+msgid "Pay-per-Result hiring"
+msgstr "التوظيف بالدفع مقابل النتيجة"
+
+msgid "Pay-per-Result Hiring"
+msgstr "التوظيف بالدفع مقابل النتيجة"
+
+msgid "Hire: pay on result"
+msgstr "وظّف: ادفع عند النتيجة"
+
+msgid "Success fee"
+msgstr "رسوم النجاح"
+
+msgid "I joined"
+msgstr "لقد انضممت"
+
+msgid "Work jobs (WhatsApp)"
+msgstr "وظائف العمل (واتساب)"
+
+msgid "Work jobs on WhatsApp"
+msgstr "وظائف العمل على واتساب"
+
+msgid "Find workers"
+msgstr "ابحث عن عمال"
+
+msgid "Find skilled workers"
+msgstr "ابحث عن عمال مهرة"
+
+msgid "My work profile"
+msgstr "ملفي المهني"
+
+msgid "Quick work profile"
+msgstr "ملف عمل سريع"
+
+msgid "Apply on WhatsApp"
+msgstr "قدّم عبر واتساب"
+
+msgid "Post a job"
+msgstr "انشر وظيفة"
+
+msgid "Speak to type"
+msgstr "تحدّث للكتابة"
+
+msgid "Voice language"
+msgstr "لغة الصوت"
+
+msgid "Articles"
+msgstr "مقالات"
+
+msgid "Write an article"
+msgstr "اكتب مقالاً"
+
+msgid "Reading list"
+msgstr "قائمة القراءة"
+
+msgid "My articles"
+msgstr "مقالاتي"
+
+msgid "Latest"
+msgstr "الأحدث"
+
+msgid "Popular"
+msgstr "الأكثر شيوعاً"
+
+msgid "Publish"
+msgstr "نشر"
+
+msgid "Save draft"
+msgstr "حفظ المسودة"
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "Drafts"
+msgstr "المسودات"
+
+msgid "Published"
+msgstr "منشور"
+
+msgid "Add a cover image"
+msgstr "أضف صورة الغلاف"
+
+msgid "Allow comments"
+msgstr "السماح بالتعليقات"
+
+msgid "In this article"
+msgstr "في هذا المقال"
+
+msgid "Share on my feed"
+msgstr "شارك في صفحتي"
+
+msgid "Saved"
+msgstr "تم الحفظ"
+
+msgid "Save for later"
+msgstr "احفظ لوقت لاحق"
+
+msgid "Report this article"
+msgstr "الإبلاغ عن هذا المقال"
+
+msgid "Write your first article"
+msgstr "اكتب مقالك الأول"
+
+msgid "Browse articles"
+msgstr "تصفح المقالات"
+
+msgid "Article published."
+msgstr "تم نشر المقال."
+
+msgid "Draft saved."
+msgstr "تم حفظ المسودة."
+
+msgid "Saved to your reading list."
+msgstr "تم الحفظ في قائمة القراءة."
+
+msgid "Removed from your reading list."
+msgstr "تمت الإزالة من قائمة القراءة."
+
+msgid "commented on your article"
+msgstr "علّق على مقالك"
+
+msgid "Article"
+msgstr "مقال"
+
+msgid "Post analytics"
+msgstr "تحليلات المنشورات"
+
+msgid "Post sent to %(n)d connection(s)."
+msgstr "تم إرسال المنشور إلى %(n)d من الاتصالات."
+
+msgid "Reach"
+msgstr "الوصول"
+
+msgid "Recent likes"
+msgstr "أحدث الإعجابات"
+
+msgid "Repost"
+msgstr "إعادة نشر"
+
+msgid "Repost to my feed"
+msgstr "إعادة النشر في خلاصتي"
+
+msgid "Reposted to your feed."
+msgstr "تمت إعادة النشر في خلاصتك."
+
+msgid "Say hello to %(n)s 👋"
+msgstr "قل مرحبًا لـ %(n)s 👋"
+
+msgid "Search conversations..."
+msgstr "ابحث في المحادثات..."
+
+msgid "Search your connections..."
+msgstr "ابحث في اتصالاتك..."
+
+msgid "See all"
+msgstr "عرض الكل"
+
+msgid "See who liked this"
+msgstr "اطّلع على من أعجبه هذا"
+
+msgid "Seen"
+msgstr "تمت المشاهدة"
+
+msgid "Select a conversation or start a new one with a connection."
+msgstr "اختر محادثة أو ابدأ محادثة جديدة مع أحد اتصالاتك."
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Send in message"
+msgstr "إرسال في رسالة"
+
+msgid "Sent"
+msgstr "تم الإرسال"
+
+msgid "Share"
+msgstr "مشاركة"
+
+msgid "Share post"
+msgstr "مشاركة المنشور"
+
+msgid "Shared a post"
+msgstr "شارك منشورًا"
+
+msgid "Shares"
+msgstr "المشاركات"
+
+msgid "Start a conversation"
+msgstr "ابدأ محادثة"
+
+msgid "This post is no longer available."
+msgstr "هذا المنشور لم يعد متاحًا."
+
+msgid "View post analytics"
+msgstr "عرض تحليلات المنشور"
+
+msgid "Write a message..."
+msgstr "اكتب رسالة..."
+
+msgid "You are no longer connected, so you cannot send new messages."
+msgstr "لم تعد متصلًا بهذا الشخص، لذا لا يمكنك إرسال رسائل جديدة."
+
+msgid "You can only message people you are connected with."
+msgstr "يمكنك مراسلة الأشخاص المتصلين بك فقط."
+
+msgid "You cannot repost your own post."
+msgstr "لا يمكنك إعادة نشر منشورك."
+
+msgid "You have already reposted this."
+msgstr "لقد أعدت نشر هذا مسبقًا."
+
+msgid "You have no connections yet."
+msgstr "ليس لديك اتصالات بعد."
+
+msgid "You have not posted anything yet."
+msgstr "لم تنشر أي شيء بعد."
+
+msgid "You:"
+msgstr "أنت:"
+
+msgid "Your messages"
+msgstr "رسائلك"
+
+msgid "Your recent posts"
+msgstr "منشوراتك الأخيرة"
+
+msgid "impressions"
+msgstr "مرات ظهور"
+
+msgid "reach"
+msgstr "وصول"
+
+msgid "reposted this"
+msgstr "أعاد نشر هذا"
+
+msgid "shared your post"
+msgstr "شارك منشورك"
+
+msgid "shares"
+msgstr "مشاركات"
+
+msgid "Incorrect email or password. Please try again."
+msgstr "البريد الإلكتروني أو كلمة المرور غير صحيحة. حاول مرة أخرى."
+
+msgid "This account is inactive."
+msgstr "هذا الحساب غير نشط."
+
+msgid "At least 8 characters"
+msgstr "8 أحرف على الأقل"
+
+msgid "An account with this email already exists."
+msgstr "يوجد حساب بهذا البريد الإلكتروني مسبقًا."
+
+msgid "The two passwords do not match."
+msgstr "كلمتا المرور غير متطابقتين."
+
+msgid "Headline"
+msgstr "العنوان المهني"
+
+msgid "Location"
+msgstr "الموقع"
+
+msgid "Profile photo"
+msgstr "صورة الملف الشخصي"
+
+msgid "Banner image"
+msgstr "صورة الغلاف"
+
+msgid "e.g. Software Engineer at Acme"
+msgstr "مثال: مهندس برمجيات في Acme"
+
+msgid "City, Country"
+msgstr "المدينة، الدولة"
+
+msgid "Tell people about yourself..."
+msgstr "عرّف الآخرين بنفسك..."
+
+msgid "This time zone does not belong to the selected country."
+msgstr "هذه المنطقة الزمنية لا تنتمي إلى الدولة المختارة."
+
+msgid "Title"
+msgstr "المسمى الوظيفي"
+
+msgid "Company"
+msgstr "الشركة"
+
+msgid "Start date"
+msgstr "تاريخ البدء"
+
+msgid "End date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "School / University"
+msgstr "المدرسة / الجامعة"
+
+msgid "Degree"
+msgstr "الدرجة العلمية"
+
+msgid "Field of study"
+msgstr "مجال الدراسة"
+
+msgid "Start year"
+msgstr "سنة البدء"
+
+msgid "End year"
+msgstr "سنة الانتهاء"
+
+msgid "Add a skill, e.g. Python"
+msgstr "أضف مهارة، مثل Python"
+
+msgid "I currently work here"
+msgstr "أعمل هنا حاليًا"
+
+msgid "Enter an end date or tick \"I currently work here\"."
+msgstr "أدخل تاريخ الانتهاء أو حدّد \"أعمل هنا حاليًا\"."
+
+msgid "End date cannot be before the start date."
+msgstr "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء."
+
+msgid "End year cannot be before the start year."
+msgstr "لا يمكن أن تكون سنة الانتهاء قبل سنة البدء."
+
+msgid "Welcome to ProNet! Let's complete your profile."
+msgstr "مرحبًا بك في ProNet! لنكمل ملفك الشخصي."
+
+msgid "Profile updated."
+msgstr "تم تحديث الملف الشخصي."
+
+msgid "%(label)s saved."
+msgstr "تم حفظ %(label)s."
+
+msgid "%(label)s entry deleted."
+msgstr "تم حذف إدخال %(label)s."
+
+msgid "You already have this skill."
+msgstr "هذه المهارة موجودة لديك بالفعل."
+
+msgid "Please enter a skill name."
+msgstr "يرجى إدخال اسم المهارة."
+
+msgid "Preferences saved."
+msgstr "تم حفظ التفضيلات."
+
+msgid "Image must be smaller than %(mb)s MB."
+msgstr "يجب أن يكون حجم الصورة أقل من %(mb)s ميغابايت."
+
+msgid "Share something with your network..."
+msgstr "شارك شيئًا مع شبكتك..."
+
+msgid "A post cannot be empty: add text or an image."
+msgstr "لا يمكن أن يكون المنشور فارغًا: أضف نصًا أو صورة."
+
+msgid "Write a comment..."
+msgstr "اكتب تعليقًا..."
+
+msgid "A comment cannot be empty."
+msgstr "لا يمكن أن يكون التعليق فارغًا."
+
+msgid "Post published."
+msgstr "تم نشر المنشور."
+
+msgid "Post deleted."
+msgstr "تم حذف المنشور."
+
+msgid "You cannot delete this comment."
+msgstr "لا يمكنك حذف هذا التعليق."
+
+msgid "You cannot connect with yourself."
+msgstr "لا يمكنك الاتصال بنفسك."
+
+msgid "You are now connected with %(name)s."
+msgstr "أصبحت الآن على اتصال مع %(name)s."
+
+msgid "A request already exists."
+msgstr "الطلب موجود بالفعل."
+
+msgid "Connection request sent to %(name)s."
+msgstr "تم إرسال طلب اتصال إلى %(name)s."
+
+msgid "You accepted %(name)s's request."
+msgstr "لقد قبلت طلب %(name)s."
+
+msgid "Request ignored."
+msgstr "تم تجاهل الطلب."
+
+msgid "Invalid action."
+msgstr "إجراء غير صالح."
+
+msgid "Request withdrawn."
+msgstr "تم سحب الطلب."
+
+msgid "%(name)s was removed from your connections."
+msgstr "تمت إزالة %(name)s من اتصالاتك."
+
+msgid "sent you a connection request"
+msgstr "أرسل لك طلب اتصال"
+
+msgid "accepted your connection request"
+msgstr "قبل طلب الاتصال الخاص بك"
+
+msgid "liked your post"
+msgstr "أعجب بمنشورك"
+
+msgid "commented on your post"
+msgstr "علّق على منشورك"
+
+msgid "Professional network, reimagined"
+msgstr "الشبكة المهنية بحلّة جديدة"
+
+msgid "Where careers connect and grow."
+msgstr "حيث تتصل المسارات المهنية وتنمو."
+
+msgid ""
+"Build your professional identity, connect with the right people and discover"
+" new opportunities every day."
+msgstr ""
+"ابنِ هويتك المهنية، وتواصل مع الأشخاص المناسبين، واكتشف فرصًا جديدة كل يوم."
+
+msgid "Smart networking"
+msgstr "تواصل ذكي"
+
+msgid "Direct connections with verified professionals"
+msgstr "اتصال مباشر مع محترفين موثّقين"
+
+msgid "A profile that stands out"
+msgstr "ملف شخصي يتميّز"
+
+msgid "Experience, education and skills in one place"
+msgstr "الخبرة والتعليم والمهارات في مكان واحد"
+
+msgid "Live professional feed"
+msgstr "خلاصة مهنية مباشرة"
+
+msgid "Updates, ideas and insights in real time"
+msgstr "تحديثات وأفكار ورؤى في الوقت الفعلي"
+
+msgid "Professionals"
+msgstr "محترفون"
+
+msgid "Companies"
+msgstr "شركات"
+
+msgid "Live feed"
+msgstr "تحديثات مباشرة"
+
+msgid "Secure, encrypted sessions"
+msgstr "جلسات آمنة ومشفّرة"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Welcome back"
+msgstr "مرحبًا بعودتك"
+
+msgid "Sign in to your account"
+msgstr "سجّل الدخول إلى حسابك"
+
+msgid "Email address"
+msgstr "البريد الإلكتروني"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Show password"
+msgstr "إظهار كلمة المرور"
+
+msgid "New to ProNet?"
+msgstr "جديد على ProNet؟"
+
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+msgid ""
+"Choose your language, country and time zone. Dates and times across ProNet "
+"follow your time zone."
+msgstr ""
+"اختر لغتك ودولتك ومنطقتك الزمنية. تتبع التواريخ والأوقات في ProNet منطقتك "
+"الزمنية."
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Country & time zone"
+msgstr "الدولة والمنطقة الزمنية"
+
+msgid "Country"
+msgstr "الدولة"
+
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
+msgid "Save preferences"
+msgstr "حفظ التفضيلات"
+
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+msgid "Open to work"
+msgstr "متاح للعمل"
+
+msgid "About"
+msgstr "نبذة"
+
+msgid "Tell people about yourself."
+msgstr "عرّف الآخرين بنفسك."
+
+msgid "Add now"
+msgstr "أضف الآن"
+
+msgid "Experience"
+msgstr "الخبرة"
+
+msgid "Add experience"
+msgstr "إضافة خبرة"
+
+msgid "Present"
+msgstr "الحاضر"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Delete this entry?"
+msgstr "هل تريد حذف هذا الإدخال؟"
+
+msgid "No experience added yet."
+msgstr "لم تتم إضافة أي خبرة بعد."
+
+msgid "Education"
+msgstr "التعليم"
+
+msgid "Add education"
+msgstr "إضافة تعليم"
+
+msgid "No education added yet."
+msgstr "لم تتم إضافة أي تعليم بعد."
+
+msgid "Skills"
+msgstr "المهارات"
+
+msgid "No skills added yet."
+msgstr "لم تتم إضافة أي مهارات بعد."
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Activity"
+msgstr "النشاط"
+
+msgid "No posts yet."
+msgstr "لا توجد منشورات بعد."
+
+msgid "No headline yet"
+msgstr "لا يوجد عنوان مهني بعد"
+
+msgid "Keep your professional details up to date."
+msgstr "حافظ على تحديث بياناتك المهنية."
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Join"
+msgstr "انضم"
+
+msgid "Build your professional identity."
+msgstr "ابنِ هويتك المهنية."
+
+msgid ""
+"A free account takes one minute. Then your profile, connections and feed are"
+" ready."
+msgstr "حساب مجاني في دقيقة واحدة. بعدها يصبح ملفك واتصالاتك وخلاصتك جاهزة."
+
+msgid "Join and start building your network"
+msgstr "انضم وابدأ ببناء شبكتك"
+
+msgid "First name"
+msgstr "الاسم الأول"
+
+msgid "Last name"
+msgstr "اسم العائلة"
+
+msgid "Weak"
+msgstr "ضعيفة"
+
+msgid "Fair"
+msgstr "مقبولة"
+
+msgid "Good"
+msgstr "جيدة"
+
+msgid "Strong"
+msgstr "قوية"
+
+msgid "Confirm password"
+msgstr "تأكيد كلمة المرور"
+
+msgid "Agree & Join"
+msgstr "موافقة وانضمام"
+
+msgid "Already a member?"
+msgstr "هل أنت عضو بالفعل؟"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search people"
+msgstr "ابحث عن أشخاص"
+
+msgid ""
+"Use the search box above to find people by name, skill, headline or "
+"location."
+msgstr ""
+"استخدم مربع البحث أعلاه للعثور على أشخاص بالاسم أو المهارة أو العنوان المهني"
+" أو الموقع."
+
+msgid "No matching people found."
+msgstr "لم يتم العثور على أشخاص مطابقين."
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "Results for “%(q)s”"
+msgstr "نتائج “%(q)s”"
+
+msgid "Edit %(label)s"
+msgstr "تعديل %(label)s"
+
+msgid "Add %(label)s"
+msgstr "إضافة %(label)s"
+
+msgid "Photo"
+msgstr "صورة"
+
+msgid "Discover"
+msgstr "اكتشف"
+
+msgid "Your feed is empty"
+msgstr "خلاصتك فارغة"
+
+msgid "Connect with people or check the Discover tab."
+msgstr "تواصل مع الآخرين أو تصفّح تبويب \"اكتشف\"."
+
+msgid "Grow my network"
+msgstr "نمِّ شبكتي"
+
+msgid "Your local time"
+msgstr "وقتك المحلي"
+
+msgid "Change"
+msgstr "تغيير"
+
+msgid "Add your headline"
+msgstr "أضف عنوانك المهني"
+
+msgid "Back to feed"
+msgstr "العودة إلى الخلاصة"
+
+msgid "My network"
+msgstr "شبكتي"
+
+msgid "Manage your connections and invitations."
+msgstr "أدر اتصالاتك ودعواتك."
+
+msgid "Invitations"
+msgstr "الدعوات"
+
+msgid "Sent requests"
+msgstr "الطلبات المرسلة"
+
+msgid "Connections"
+msgstr "الاتصالات"
+
+msgid "Remove this connection?"
+msgstr "هل تريد إزالة هذا الاتصال؟"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "No connections yet. Start with the suggestions below."
+msgstr "لا توجد اتصالات بعد. ابدأ بالاقتراحات أدناه."
+
+msgid "People you may know"
+msgstr "أشخاص قد تعرفهم"
+
+msgid "No suggestions right now."
+msgstr "لا توجد اقتراحات حاليًا."
+
+msgid "Notifications"
+msgstr "الإشعارات"
+
+msgid "Mark all as read"
+msgstr "تحديد الكل كمقروء"
+
+msgid "No notifications yet."
+msgstr "لا توجد إشعارات بعد."
+
+msgid "Newer"
+msgstr "الأحدث"
+
+msgid "Older"
+msgstr "الأقدم"
+
+msgid "Page %(n)s of %(total)s"
+msgstr "صفحة %(n)s من %(total)s"
+
+msgid "Connect"
+msgstr "اتصال"
+
+msgid "Withdraw request"
+msgstr "سحب الطلب"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Withdraw"
+msgstr "سحب"
+
+msgid "Accept"
+msgstr "قبول"
+
+msgid "Ignore"
+msgstr "تجاهل"
+
+msgid "Connected"
+msgstr "متصل"
+
+msgid "Search people, skills, locations..."
+msgstr "ابحث عن أشخاص ومهارات ومواقع..."
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "Alerts"
+msgstr "التنبيهات"
+
+msgid "Me"
+msgstr "أنا"
+
+msgid "View profile"
+msgstr "عرض الملف الشخصي"
+
+msgid "Edit profile"
+msgstr "تعديل الملف الشخصي"
+
+msgid "Language & region"
+msgstr "اللغة والمنطقة"
+
+msgid "Admin panel"
+msgstr "لوحة الإدارة"
+
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+msgid "ProNet member"
+msgstr "عضو في ProNet"
+
+msgid "Delete this post?"
+msgstr "هل تريد حذف هذا المنشور؟"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "likes"
+msgstr "إعجابات"
+
+msgid "comments"
+msgstr "تعليقات"
+
+msgid "Liked"
+msgstr "أعجبني"
+
+msgid "Like"
+msgstr "إعجاب"
+
+msgid "Comment"
+msgstr "تعليق"
+
+msgid "Post"
+msgstr "نشر"
+
+msgid "No comments yet. Be the first!"
+msgstr "لا توجد تعليقات بعد. كن أول من يعلّق!"
+
+msgid "%(t)s ago"
+msgstr "منذ %(t)s"
+
+msgid "<b>%(n)s</b> connection"
+msgid_plural "<b>%(n)s</b> connections"
+msgstr[0] "<b>%(n)s</b> اتصال"
+msgstr[1] "<b>%(n)s</b> اتصال"
+msgstr[2] "<b>%(n)s</b> اتصالان"
+msgstr[3] "<b>%(n)s</b> اتصالات"
+msgstr[4] "<b>%(n)s</b> اتصالًا"
+msgstr[5] "<b>%(n)s</b> اتصال"

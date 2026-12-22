@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Reports" %}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{% trans "Reports" %}</h1></div></div>
+{% include "moderation/_tabs.html" %}
+<nav class="tabs sub"><a class="{% if status == 'open' %}active{% endif %}" href="?tab=open">{% trans "Open" %} ({{ counts.open }})</a><a class="{% if status == 'upheld' %}active{% endif %}" href="?tab=upheld">{% trans "Action taken" %} ({{ counts.upheld }})</a><a class="{% if status == 'dismissed' %}active{% endif %}" href="?tab=dismissed">{% trans "Dismissed" %} ({{ counts.dismissed }})</a><a class="{% if status == 'overturned' %}active{% endif %}" href="?tab=overturned">{% trans "Overturned" %} ({{ counts.overturned }})</a></nav>
+<div class="card section">
+{% for r in page.object_list %}
+<a class="rep-row" href="{{ r.get_absolute_url }}">
+  <span class="mod-dot {{ r.status }}"></span>
+  <div class="rep-main"><b>{{ r.target_user.full_name }}</b> <span class="chip">{{ r.get_reason_display }}</span> <span class="chip">{% if r.kind == "post" %}{% trans "Post" %}{% elif r.kind == "comment" %}{% trans "Comment" %}{% else %}{% trans "Profile" %}{% endif %}</span>
+    <div class="muted small">{{ r.snapshot|default:"-"|truncatechars:140 }}</div>
+    <div class="muted xs">{% trans "by" %} {{ r.reporter.full_name }} · {% trans "weight" %} {{ r.weight }} · {{ r.created|timesince }} {% trans "ago" %}</div></div>
+  <span class="chip {% if r.status == 'open' %}warn{% endif %}">{{ r.get_status_display }}</span>
+</a>
+{% empty %}<p class="muted">{% trans "Nothing here." %}</p>{% endfor %}
+</div>
+{% include "partials/pager.html" with page=page %}
+{% endblock %}

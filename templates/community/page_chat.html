@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Message" %} · {{ c.name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{{ c.get_absolute_url }}">{% include "partials/icon.html" with name="chevron" %}<span> {{ c.name }}</span></a>
+<div class="card pm-wrap">
+  <div class="pm-head"><span class="job-logo sm"><span>{{ c.initials }}</span></span><div><b>{{ c.name }}</b><div class="muted xs">{% trans "Usually replies within a day. Page admins can see this conversation." %}</div></div></div>
+  <div class="pm-body">
+    {% for m in msgs %}
+    <div class="pm-msg {% if m.from_page %}from-page{% else %}mine{% endif %}"><div class="pm-bubble">{{ m.body|linebreaksbr }}</div><div class="muted xs">{% if m.from_page %}{{ c.name }} · {% endif %}{{ m.created|timesince }} {% trans "ago" %}</div></div>
+    {% empty %}<p class="muted center small">{% trans "Start the conversation. Say hello to the page." %}</p>{% endfor %}
+  </div>
+  <form method="post" class="pm-form">{% csrf_token %}{{ form.body }}<button class="btn btn-primary btn-sm" type="submit">{% include "partials/icon.html" with name="send" %} {% trans "Send" %}</button>
+    {% for e in form.body.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</form>
+</div>
+{% endblock %}

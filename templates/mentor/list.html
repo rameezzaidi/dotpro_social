@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mentors" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "mentor/_tabs.html" with tab="list" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="users" %}</span><div><h1>{% trans "Mentor marketplace" %}</h1><p class="muted small">{% trans "Book a paid 30-minute session with an experienced professional. Your payment stays in escrow until the session is done." %}</p></div></div>
+<form class="filters card section" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search by topic, skill or name' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+{% for m in rows %}{% with r=m.rating %}
+<div class="card job-card"><a href="{{ m.get_absolute_url }}">{% include "partials/avatar.html" with u=m.user size="lg" %}</a>
+  <div class="job-main"><a class="job-title" href="{{ m.get_absolute_url }}">{{ m.user.full_name }}{% if m.user.is_verified %} ✓{% endif %}</a><div class="muted small">{{ m.headline }}{% if r.0 %} · ★ {{ r.0 }} ({{ r.1 }}){% endif %}</div>
+    <div class="chips tight">{% for t in m.topic_list %}<span class="chip">{{ t }}</span>{% endfor %}</div></div>
+  <div class="job-side"><span class="chip chip-ok">PKR {{ m.price }}</span><a class="btn btn-primary btn-sm" href="{{ m.get_absolute_url }}">{% trans "Book" %}</a></div></div>
+{% endwith %}{% empty %}<div class="card section center"><p class="muted">{% trans "No mentors found yet." %}</p><a class="btn btn-primary btn-sm" href="{% url 'mentor:me' %}">{% trans "Become the first mentor" %}</a></div>{% endfor %}
+{% endblock %}

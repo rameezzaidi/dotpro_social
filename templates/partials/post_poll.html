@@ -1,0 +1,10 @@
+{% load i18n richtext %}{% poll_state post user as ps %}{% if ps %}
+<div class="poll">
+  {% if ps.show %}
+    {% for o in ps.options %}<div class="poll-row {% if o.id == ps.mine %}mine{% endif %}"><span class="poll-fill" style="width:{{ o.pct }}%"></span><span class="poll-txt">{{ o.text }}{% if o.id == ps.mine %} ✓{% endif %}</span><b>{{ o.pct }}%</b></div>{% endfor %}
+  {% else %}
+    <form method="post" action="{% url 'feed:poll_vote' post.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for o in ps.options %}<button class="poll-opt" type="submit" name="option" value="{{ o.id }}">{{ o.text }}</button>{% endfor %}</form>
+  {% endif %}
+  <div class="muted xs">{% blocktrans count n=ps.total %}{{ n }} vote{% plural %}{{ n }} votes{% endblocktrans %} · {% if ps.open %}{% blocktrans with t=ps.poll.ends_at|timeuntil %}ends in {{ t }}{% endblocktrans %}{% else %}{% trans "Poll ended" %}{% endif %}</div>
+</div>{% endif %}

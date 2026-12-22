@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Give feedback" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'trust:feedback' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Feedback to give" %}</span></a>
+<form class="card section" method="post">{% csrf_token %}
+  <h2>{{ subject.full_name }}</h2><p class="muted">{{ context }}</p>
+  <div class="stars">{% for i in "54321" %}<input type="radio" id="st{{ i }}" name="rating" value="{{ i }}" required><label for="st{{ i }}" title="{{ i }}">★</label>{% endfor %}</div>
+  <label class="field"><span>{% trans "Your experience (optional)" %}</span><textarea name="text" rows="4" data-rich="1" data-max="1000"></textarea></label>
+  <p class="muted xs">{% trans "Feedback is public on their profile and cannot be edited. Be honest and fair." %}</p>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Send feedback" %}</button></div>
+</form>
+{% endblock %}

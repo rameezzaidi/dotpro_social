@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Trust & reputation" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{% trans "Trust & reputation" %}</h1><p class="muted small">{% trans "Your reputation is earned from verified skills, colleague-confirmed experience, completed work and client feedback. It can never be bought." %}</p></div></div>
+<a class="card section gap-head row-link" href="{% url 'trust:score' user.slug %}"><div><h2>{% trans "Your reputation score" %}</h2><p class="muted">{{ rep.label }} · {% trans "see the full breakdown" %}</p></div><div class="gap-ring" style="--p:{{ rep.score }}"><b>{{ rep.score }}</b><span>/100</span></div></a>
+<div class="grid-2">
+  <a class="card section test-card" href="{% url 'trust:requests' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="network" %}</span><h3>{% trans "Colleague requests" %}</h3><p class="muted small">{% blocktrans with n=pending_requests %}{{ n }} waiting for your answer.{% endblocktrans %}</p></a>
+  <a class="card section test-card" href="{% url 'trust:feedback' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="award" %}</span><h3>{% trans "Feedback to give" %}</h3><p class="muted small">{% blocktrans with n=pending_feedback %}{{ n }} people you worked with.{% endblocktrans %}</p></a>
+  <a class="card section test-card" href="{% url 'proof:assessments' %}"><span class="kpi-ic">{% include "partials/icon.html" with name="shield" %}</span><h3>{% trans "Live skill tests" %}</h3><p class="muted small">{% trans "PHP, Laravel, React, Python, Excel and more. Pass to earn a verified badge." %}</p></a>
+</div>
+<h3 class="section-title">{% trans "Verify your experience" %}</h3>
+{% for e in experiences %}<a class="card section row-link" href="{% url 'trust:experience' e.pk %}"><b>{{ e.title }}</b> <span class="muted">{{ e.company }}</span>
+  {% if e.trust.verified %}<span class="chip chip-ok">{% trans "Verified" %} · {{ e.trust.count }}</span>{% elif e.trust.count %}<span class="chip warn">{{ e.trust.count }} {% trans "confirmed" %}</span>{% else %}<span class="chip">{% trans "Not verified" %}</span>{% endif %}</a>
+{% empty %}<div class="card section"><p class="muted">{% trans "Add work experience to ask colleagues to verify it." %}</p></div>{% endfor %}
+{% endblock %}

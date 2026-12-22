@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Post" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'feed:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to feed" %}</span></a>
+{% include "partials/post.html" with detail=True %}
+{% endblock %}

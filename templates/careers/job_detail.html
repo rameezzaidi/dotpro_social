@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'careers:jobs' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "All jobs" %}</span></a>
+<div class="card section">
+  <div class="section-head"><div><h1>{{ job.title }}</h1>
+    <div class="muted">{% if job.company %}<a href="{{ job.company.get_absolute_url }}">{{ job.company.name }}</a>{% else %}<a href="{{ job.poster.get_absolute_url }}">{{ job.poster.full_name }}</a>{% endif %}{% if job.location %} · {{ job.location }}{% endif %}</div></div>
+    {% if score is not None %}<div class="match big"><b>{{ score }}%</b><span>{% trans "match" %}</span></div>{% endif %}</div>
+  <div class="chips tight"><span class="chip">{{ job.get_kind_display }}</span><span class="chip">{{ job.get_workplace_display }}</span>{% if job.budget_text %}<span class="chip chip-ok">{{ job.budget_text }}</span>{% endif %}{% if job.deadline %}<span class="chip">{% trans "Apply before" %} {{ job.deadline|date:"DATE_FORMAT" }}</span>{% endif %}{% if not job.accepting %}<span class="chip warn">{% trans "Closed" %}</span>{% endif %}</div>
+  <div class="rich job-desc">{{ job.description|rich }}</div>
+  {% if job.skill_list %}<h3>{% trans "Skills" %}</h3><div class="skill-row">{% for sk in job.skill_list %}<span class="sk {% if sk in matched %}hit{% endif %}">{{ sk }}</span>{% endfor %}</div>
+  {% if missing %}<p class="muted small">{% trans "Skills you are missing:" %} {{ missing|join:", " }} · <a href="{% url 'proof:assessments' %}">{% trans "Prove your skills" %}</a> · <a href="{% url 'trust:gap' job.pk %}"><b>{% trans "See your gap plan" %}</b></a> · <a href="{% url 'ai:tool' 'cover_letter' %}?job={{ job.pk }}">{% trans "Draft a cover letter with AI" %}</a></p>{% endif %}{% endif %}
+  <div class="form-actions" style="justify-content:flex-start">
+    {% if wa_url %}<a class="btn btn-wa btn-sm" href="{{ wa_url }}" target="_blank" rel="noopener">{% include "partials/icon.html" with name="send" %} {% trans "Ask on WhatsApp" %}</a>{% endif %}
+    <form method="post" action="{% url 'careers:job_save' job.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% include "partials/icon.html" with name="bookmark" %} {% if saved %}{% trans "Saved" %}{% else %}{% trans "Save" %}{% endif %}</button></form>
+    {% if mine %}<a class="btn btn-outline btn-sm" href="{% url 'careers:applicants' job.pk %}">{% trans "View applicants" %}</a><a class="btn btn-ghost btn-sm" href="{% url 'careers:job_edit' job.pk %}">{% trans "Edit" %}</a>{% endif %}
+  </div>
+</div>
+{% if application %}
+<div class="card section"><h3>{% trans "Your application" %}</h3><span class="chip chip-ok">{{ application.get_status_display }}</span> <span class="muted small">{{ application.created|date:"DATE_FORMAT" }}</span></div>
+{% elif form %}
+<form class="card section" method="post">{% csrf_token %}<h3>{% if job.kind == "freelance" %}{% trans "Send your proposal" %}{% else %}{% trans "Apply now" %}{% endif %}</h3>
+  {% include "partials/form_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Submit application" %}</button></div></form>
+{% endif %}
+{% endblock %}

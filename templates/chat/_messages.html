@@ -1,0 +1,9 @@
+{% load i18n %}{% for m in chat_messages %}{% ifchanged m.created|date:"Y-m-d" %}<div class="day-sep" data-day><span>{{ m.created|date:"DATE_FORMAT" }}</span></div>{% endifchanged %}<div class="msg {% if m.sender_id == user.id %}mine{% else %}theirs{% endif %}" data-id="{{ m.id }}">
+  <div class="bubble">
+    {% if m.shared_post_id %}
+      {% if m.shared_post %}{% include "partials/embedded_post.html" with p=m.shared_post %}{% else %}{% include "partials/embedded_post.html" with p=None %}{% endif %}
+    {% endif %}
+    {% if m.body %}<div class="msg-text">{{ m.body|linebreaksbr|urlize }}</div>{% endif %}
+    <div class="msg-meta">{% if m.is_auto %}<span class="auto-tag">{% include "partials/icon.html" with name="clock" %} {% trans "Auto-reply" %}</span> {% endif %}{{ m.created|date:"TIME_FORMAT" }}{% if m.sender_id == user.id and not m.is_auto %}{% with seen=m.read %}<span class="ticks{% if seen and receipts %} seen{% endif %}" title="{% if seen and receipts %}{% trans 'Seen' %}{% else %}{% trans 'Sent' %}{% endif %}">{% include "partials/icon.html" with name="check" %}{% if seen and receipts %}{% include "partials/icon.html" with name="check" %}{% endif %}</span>{% endwith %}{% endif %}</div>
+  </div>
+</div>{% endfor %}

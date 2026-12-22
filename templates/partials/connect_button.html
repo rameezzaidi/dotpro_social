@@ -1,0 +1,11 @@
+{% load i18n %}{# expects: uid, status, pk #}
+{% if status == "none" %}
+  <form method="post" action="{% url 'network:connect' uid %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-outline btn-sm" type="submit">{% include "partials/icon.html" with name="plus" %} {% trans "Connect" %}</button></form>
+{% elif status == "sent" %}
+  <form method="post" action="{% url 'network:withdraw' pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-ghost btn-sm" type="submit" title="{% trans 'Withdraw request' %}">{% trans "Pending" %} · {% trans "Withdraw" %}</button></form>
+{% elif status == "received" %}
+  <form method="post" action="{% url 'network:respond' pk 'accept' %}" style="display:inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Accept" %}</button></form>
+  <form method="post" action="{% url 'network:respond' pk 'ignore' %}" style="display:inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Ignore" %}</button></form>
+{% elif status == "connected" %}
+  <span class="chip chip-ok">{% include "partials/icon.html" with name="check" %} {% trans "Connected" %}</span>
+{% endif %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My reports" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="flag" %}</span><div><h1>{% trans "My reports" %}</h1><p class="muted small">{% blocktrans with w=weight %}Your report weight: <b>{{ w }}</b> (0.25 to 2.0). It rises when staff confirm your reports.{% endblocktrans %}</p></div></div>
+<div class="card section">
+{% for r in items %}<div class="person"><span class="mod-dot {{ r.status }}"></span><div class="person-info"><b>{{ r.target_user.full_name }}</b> · <span class="muted">{{ r.get_reason_display }}</span>
+  <div class="muted xs">{{ r.created|timesince }} {% trans "ago" %} · {% if r.kind == "post" %}{% trans "Post" %}{% elif r.kind == "comment" %}{% trans "Comment" %}{% else %}{% trans "Profile" %}{% endif %}</div></div>
+  <span class="chip {% if r.status == 'upheld' %}chip-ok{% elif r.status == 'open' %}warn{% endif %}">{{ r.get_status_display }}</span></div>
+{% empty %}<p class="muted">{% trans "You have not reported anything." %}</p>{% endfor %}
+</div>
+{% endblock %}

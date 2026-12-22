@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ s.role }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'growth:interview' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Interview Simulator" %}</span></a>
+<div class="card section gap-head"><div><h1>{{ s.role }}</h1><p class="muted">{{ s.summary }}</p></div><div class="gap-ring" style="--p:{{ s.overall }}"><b>{{ s.overall }}</b><span>/100</span></div></div>
+<div class="card section"><h3>{% trans "Your scores" %}</h3>
+  {% for label, v in scores %}<div class="bar-row"><span>{{ label }}</span><div class="sbar"><i style="width:{{ v }}%"></i></div><b>{{ v }}</b></div>{% endfor %}</div>
+{% for a in answers %}<div class="card section"><div class="muted xs">{% trans "Question" %} {{ a.order }} · {{ a.score }}/100</div><b>{{ a.question }}</b>
+  {% if a.answered and a.answer %}<p class="prewrap small ans">{{ a.answer }}</p><div class="prewrap small tips">{{ a.feedback }}</div>{% else %}<p class="muted small">{% trans "Skipped." %}</p>{% endif %}</div>{% endfor %}
+<div class="form-actions" style="justify-content:flex-start"><a class="btn btn-primary" href="{% url 'growth:interview' %}?role={{ s.role|urlencode }}">{% trans "Try again" %}</a><a class="btn btn-ghost" href="{% url 'growth:gap' %}?role={{ s.role|urlencode }}">{% trans "Check my skill gaps" %}</a></div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% load richtext %}
+{% load i18n %}<div class="card job-card"><div class="job-logo"><span>{{ g.initials }}</span></div>
+  <div class="job-main"><a class="job-title" href="{{ g.get_absolute_url }}">{{ g.name }}</a><div class="muted small">{{ g.description|plain|truncatechars:110 }}</div>
+  <div class="muted xs">{{ g.n }} {% trans "members" %} · {% if g.privacy == "private" %}{% trans "Private" %}{% else %}{% trans "Public" %}{% endif %}{% if g.pending %} · {% trans "Request pending" %}{% endif %}</div></div></div>

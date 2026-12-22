@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "GitHub account" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'growth:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Growth tools" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{% trans "Your GitHub account" %}</h1><p class="muted small">{% trans "Link your GitHub account to prove your work. Only public data is shown on your profile, and ProNet never stores a GitHub password or token." %}</p></div></div>
+{% if error %}<div class="card section"><p class="bad-text">{{ error }}</p></div>{% endif %}
+
+{% if acc and acc.verified %}
+<div class="card section gh-card">
+  <div class="gh-head">{% if acc.avatar_url %}<img class="gh-av" src="{{ acc.avatar_url }}" alt="" referrerpolicy="no-referrer">{% endif %}
+    <div><h3>{{ acc.name|default:acc.login }} <span class="chip chip-ok">{% trans "Verified" %}</span></h3><a href="{{ acc.html_url }}" target="_blank" rel="noopener nofollow">github.com/{{ acc.login }}</a></div></div>
+  <div class="pstats gh-stats"><div class="pstat"><b>{{ acc.public_repos }}</b><span>{% trans "Repositories" %}</span></div><div class="pstat"><b>{{ acc.stars }}</b><span>{% trans "Stars" %}</span></div><div class="pstat"><b>{{ acc.followers }}</b><span>{% trans "Followers" %}</span></div></div>
+  {% if acc.top_languages %}<p class="muted small">{% trans "Top languages" %}: <b>{{ acc.top_languages }}</b></p>{% endif %}
+  <div class="form-actions" style="justify-content:flex-start;gap:8px">
+    <a class="btn btn-primary" href="{% url 'growth:github' %}?q={{ acc.login }}">{% trans "Import repositories to my portfolio" %}</a>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="refresh"><button class="btn btn-outline" type="submit">{% trans "Refresh data" %}</button></form>
+    <form method="post" data-confirm="{% trans 'Disconnect your GitHub account?' %}">{% csrf_token %}<input type="hidden" name="action" value="disconnect"><button class="btn btn-ghost" type="submit">{% trans "Disconnect" %}</button></form>
+  </div>
+</div>
+{% elif acc %}
+<div class="card section">
+  <h3>{% blocktrans with l=acc.login %}Verify that github.com/{{ l }} is yours{% endblocktrans %}</h3>
+  <ol class="steps"><li>{% trans "Open your GitHub profile settings and edit your Bio." %}</li>
+    <li>{% trans "Add this code anywhere in the bio, then save:" %} <code class="gh-code">{{ acc.verify_code }}</code></li>
+    <li>{% trans "Come back here and press Verify. You can remove the code afterwards." %}</li></ol>
+  <div class="form-actions" style="justify-content:flex-start;gap:8px">
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="verify"><button class="btn btn-primary" type="submit">{% trans "Verify" %}</button></form>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="disconnect"><button class="btn btn-ghost" type="submit">{% trans "Use another account" %}</button></form>
+  </div>
+</div>
+{% else %}
+{% if oauth %}<div class="card section"><h3>{% trans "Sign in with GitHub" %}</h3><p class="muted small">{% trans "The quickest way. GitHub confirms that the account is yours." %}</p><a class="btn btn-primary" href="{% url 'growth:github_oauth' %}">{% trans "Continue with GitHub" %}</a></div>{% endif %}
+<form class="card section" method="post">{% csrf_token %}<input type="hidden" name="action" value="start">
+  <h3>{% trans "Link with your username" %}</h3>
+  <label class="field"><span>{% trans "GitHub username or profile link" %}</span><input type="text" name="q" maxlength="200" placeholder="octocat  or  github.com/octocat" required></label>
+  <p class="muted small">{% trans "Next you will paste a short code into your GitHub bio so we can confirm the account is yours." %}</p>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Continue" %}</button></div>
+</form>
+{% endif %}
+{% endblock %}

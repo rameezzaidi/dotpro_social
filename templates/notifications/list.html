@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="bell" %}</span><div><h1>{% trans "Notifications" %}</h1></div>
+  <form method="post" action="{% url 'notifications:read_all' %}" style="margin-inline-start:auto">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Mark all as read" %}</button></form>
+</div>
+<div class="card section">
+  {% for n in items %}
+  <a class="notif {% if n.was_unread %}unread{% endif %}" href="{{ n.url }}">
+    {% include "partials/avatar.html" with u=n.actor size="md" %}
+    <div><b>{{ n.actor.full_name }}</b> {{ n.text }}.<div class="muted xs" title="{{ n.created|date:'DATETIME_FORMAT' }}">{% blocktrans with t=n.created|timesince %}{{ t }} ago{% endblocktrans %}</div></div>
+  </a>
+  {% empty %}<p class="muted">{% trans "No notifications yet." %}</p>{% endfor %}
+  {% if page.has_other_pages %}
+  <div class="pager">
+    {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?page={{ page.previous_page_number }}">{% trans "Newer" %}</a>{% endif %}
+    <span class="muted small">{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+    {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?page={{ page.next_page_number }}">{% trans "Older" %}</a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

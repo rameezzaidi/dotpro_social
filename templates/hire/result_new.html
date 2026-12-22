@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Hire: pay on result" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="verified" %}</span><div><h1>{% trans "Hire: pay on result" %}</h1><p class="muted small">{{ app.applicant.full_name }} · {{ app.job.title }}</p></div></div>
+<div class="card section"><p>{% blocktrans with p=pct %}You pay ProNet a success fee of {{ p }}% of the first monthly salary, and only if the hire sticks. The fee is locked in escrow when the candidate confirms they joined. If they stay for the chosen period it is paid; if they leave earlier you get it back.{% endblocktrans %}</p></div>
+<form class="card section" method="post">{% csrf_token %}
+  <label>{% trans "Position" %}<input type="text" name="position" value="{{ app.job.title }}" maxlength="140" required></label>
+  <label>{% trans "Monthly salary (PKR)" %}<input type="number" name="salary" value="{{ default_salary }}" min="5000" required></label>
+  <label>{% trans "Success is counted after" %}<select name="hold"><option value="30">30 {% trans "days" %}</option><option value="60">60 {% trans "days" %}</option><option value="90">90 {% trans "days" %}</option></select></label>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Send offer" %}</button></div>
+</form>
+{% endblock %}

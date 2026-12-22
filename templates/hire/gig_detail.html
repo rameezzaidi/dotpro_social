@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n richtext %}
+{% block title %}{{ gig.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'hire:gigs' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Hire & Pay" %}</span></a>
+<div class="card section">
+  <div class="section-head"><h1 style="margin:0">{{ gig.title }}</h1><span class="chip chip-ok">PKR {{ gig.budget|floatformat:"-2" }}</span></div>
+  <p class="muted small"><a href="{{ gig.client.get_absolute_url }}">{{ gig.client.full_name }}</a>{% if gig.client.is_verified %} ✓{% endif %} · {{ gig.days }} {% trans "days" %} · <span class="chip">{{ gig.get_status_display }}</span></p>
+  {% if gig.skill_list %}<div class="chips tight">{% for s in gig.skill_list %}<span class="chip">{{ s }}</span>{% endfor %}</div>{% endif %}
+  <div class="rich" style="margin-top:12px">{{ gig.description|rich }}</div>
+  {% if contract %}<p><a class="btn btn-primary btn-sm" href="{{ contract.get_absolute_url }}">{% trans "Open contract" %}</a></p>{% endif %}
+  {% if is_client and gig.status == "open" %}<form method="post" action="{% url 'hire:gig_close' gig.pk %}" data-confirm="{% trans 'Close this gig?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Close gig" %}</button></form>{% endif %}
+</div>
+{% if is_client %}
+<div class="card section"><h3>{% trans "Proposals" %} ({{ proposals|length }})</h3>
+  {% for p in proposals %}<div class="proposal"><div class="section-head"><span>{% include "partials/avatar.html" with u=p.freelancer size="sm" %} <a href="{{ p.freelancer.get_absolute_url }}"><b>{{ p.freelancer.full_name }}</b></a>{% if p.freelancer.is_verified %} ✓{% endif %}<span class="muted xs"> · {{ p.freelancer.headline }}</span></span><span><span class="chip chip-ok">PKR {{ p.price|floatformat:"-2" }}</span> <span class="chip">{{ p.days }} {% trans "days" %}</span></span></div>
+    <div class="rich small">{{ p.cover|rich }}</div>
+    <div class="row-gap"><a class="btn btn-ghost btn-sm" href="{% url 'trust:score' p.freelancer.slug %}">{% trans "Reputation" %}</a>
+    {% if p.status == "pending" and gig.status == "open" %}<form method="post" action="{% url 'hire:accept' p.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Accept & start contract" %}</button></form>{% else %}<span class="chip">{{ p.get_status_display }}</span>{% endif %}</div></div>
+  {% empty %}<p class="muted small">{% trans "No proposals yet." %}</p>{% endfor %}</div>
+{% if suggested %}<div class="card section"><h3>{% trans "Suggested freelancers" %}</h3><p class="muted xs">{% trans "Active freelancers whose skills match this gig." %}</p>
+  {% for s in suggested %}<div class="person"><div class="person-info"><a class="person-name" href="{{ s.f.user.get_absolute_url }}">{{ s.f.user.full_name }}</a>{% if s.f.user.is_verified %} ✓{% endif %} <span class="match">{{ s.pct }}% {% trans "match" %}</span><div class="muted xs">{{ s.f.headline|default:s.f.user.headline }}{% if s.hit %} · {{ s.hit|join:", " }}{% endif %}</div></div>
+    {% if s.invited %}<span class="chip">{% trans "Invited" %}</span>{% else %}<form method="post" action="{% url 'hire:invite' gig.pk s.f.user_id %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Invite" %}</button></form>{% endif %}</div>{% endfor %}</div>{% endif %}
+{% elif gig.status == "open" %}
+<form class="card section" method="post" action="{% url 'hire:bid' gig.pk %}">{% csrf_token %}<h3>{% if mine %}{% trans "Update your proposal" %}{% else %}{% trans "Send a proposal" %}{% endif %}</h3>{% include "partials/form_fields.html" %}
+  <p class="muted xs">{% trans "ProNet keeps a small fee from each payment you receive." %}</p>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Send proposal" %}</button></div></form>
+{% elif mine %}<div class="card section"><p class="muted">{% trans "Your proposal" %}: <span class="chip">{{ mine.get_status_display }}</span></p></div>{% endif %}
+{% endblock %}

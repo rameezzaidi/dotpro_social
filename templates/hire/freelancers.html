@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Freelancers" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="network" %}</span><div><h1>{% trans "Active freelancers" %}</h1><p class="muted small">{% trans "Members who are available for projects right now. Invite them to your gig." %}</p></div>
+  <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'hire:gig_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Post a gig" %}</a></div>
+<form class="filters card section" method="get"><input type="search" name="q" value="{{ q }}" data-suggest="skill" data-all autocomplete="off" placeholder="{% trans 'Search by skill, name or what they do' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button>{% if q %}<a class="btn btn-ghost btn-sm" href="{% url 'hire:freelancers' %}">{% trans "Clear" %}</a>{% endif %}</form>
+{% for r in rows %}<div class="card section fl-card">{% include "partials/avatar.html" with u=r.f.user size="lg" %}
+  <div class="fl-main"><a class="person-name" href="{{ r.f.user.get_absolute_url }}"><b>{{ r.f.user.full_name }}</b></a>{% if r.f.user.is_verified %} ✓{% endif %} <span class="chip frl">● {% trans "Active" %}</span>
+    <div class="small">{{ r.f.headline|default:r.f.user.headline }}</div>
+    <div class="muted xs">{% trans "Reputation" %} {{ r.rep.score }} · {{ r.rep.label }}{% if r.f.rate %} · PKR {{ r.f.rate }}/{% trans "hr" %}{% endif %}{% if r.f.user.location %} · {{ r.f.user.location }}{% endif %}</div>
+    {% if r.skills %}<div class="chips tight">{% for s in r.skills %}<span class="chip">{{ s }}</span>{% endfor %}</div>{% endif %}</div>
+  <div class="row-gap"><a class="btn btn-ghost btn-sm" href="{{ r.f.user.get_absolute_url }}">{% trans "Profile" %}</a>
+    {% if my_gigs %}{% with u=r.f.user %}{% include "hire/_invite_inline.html" %}{% endwith %}{% endif %}</div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No active freelancers found." %}</p></div>{% endfor %}
+{% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?page={{ page.previous_page_number }}&q={{ q }}">‹</a>{% endif %}<span class="muted small">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?page={{ page.next_page_number }}&q={{ q }}">›</a>{% endif %}</div>{% endif %}
+{% endblock %}

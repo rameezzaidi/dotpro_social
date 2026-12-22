@@ -1,0 +1,7 @@
+{% load i18n %}<div class="org-person card">
+  <a href="{{ e.person.get_absolute_url }}">{% include "partials/avatar.html" with u=e.person size="lg" %}</a>
+  <a class="person-name" href="{{ e.person.get_absolute_url }}">{{ e.person.full_name }}</a>
+  <div class="muted xs">{{ e.title }}</div>
+  <div class="muted xs">{{ e.start_date|date:"M Y" }} – {% if e.is_current %}{% trans "Present" %}{% else %}{{ e.end_date|date:"M Y" }}{% endif %}</div>
+  {% if e.person.rel_status != "self" %}<div class="org-act">{% include "partials/connect_button.html" with uid=e.person.id status=e.person.rel_status pk=e.person.rel_pk %}</div>{% endif %}
+</div>

@@ -1,0 +1,7 @@
+{% load i18n %}{% get_current_language as CUR %}{% get_available_languages as LANGS %}
+{% for code, name in LANGS %}
+<form method="post" action="{% url 'core:set_language' %}">{% csrf_token %}
+  <input type="hidden" name="language" value="{{ code }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button type="submit" class="{% if code == CUR %}cur{% endif %}" lang="{{ code }}">{{ name }}{% if code == CUR %}<span style="margin-inline-start:auto">{% include "partials/icon.html" with name="check" %}</span>{% endif %}</button>
+</form>
+{% endfor %}

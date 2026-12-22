@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Review" %} · {{ v.user.full_name }}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'verification:review_list' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to the queue" %}</span></a>
+<div class="page-head">{% include "partials/avatar.html" with u=v.user size="lg" %}<div><h1><a href="{{ v.user.get_absolute_url }}">{{ v.user.full_name }}</a></h1><p class="muted small">{{ v.get_doc_type_display }} · ****{{ v.id_last4 }} · {% trans "Status" %}: <b>{{ v.get_status_display }}</b></p></div></div>
+{% if v.files_purged %}<div class="card section"><p class="muted">{% trans "The document and video were deleted after the decision." %} {{ v.review_note }}</p></div>{% else %}
+<div class="v-review">
+  <div class="card section"><h3>{% trans "Document" %}</h3><img class="v-img" src="{% url 'verification:file' v.pk 'document' %}" alt=""></div>
+  <div class="card section"><h3>{% trans "Selfie from the video" %}</h3><img class="v-img" src="{% url 'verification:file' v.pk 'selfie' %}" alt=""></div>
+</div>
+<div class="card section"><h3>{% trans "Face video" %}</h3><video class="v-vid" controls preload="metadata" src="{% url 'verification:file' v.pk 'video' %}"></video>
+  <p class="muted small">{% trans "Requested order" %}: {% for s in v.challenge %}<span class="chip">{{ s }}</span> {% endfor %}</p>
+  <p class="small">{% if v.liveness.assisted %}{% blocktrans with c=confirmed t=total %}Browser face check confirmed {{ c }} of {{ t }} steps.{% endblocktrans %}{% else %}<b>{% trans "Automatic check was not available. Judge the video yourself." %}</b>{% endif %}
+  {% trans "Faces seen at most" %}: {{ v.liveness.max_faces|default:"?" }}</p></div>
+{% endif %}
+{% if v.status == "pending" %}
+<form class="card section" method="post" action="{% url 'verification:review_action' v.pk %}">{% csrf_token %}
+  <h3>{% trans "Decision" %}</h3>
+  <p class="muted small">{% trans "Approve only if the face in the video moves in the requested order, is the same person as on the document, and the document is real and readable." %}</p>
+  <label for="note">{% trans "Reason (required when rejecting)" %}</label><input type="text" id="note" name="note" maxlength="300">
+  <div class="form-actions"><button class="btn btn-ghost" name="action" value="reject" type="submit">{% trans "Reject" %}</button><button class="btn btn-primary" name="action" value="approve" type="submit">{% trans "Approve and give badge" %}</button></div></form>
+{% elif v.status == "approved" %}
+<form class="card section" method="post" action="{% url 'verification:review_action' v.pk %}" data-confirm="{% trans 'Remove this badge?' %}">{% csrf_token %}<input type="hidden" name="action" value="revoke"><label for="note">{% trans "Reason" %}</label><input type="text" id="note" name="note" maxlength="300"><div class="form-actions"><button class="btn btn-ghost" type="submit">{% trans "Remove badge" %}</button></div></form>
+{% endif %}
+{% endblock %}

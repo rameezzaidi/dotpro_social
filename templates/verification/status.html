@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Identity verification" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="verified" %}</span><div><h1>{% trans "Get verified" %}</h1><p class="muted small">{% trans "A verified badge tells people that a real person is behind this profile." %}</p></div></div>
+{% if verified %}
+<div class="card section v-state ok">{% include "partials/vbadge_big.html" %}<div><h3>{% trans "You are verified" %}</h3><p class="muted">{% trans "The badge appears next to your name on posts, comments, search and your profile." %}</p>
+  {% if v %}<p class="muted xs">{{ v.get_doc_type_display }} · ****{{ v.id_last4 }}</p>{% endif %}</div></div>
+{% elif v and v.status == "pending" %}
+<div class="card section v-state wait"><span class="v-ic">{% include "partials/icon.html" with name="clock" %}</span><div><h3>{% trans "Under review" %}</h3><p class="muted">{% trans "We received your document and video. A reviewer will check them and you will get a notification." %}</p></div></div>
+{% else %}
+{% if v and v.status == "rejected" %}<div class="card section v-state bad"><span class="v-ic">{% include "partials/icon.html" with name="x" %}</span><div><h3>{% trans "Not approved" %}</h3><p>{{ v.review_note }}</p><p class="muted small">{% trans "You can submit a new, clearer document and video." %}</p></div></div>{% endif %}
+<div class="card section"><h3>{% trans "How it works" %}</h3>
+  <ol class="v-steps">
+    <li><b>{% trans "Upload one document" %}</b><span>{% trans "CNIC, passport or driving licence. One document is enough." %}</span></li>
+    <li><b>{% trans "Short face video" %}</b><span>{% trans "You will turn your head in a random order that we choose. This proves a real person is in front of the camera, not a bot or a recording." %}</span></li>
+    <li><b>{% trans "Review" %}</b><span>{% trans "A reviewer compares your face with the document. After the decision your document and video are deleted." %}</span></li>
+  </ol>
+  <p class="muted small">{% trans "One ID can be verified for only one account." %}</p>
+  <a class="btn btn-primary" href="{% url 'verification:start' %}">{% trans "Start verification" %}</a></div>
+{% endif %}
+{% endblock %}

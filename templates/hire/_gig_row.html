@@ -1,0 +1,5 @@
+{% load i18n %}
+<div class="card job-card"><div class="job-logo"><span>{% include "partials/icon.html" with name="briefcase" %}</span></div><div class="job-main"><a class="job-title" href="{{ g.get_absolute_url }}">{{ g.title }}</a>
+  <div class="muted small">{{ g.client.full_name }}{% if g.client.is_verified %} ✓{% endif %} · {{ g.days }} {% trans "days" %}{% if pct %} · <span class="match">{{ pct }}% {% trans "match" %}</span>{% endif %}</div>
+  {% if g.skill_list %}<div class="chips tight">{% for s in g.skill_list %}<span class="chip{% if s|lower in hit %} chip-ok{% endif %}">{{ s }}</span>{% endfor %}</div>{% endif %}</div>
+  <div class="job-side"><span class="chip chip-ok">PKR {{ g.budget|floatformat:"-2" }}</span></div></div>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "AI Career Coach" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="sparkle" %}</span><div><h1>{% trans "AI Career Coach" %}</h1><p class="muted small">{% if api %}{% trans "Powered by AI." %}{% else %}{% trans "Running in built-in mode (templates and smart checks). Add an API key for fully personalised AI answers." %}{% endif %}</p></div></div>
+<div class="grid-2">{% for slug, title, desc, icon in tools %}
+  <a class="card section test-card" href="{% url 'ai:tool' slug %}"><span class="kpi-ic">{% include "partials/icon.html" with name=icon %}</span><h3>{{ title }}</h3><p class="muted small">{{ desc }}</p></a>{% endfor %}</div>
+{% if history %}<h3 class="section-title">{% trans "Recent" %}</h3>{% for h in history %}<div class="card section"><div class="muted xs">{{ h.tool }} · {{ h.created|timesince }}</div><p class="prewrap small">{{ h.output|truncatechars:240 }}</p></div>{% endfor %}{% endif %}
+{% endblock %}

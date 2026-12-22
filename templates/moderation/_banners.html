@@ -1,0 +1,14 @@
+{% load i18n %}{% if mod_warning %}
+<div class="mod-banner warn"><div class="container">
+  <span class="mb-ic">{% include "partials/icon.html" with name="flag" %}</span>
+  <div class="mb-text"><b>{% trans "You received a warning" %}</b> · {{ mod_warning.get_rule_display }}<span class="muted-dark">: {{ mod_warning.reason }}</span></div>
+  <div class="mb-actions"><a class="btn btn-ghost btn-sm" href="{% url 'moderation:restricted' %}">{% trans "Details / appeal" %}</a>
+  <form method="post" action="{% url 'moderation:warning_ack' mod_warning.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-primary btn-sm" type="submit">{% trans "I understand" %}</button></form></div>
+</div></div>
+{% endif %}{% if mod_limit %}
+<div class="mod-banner bad"><div class="container">
+  <span class="mb-ic">{% include "partials/icon.html" with name="lock" %}</span>
+  <div class="mb-text"><b>{% trans "Your account is in read-only mode" %}</b> {% if mod_limit_until %}· {% blocktrans with t=mod_limit_until|timeuntil %}{{ t }} left{% endblocktrans %}{% endif %}<span class="muted-dark"> {% trans "You can read, but you cannot post, comment, message or connect." %}</span></div>
+  <div class="mb-actions"><a class="btn btn-ghost btn-sm" href="{% url 'moderation:restricted' %}">{% trans "See why / appeal" %}</a></div>
+</div></div>
+{% endif %}

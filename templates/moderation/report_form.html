@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Report" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="flag" %}</span><div><h1>{% if kind == "user" %}{% trans "Report this profile" %}{% elif kind == "post" %}{% trans "Report this post" %}{% elif kind == "article" %}{% trans "Report this article" %}{% else %}{% trans "Report this comment" %}{% endif %}</h1><p class="muted small">{% trans "Your report is private. The person is never told who reported them." %}</p></div></div>
+<div class="card section">
+  <div class="rep-target">
+    {% if kind == "user" %}{% include "partials/avatar.html" with u=obj size="md" %}<div><b>{{ obj.full_name }}</b><div class="muted small">{{ obj.headline }}</div></div>
+    {% elif kind == "article" %}{% include "partials/avatar.html" with u=obj.author size="md" %}<div><b>{{ obj.author.full_name }}</b><div class="muted small">{{ obj.title }}</div></div>
+    {% else %}{% include "partials/avatar.html" with u=obj.author size="md" %}<div><b>{{ obj.author.full_name }}</b><div class="muted small">{{ obj.body|truncatechars:200 }}</div></div>{% endif %}
+  </div>
+</div>
+<form method="post" class="card section">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <h3>{% trans "What is wrong?" %}</h3>
+  <div class="reason-list">
+    {% for code, label in reasons %}<label class="reason"><input type="radio" name="reason" value="{{ code }}" required> <span>{{ label }}</span></label>{% endfor %}
+  </div>
+  <label for="details">{% trans "More details (optional)" %}</label>
+  <textarea id="details" name="details" rows="3" maxlength="500" placeholder="{% trans 'What should the reviewer look at?' %}"></textarea>
+  <p class="muted xs">{% trans "False reports lower the weight of your future reports. Reports that staff confirm raise it." %}</p>
+  <div class="form-actions"><a class="btn btn-ghost" href="{% if next %}{{ next }}{% else %}{% url 'feed:home' %}{% endif %}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Send report" %}</button></div>
+</form>
+{% endblock %}

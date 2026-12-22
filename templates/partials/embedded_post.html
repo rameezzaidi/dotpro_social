@@ -1,0 +1,13 @@
+{% load richtext %}
+{% load i18n %}{# expects p (original post or None) #}
+{% if p %}
+<a class="embed" href="{{ p.get_absolute_url }}">
+  <div class="embed-head">{% if p.company %}<span class="job-logo sm xs">{% if p.company.logo %}<img src="{{ p.company.logo.url }}" alt="">{% else %}<span>{{ p.company.initials }}</span>{% endif %}</span><div><b>{{ p.company.name }}</b><span class="muted xs">{% trans "Page" %}</span></div>{% else %}{% include "partials/avatar.html" with u=p.author size="sm" %}<div><b>{{ p.author.full_name }}</b><span class="muted xs">{{ p.author.headline|default:_("ProNet member")|truncatechars:56 }}</span></div>{% endif %}</div>
+  {% if p.body %}<div class="embed-body">{{ p.body|plain|truncatechars:280 }}</div>{% endif %}
+  {% with first=p.media_images|first %}{% if first %}<img class="embed-img" src="{{ first.file.url }}" alt="" loading="lazy">{% endif %}{% endwith %}
+  {% if p.media.all|length %}<div class="muted xs">📎 {% blocktrans count n=p.media.all|length %}{{ n }} attachment{% plural %}{{ n }} attachments{% endblocktrans %}</div>{% endif %}
+  {% if p.image %}<img class="embed-img" src="{{ p.image.url }}" alt="" loading="lazy">{% endif %}
+</a>
+{% else %}
+<div class="embed embed-gone muted small">{% trans "This post is no longer available." %}</div>
+{% endif %}

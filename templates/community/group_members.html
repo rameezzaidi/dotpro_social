@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Members" %} · {{ g.name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{{ g.get_absolute_url }}">{% include "partials/icon.html" with name="chevron" %}<span> {{ g.name }}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="users" %}</span><div><h1>{% trans "Members" %}</h1></div></div>
+{% if pending %}<div class="card section"><h3>{% trans "Join requests" %}</h3>{% for r in pending %}<div class="person"><b>{{ r.user.full_name }}</b>
+  <form method="post" class="person-action" action="{% url 'community:group_member_action' g.slug r.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" name="action" value="approve">{% trans "Approve" %}</button><button class="btn btn-ghost btn-sm" name="action" value="decline">{% trans "Decline" %}</button></form></div>{% endfor %}</div>{% endif %}
+<div class="card section">{% for r in rows %}<div class="person"><a href="{{ r.person.get_absolute_url }}">{% include "partials/avatar.html" with u=r.person size="md" %}</a><div class="person-info"><a class="person-name" href="{{ r.person.get_absolute_url }}">{{ r.person.full_name }}</a>{% if r.role == "admin" %} <span class="chip">{% trans "Admin" %}</span>{% endif %}<div class="muted xs">{{ r.person.headline }}</div></div>
+  {% if is_admin and r.user_id != user.id %}<form method="post" class="person-action" action="{% url 'community:group_member_action' g.slug r.pk %}">{% csrf_token %}{% if r.role != "admin" %}<button class="btn btn-ghost btn-sm" name="action" value="make_admin">{% trans "Make admin" %}</button>{% endif %}<button class="btn btn-ghost btn-sm" name="action" value="remove" data-confirm="{% trans 'Remove this member?' %}">{% trans "Remove" %}</button></form>{% endif %}</div>{% endfor %}</div>
+{% endblock %}

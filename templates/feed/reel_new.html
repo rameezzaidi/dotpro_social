@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Create reel" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'feed:reels' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Reels" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="image" %}</span><div><h1>{% trans "Create a reel" %}</h1><p class="muted small">{% blocktrans with mb=max_mb s=max_s %}A short video, up to {{ s }} seconds and {{ mb }} MB. Vertical videos look best. Any common video format works.{% endblocktrans %}</p></div></div>
+<form class="card section" method="post" enctype="multipart/form-data" id="reel-form">{% csrf_token %}
+  <label class="field"><span>{% trans "Video" %}</span><input type="file" name="video" id="reel-file" accept="video/*,.mkv,.avi,.wmv,.flv,.3gp,.mov,.mpg,.mpeg,.mp4,.webm" required></label>
+  <video id="reel-preview" class="reel-preview" controls playsinline hidden></video>
+  <p class="bad-text" id="reel-warn" hidden></p>
+  <label class="field"><span>{% trans "Caption" %} <small class="muted">({% trans "you can use #hashtags and @mentions" %})</small></span><textarea name="caption" rows="3" maxlength="1500" placeholder="{% trans 'Say something about your reel...' %}"></textarea></label>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Share reel" %}</button></div>
+</form>
+<script>
+(function(){var f=document.getElementById("reel-file"),p=document.getElementById("reel-preview"),w=document.getElementById("reel-warn"),max={{ max_s }};
+f.addEventListener("change",function(){w.hidden=true;if(!f.files[0])return;p.src=URL.createObjectURL(f.files[0]);p.hidden=false;
+p.onloadedmetadata=function(){if(p.duration>max+1){w.textContent="{% trans 'This video is longer than the reel limit.' %}";w.hidden=false;}};
+p.onerror=function(){p.hidden=true;};});})();
+</script>
+{% endblock %}

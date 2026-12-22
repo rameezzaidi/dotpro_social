@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Audit log" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{% trans "Audit log" %}</h1><p class="muted small">{% trans "Every moderation action: who, what, to whom. It cannot be edited." %}</p></div></div>
+{% include "moderation/_tabs.html" %}
+<div class="card section">
+{% for l in page.object_list %}<div class="log-row"><span class="muted xs">{{ l.created|date:"d M H:i" }}</span> <b>{{ l.action }}</b> · {{ l.actor.full_name|default:"system" }} → {{ l.target.full_name|default:"-" }}<div class="muted xs">{{ l.summary }}</div></div>
+{% empty %}<p class="muted">{% trans "Nothing yet." %}</p>{% endfor %}
+</div>
+{% include "partials/pager.html" with page=page %}
+{% endblock %}

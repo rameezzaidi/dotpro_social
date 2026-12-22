@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Creator hub" %}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="wallet" %}</span><div><h1>{% trans "Creator hub" %}</h1><p class="muted small">{% trans "Earn from your knowledge: sell guides, courses and templates, and receive tips." %}</p></div>
+  <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'creator:product_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Publish a product" %}</a></div>
+<div class="kpis">
+  <div class="kpi card"><span>{% trans "Wallet balance" %}</span><b>{{ wallet.balance }}</b></div>
+  <div class="kpi card"><span>{% trans "Total earned" %}</span><b>{{ earn.total }}</b></div>
+  <div class="kpi card"><span>{% trans "From sales" %}</span><b>{{ earn.sales }}</b><small>{{ earn.sold_count }} {% trans "sold" %}</small></div>
+  <div class="kpi card"><span>{% trans "From tips" %}</span><b>{{ earn.tips }}</b></div>
+</div>
+<p class="muted xs">{% blocktrans %}Platform fee: {{ fee }}% on sales and tips. Wallet top-up is in demo mode; real payment gateways connect later.{% endblocktrans %}</p>
+<div class="grid-2">
+  <form class="card section" method="post" action="{% url 'creator:topup' %}">{% csrf_token %}<h3>{% trans "Add demo credit" %}</h3><div class="inline-form">{{ topup_form.amount }}<button class="btn btn-outline btn-sm" type="submit">{% trans "Add" %}</button></div></form>
+  <form class="card section" method="post" action="{% url 'creator:payout' %}">{% csrf_token %}<h3>{% trans "Request payout" %}</h3>{% include "partials/form_fields.html" with form=payout_form %}<div class="form-actions"><button class="btn btn-primary btn-sm" type="submit">{% trans "Request payout" %}</button></div></form>
+</div>
+<div class="grid-2">
+  <div class="card section"><div class="section-head"><h3>{% trans "My products" %}</h3><a class="small" href="{% url 'creator:store' %}">{% trans "Browse store" %}</a></div>
+    {% for p in products %}<div class="person"><div class="person-info"><a class="person-name" href="{{ p.get_absolute_url }}">{{ p.title }}</a><div class="muted xs">{{ p.get_kind_display }}{% if not p.is_active %} · {% trans "Draft" %}{% endif %}</div></div><span class="chip">{% if p.price %}{{ p.price }}{% else %}{% trans "Free" %}{% endif %}</span></div>{% empty %}<p class="muted small">{% trans "No products yet." %}</p>{% endfor %}</div>
+  <div class="card section"><h3>{% trans "Recent tips" %}</h3>{% for t in tips %}<div class="person"><div class="person-info"><a class="person-name" href="{{ t.sender.get_absolute_url }}">{{ t.sender.full_name }}</a></div><span class="chip chip-ok">+{{ t.amount }}</span></div>{% empty %}<p class="muted small">{% trans "No tips yet." %}</p>{% endfor %}</div>
+</div>
+{% if purchases %}<div class="card section"><h3>{% trans "My purchases" %}</h3>{% for x in purchases %}<div class="person"><a class="person-name" href="{{ x.product.get_absolute_url }}">{{ x.product.title }}</a><span class="muted xs">{{ x.product.seller.full_name }}</span></div>{% endfor %}</div>{% endif %}
+{% if payouts %}<div class="card section"><h3>{% trans "Payout requests" %}</h3>{% for x in payouts %}<div class="person"><span>{{ x.amount }} · {{ x.method }}</span><span class="chip">{{ x.get_status_display }}</span></div>{% endfor %}</div>{% endif %}
+<div class="card section"><h3>{% trans "Transactions" %}</h3>
+  <table class="tbl"><tbody>{% for t in txs %}<tr><td>{{ t.get_kind_display }}<div class="muted xs">{{ t.note }}</div></td><td class="muted xs">{{ t.created|date:"d M, H:i" }}</td><td class="amt {% if t.amount < 0 %}neg{% else %}pos{% endif %}">{{ t.amount }}</td></tr>{% empty %}<tr><td class="muted">{% trans "No transactions yet." %}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

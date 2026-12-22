@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Groups" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="users" %}</span><div><h1>{% trans "Groups" %}</h1><p class="muted small">{% trans "Join communities of professionals or start your own." %}</p></div>
+  <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'community:group_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Create group" %}</a></div>
+{% if mine %}<h3 class="section-title">{% trans "Your groups" %}</h3>
+{% for g in mine %}{% include "community/_group_card.html" %}{% endfor %}{% endif %}
+<h3 class="section-title">{% trans "Discover groups" %}</h3>
+<form class="card section filters" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search groups...' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+{% for g in page.object_list %}{% include "community/_group_card.html" %}{% empty %}<div class="card section center"><p class="muted">{% trans "No groups to discover yet." %}</p></div>{% endfor %}
+{% include "partials/pager.html" %}
+{% endblock %}

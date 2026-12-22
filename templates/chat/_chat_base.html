@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Messages" %}{% endblock %}
+{% block main_class %}container chat-container{% endblock %}
+{% block content %}
+<div class="chat-shell {% if active %}has-active{% endif %}">
+  <aside class="chat-list card">
+    <div class="chat-list-head"><h2>{% trans "Messages" %}</h2></div>
+    <nav class="chat-tabs">
+      <a class="{% if box == 'inbox' %}on{% endif %}" href="{% url 'chat:inbox' %}">{% trans "Inbox" %}</a>
+      <a class="{% if box == 'requests' %}on{% endif %}" href="{% url 'chat:inbox' %}?box=requests">{% trans "Requests" %}{% if box_counts.requests %}<b class="tab-pill {% if box_counts.requests_unread %}hot{% endif %}">{{ box_counts.requests }}</b>{% endif %}</a>
+      <a class="{% if box == 'archived' %}on{% endif %}" href="{% url 'chat:inbox' %}?box=archived">{% trans "Archived" %}{% if box_counts.archived %}<b class="tab-pill">{{ box_counts.archived }}</b>{% endif %}</a>
+    </nav>
+    <div class="chat-search"><input type="search" id="chat-filter" placeholder="{% trans 'Search conversations...' %}" autocomplete="off"></div>
+    <div class="chat-items" id="chat-items">
+      {% for c in convs %}
+      <a class="chat-item {% if active and c.other_user.id == active.id %}active{% endif %} {% if c.unread %}unread{% endif %}" href="{% url 'chat:thread' c.other_user.id %}" data-name="{{ c.other_user.full_name|lower }}">
+        {% include "partials/avatar.html" with u=c.other_user size="md" %}
+        <div class="ci-main">
+          <div class="ci-top"><b>{{ c.other_user.full_name }}</b><span class="muted xs">{{ c.last_at|date:"TIME_FORMAT" }}</span></div>
+          <div class="ci-bottom muted small">
+            <span class="ci-text">{% if c.last_sender == user.id %}{% trans "You:" %} {% endif %}{% if c.last_shared %}{% include "partials/icon.html" with name="share" %} {% trans "Shared a post" %}{% else %}{{ c.last_body|truncatechars:42 }}{% endif %}</span>
+            {% if c.unread %}<b class="count-pill">{{ c.unread }}</b>{% endif %}
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+      {% if starters %}
+      <div class="chat-sub">{% trans "Start a conversation" %}</div>
+      {% for p in starters %}
+      <a class="chat-item {% if active and p.id == active.id %}active{% endif %}" href="{% url 'chat:thread' p.id %}" data-name="{{ p.full_name|lower }}">
+        {% include "partials/avatar.html" with u=p size="md" %}
+        <div class="ci-main"><div class="ci-top"><b>{{ p.full_name }}</b></div><div class="ci-bottom muted small">{{ p.headline|default:_("ProNet member")|truncatechars:42 }}</div></div>
+      </a>
+      {% endfor %}
+      {% endif %}
+      {% if not convs and not starters %}<p class="muted small" style="padding:18px">
+        {% if box == "requests" %}{% trans "No message requests. Messages from people outside your network wait here until you accept them." %}
+        {% elif box == "archived" %}{% trans "Nothing archived. Archived chats come back to your inbox when someone writes again." %}
+        {% else %}{% trans "Connect with people to start chatting." %} <a href="{% url 'network:index' %}">{% trans "Grow my network" %}</a>{% endif %}</p>{% endif %}
+    </div>
+  </aside>
+  <section class="chat-pane card">{% block pane %}{% endblock %}</section>
+</div>
+{% endblock %}

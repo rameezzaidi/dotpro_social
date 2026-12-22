@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Smart connections" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'growth:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Growth tools" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="network" %}</span><div><h1>{% trans "Smart connections" %}</h1><p class="muted small">{% trans "Not just mutual friends: people who share your skills, can help with your goals, work at your company or are hiring for what you do." %}</p></div></div>
+{% if not has_skills %}<div class="card section"><p class="small">{% trans "Add skills to your profile to get much better matches." %} <a href="{{ user.get_absolute_url }}">{% trans "Add skills" %}</a></p></div>{% endif %}
+<div class="card section">
+  {% for p in people %}{% include "partials/person_card.html" %}{% empty %}<p class="muted">{% trans "No matches yet. Add skills and experience, or run the Career Gap Detector to set a goal." %}</p>{% endfor %}
+</div>
+{% endblock %}

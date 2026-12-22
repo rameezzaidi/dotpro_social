@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="award" %}</span><div><h1>{{ title }}</h1>
+  <p class="muted small">{% if kind == "project" %}{% trans "Show your best work: a cover, screenshots, your role and what you achieved." %}{% else %}{% trans "Upload a photo or PDF of the certificate so visitors can see it." %}{% endif %}</p></div></div>
+<form class="card section" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  {% include "partials/form_fields.html" %}
+  {% if kind == "project" %}
+  <label>{% trans "Screenshots (you can pick several)" %} <input type="file" name="gallery" accept=".jpg,.jpeg,.png,.webp,.gif" multiple></label>
+  <div class="muted xs">{% blocktrans with n=max_gallery %}Up to {{ n }} images per project.{% endblocktrans %}</div>
+  {% for e in gallery_errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  {% endif %}
+  <div class="form-actions"><a class="btn btn-ghost" href="{{ request.user.get_absolute_url }}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>
+</form>
+{% if kind == "project" and obj and obj.images.exists %}
+<div class="card section"><h3>{% trans "Current screenshots" %}</h3>
+  <div class="shot-grid">{% for im in obj.images.all %}<div class="shot"><img src="{{ im.image.url }}" alt="" loading="lazy">
+    <form method="post" action="{% url 'proof:project_image_delete' obj.pk im.pk %}" data-confirm="{% trans 'Delete this entry?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete" %}</button></form></div>{% endfor %}</div>
+</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Members" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{% trans "Members" %}</h1></div></div>
+{% include "moderation/_tabs.html" %}
+<form class="card section filters" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Name or email' %}"><select name="state"><option value="">{% trans "All" %}</option><option value="restricted" {% if state == "restricted" %}selected{% endif %}>{% trans "Restricted now" %}</option></select><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+<div class="card section">
+{% for m in page.object_list %}<a class="person" style="color:inherit" href="{% url 'moderation:user_detail' m.pk %}">{% include "partials/avatar.html" with u=m size="md" %}<div class="person-info"><b>{{ m.full_name }}</b>{% include "partials/vbadge.html" with u=m %}<div class="muted xs">{{ m.email }}</div></div>
+  {% if m.rep_n %}<span class="chip warn">{{ m.rep_n }} {% trans "reports" %}</span>{% endif %}{% if m.restriction %}<span class="chip">{{ m.get_restriction_label }}</span>{% endif %}</a>
+{% empty %}<p class="muted">{% trans "No members found." %}</p>{% endfor %}
+</div>
+{% include "partials/pager.html" with page=page %}
+{% endblock %}

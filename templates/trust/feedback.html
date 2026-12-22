@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Feedback to give" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'trust:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Trust & reputation" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="award" %}</span><div><h1>{% trans "Feedback to give" %}</h1><p class="muted small">{% trans "Rate people you really worked with: completed services, people you hired and teammates on launched projects." %}</p></div></div>
+{% for kind, ref, person, ctx in items %}<a class="card section row-link" href="{% url 'trust:review' kind ref person.id %}">{% include "partials/avatar.html" with u=person size="md" %}<span><b>{{ person.full_name }}</b><br><span class="muted small">{{ ctx }}</span></span></a>
+{% empty %}<div class="card section"><p class="muted">{% trans "Nothing to rate right now." %}</p></div>{% endfor %}
+{% endblock %}

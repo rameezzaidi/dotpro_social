@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ profile.full_name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card section center-card">
+  {% include "partials/avatar.html" with u=profile size="xl" %}
+  <h2>{{ profile.full_name }}</h2>
+  {% if profile.headline %}<p class="muted">{{ profile.headline }}</p>{% endif %}
+  <p class="lock-note">{% include "partials/icon.html" with name="lock" %} {% trans "This profile is private. Only connections can see the rest." %}</p>
+  {% if status == "none" %}<form method="post" action="{% url 'network:connect' profile.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% trans "Connect" %}</button></form>
+  {% elif status == "sent" %}<span class="muted">{% trans "Request sent" %}</span>{% endif %}
+</div>
+{% endblock %}

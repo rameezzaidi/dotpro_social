@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{{ s.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'careers:services' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "All services" %}</span></a>
+<div class="card section">
+  <h1>{{ s.title }}</h1>
+  <div class="person" style="border:0;padding:6px 0"><a href="{{ s.provider.get_absolute_url }}">{% include "partials/avatar.html" with u=s.provider size="md" %}</a><div class="person-info"><a class="person-name" href="{{ s.provider.get_absolute_url }}">{{ s.provider.full_name }}</a><div class="muted xs">{{ s.provider.headline }}</div></div>
+    <div class="price">{{ s.currency }} {{ s.price_from }}<span class="muted xs">{% trans "from" %} · {{ s.delivery_days }} {% trans "days" %}</span></div></div>
+  <div class="rich">{{ s.description|rich }}</div>
+  <div class="skill-row">{% for sk in s.skill_list %}<span class="sk">{{ sk }}</span>{% endfor %}</div>
+  {% if mine %}<div class="form-actions" style="justify-content:flex-start"><a class="btn btn-outline btn-sm" href="{% url 'careers:service_edit' s.pk %}">{% trans "Edit" %}</a></div>{% endif %}
+</div>
+{% if form %}<form class="card section" method="post">{% csrf_token %}<h3>{% trans "Hire for this service" %}</h3>{% include "partials/form_fields.html" %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Send request" %}</button></div></form>{% endif %}
+{% endblock %}

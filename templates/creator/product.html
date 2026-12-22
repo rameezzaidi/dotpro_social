@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'creator:store' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Store" %}</span></a>
+<div class="card section"><div class="section-head"><div><h1>{{ p.title }}</h1><div class="muted small">{{ p.get_kind_display }} · {% trans "By" %} <a href="{{ p.seller.get_absolute_url }}">{{ p.seller.full_name }}</a></div></div>{% if is_owner %}<a class="btn btn-ghost btn-sm" href="{% url 'creator:product_edit' p.pk %}">{% trans "Edit" %}</a>{% endif %}</div>
+  <p>{{ p.summary }}</p>
+  {% if owned %}<hr><div class="rich product-content">{{ p.content|rich }}</div>
+  {% else %}<form method="post" action="{% url 'creator:buy' p.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% if p.price %}{% blocktrans with pr=p.price %}Unlock for {{ pr }}{% endblocktrans %}{% else %}{% trans "Get for free" %}{% endif %}</button> <span class="muted xs">{% trans "Your balance" %}: {{ balance }}</span></form>{% endif %}
+</div>
+{% endblock %}

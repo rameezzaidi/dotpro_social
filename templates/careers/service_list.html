@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Services" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "Hire a professional" %}</h1><p class="muted small">{% trans "Offer your skills as a service and get clients." %}</p></div>
+  <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'careers:service_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Offer a service" %}</a></div>
+{% include "careers/_tabs.html" with tab="services" %}
+<form class="card section filters" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search services, skills...' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+{% for s in page.object_list %}
+<div class="card job-card"><a href="{{ s.provider.get_absolute_url }}">{% include "partials/avatar.html" with u=s.provider size="lg" %}</a>
+  <div class="job-main"><a class="job-title" href="{{ s.get_absolute_url }}">{{ s.title }}</a><div class="muted small">{{ s.provider.full_name }}{% if s.category %} · {{ s.category }}{% endif %}</div>
+  <div class="skill-row">{% for sk in s.skill_list|slice:":5" %}<span class="sk">{{ sk }}</span>{% endfor %}</div></div>
+  <div class="job-side"><div class="price">{{ s.currency }} {{ s.price_from }}<span class="muted xs">{% trans "from" %}</span></div><span class="muted xs">{{ s.delivery_days }} {% trans "days" %}</span></div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No services yet." %}</p></div>{% endfor %}
+{% include "partials/pager.html" %}
+{% endblock %}

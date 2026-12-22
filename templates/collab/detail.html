@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'collab:list' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "All projects" %}</span></a>
+<div class="card section"><div class="section-head"><div><h1>{{ p.title }}</h1><div class="muted">{{ p.pitch }}</div></div>
+  <div>{% if is_owner %}<a class="btn btn-ghost btn-sm" href="{% url 'collab:edit' p.pk %}">{% trans "Edit" %}</a>{% elif member %}<form method="post" action="{% url 'collab:leave' p.pk %}" style="display:inline">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Leave" %}</button></form>{% endif %}</div></div>
+  <div class="chips"><span class="chip">{{ p.get_stage_display }}</span>{% if p.is_open %}<span class="chip chip-ok">{% trans "Open to members" %}</span>{% endif %}{% for r in p.roles %}<span class="chip">{% trans "Needs" %}: {{ r }}</span>{% endfor %}</div>
+  {% if p.description %}<div class="rich">{{ p.description|rich }}</div>{% endif %}
+  <h4>{% trans "Team" %}</h4><div class="chips">{% for m in team %}<a class="chip" href="{{ m.user.get_absolute_url }}">{{ m.user.full_name }}{% if m.role %} · {{ m.role }}{% endif %}</a>{% endfor %}</div>
+</div>
+{% if not member %}
+  {% if req %}<div class="card section"><span class="chip">{{ req.get_status_display }}</span> {% trans "Your join request" %}</div>
+  {% elif form %}<form class="card section" method="post">{% csrf_token %}<h3>{% trans "Request to join" %}</h3>{% include "partials/form_fields.html" %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Send request" %}</button></div></form>{% endif %}
+{% else %}
+  {% if pending %}<div class="card section"><h3>{% trans "Join requests" %}</h3>{% for r in pending %}<div class="person"><div class="person-info"><a class="person-name" href="{{ r.user.get_absolute_url }}">{{ r.user.full_name }}</a><div class="muted small rich">{{ r.message|rich }}</div></div>
+    <form class="inline-form" method="post" action="{% url 'collab:decide' r.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" name="decision" value="accept">{% trans "Accept" %}</button><button class="btn btn-ghost btn-sm" name="decision" value="decline">{% trans "Decline" %}</button></form></div>{% endfor %}</div>{% endif %}
+  <h3 class="section-title">{% trans "Task board" %}</h3>
+  <div class="board">{% for key, label, tasks in columns %}<div class="col card"><h4>{{ label }} <span class="muted xs">{{ tasks|length }}</span></h4>
+    {% for t in tasks %}<div class="task"><div>{{ t.title }}</div><div class="task-actions">{% for k, l in t.COLUMNS %}{% if k != t.column %}<form method="post" action="{% url 'collab:task_move' t.pk %}">{% csrf_token %}<button class="mini" name="to" value="{{ k }}">{{ l }}</button></form>{% endif %}{% endfor %}<form method="post" action="{% url 'collab:task_move' t.pk %}">{% csrf_token %}<button class="mini danger" name="to" value="delete">×</button></form></div></div>{% endfor %}
+    {% if key == "todo" %}<form class="inline-form" method="post" action="{% url 'collab:task_add' p.pk %}">{% csrf_token %}<input type="text" name="title" placeholder="{% trans 'New task…' %}" maxlength="160"><button class="btn btn-outline btn-sm">{% trans "Add" %}</button></form>{% endif %}</div>{% endfor %}</div>
+  <h3 class="section-title">{% trans "Team updates" %}</h3>
+  <form class="card section" method="post" action="{% url 'collab:update_add' p.pk %}">{% csrf_token %}<textarea name="body" rows="2" data-rich="1" data-max="1500" placeholder="{% trans 'Share progress with the team…' %}"></textarea><div class="form-actions"><button class="btn btn-primary btn-sm">{% trans "Post update" %}</button></div></form>
+  {% for u in updates %}<div class="card section"><b>{{ u.author.full_name }}</b> <span class="muted xs">{{ u.created|timesince }}</span><div class="rich">{{ u.body|rich }}</div></div>{% endfor %}
+{% endif %}
+{% endblock %}

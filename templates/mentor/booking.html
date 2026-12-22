@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ b.topic }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "mentor/_tabs.html" with tab="sessions" %}
+<div class="card section"><div class="gap-head"><div><h1>{{ b.topic }}</h1><p class="muted small">{{ b.when|date:"l, d M Y · H:i" }} · 30 {% trans "min" %}</p></div><span class="chip {% if b.status == 'completed' %}chip-ok{% endif %}">{{ b.get_status_display }}</span></div>
+  <p>{% trans "Mentor" %}: <a href="{% url 'mentor:detail' b.mentor_id %}">{{ b.mentor.full_name }}</a> · {% trans "Mentee" %}: {{ b.mentee.full_name }}</p>
+  {% if b.message %}<p class="muted">{{ b.message|linebreaksbr }}</p>{% endif %}
+  <p><b>PKR {{ b.price|floatformat:"-2" }}</b> {% if b.holds_money %}<span class="chip">{% trans "Held in escrow" %}</span>{% endif %}</p>
+  {% if b.meeting_link and b.status == "accepted" %}<p><a class="btn btn-primary" href="{{ b.meeting_link }}" target="_blank" rel="noopener noreferrer">{% trans "Join the session" %}</a> <span class="muted xs">{{ b.meeting_link }}</span></p>{% endif %}
+  {% if b.status == "disputed" %}<p class="bad-text small">{% trans "Reason:" %} {{ b.note }}</p>{% endif %}
+</div>
+{% if is_mentor %}
+  {% if b.status == "requested" %}<form class="card section" method="post" action="{% url 'mentor:accept' b.pk %}">{% csrf_token %}<h3>{% trans "Confirm this session" %}</h3><label>{% trans "Meeting link (Meet / Zoom / WhatsApp)" %}<input type="url" name="meeting_link" required placeholder="https://meet.google.com/..."></label><div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Confirm" %}</button></div></form>
+  <form method="post" action="{% url 'mentor:decline' b.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Decline and refund" %}</button></form>
+  {% elif b.status == "accepted" %}<form method="post" action="{% url 'mentor:decline' b.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Cancel and refund the mentee" %}</button></form>{% endif %}
+{% else %}
+  {% if b.status == "accepted" %}<div class="card section"><form method="post" action="{% url 'mentor:complete' b.pk %}" style="display:inline">{% csrf_token %}<button class="btn btn-primary" type="submit">{% trans "Session done: pay the mentor" %}</button></form>
+    <form method="post" action="{% url 'mentor:cancel' b.pk %}" style="display:inline">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Cancel" %}</button></form></div>
+  {% elif b.status == "requested" %}<form method="post" action="{% url 'mentor:cancel' b.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Cancel and get a refund" %}</button></form>{% endif %}
+  {% if b.status == "completed" and not b.rating %}<form class="card section" method="post" action="{% url 'mentor:rate' b.pk %}">{% csrf_token %}<h3>{% trans "Rate this session" %}</h3><select name="rating">{% for i in "54321" %}<option value="{{ i }}">{{ i }} ★</option>{% endfor %}</select><input type="text" name="review" maxlength="500" placeholder="{% trans 'Optional comment' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Send" %}</button></form>{% endif %}
+{% endif %}
+{% if b.status == "accepted" %}<form class="card section" method="post" action="{% url 'mentor:dispute' b.pk %}">{% csrf_token %}<h3>{% trans "Something went wrong?" %}</h3><input type="text" name="reason" required maxlength="500" placeholder="{% trans 'Explain the problem (no-show, wrong topic...)' %}"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Open a dispute" %}</button></form>{% endif %}
+{% endblock %}

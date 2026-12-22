@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Reading list" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="bookmark" %}</span><div><h1>{% trans "Reading list" %}</h1><p class="muted small">{% trans "Articles and posts you saved for later. Only you can see this." %}</p></div></div>
+<div class="tabs"><a class="{% if tab == 'all' %}active{% endif %}" href="?tab=all">{% trans "All" %}</a><a class="{% if tab == 'articles' %}active{% endif %}" href="?tab=articles">{% trans "Articles" %}</a><a class="{% if tab == 'posts' %}active{% endif %}" href="?tab=posts">{% trans "Posts" %}</a></div>
+{% for kind, obj, row in items %}
+  {% if kind == "article" %}{% include "articles/_card.html" with a=obj %}{% else %}{% include "partials/post.html" with post=obj %}{% endif %}
+{% empty %}<div class="card section center"><p class="muted">{% trans "Nothing saved yet. Use Save on an article, or the bookmark on a post." %}</p><a class="btn btn-primary btn-sm" href="{% url 'articles:list' %}">{% trans "Browse articles" %}</a></div>{% endfor %}
+{% endblock %}

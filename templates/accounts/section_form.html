@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{{ label }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% if section == "education" %}{% include "partials/icon.html" with name="school" %}{% else %}{% include "partials/icon.html" with name="briefcase" %}{% endif %}</span>
+  <div><h1>{% if editing %}{% blocktrans %}Edit {{ label }}{% endblocktrans %}{% else %}{% blocktrans %}Add {{ label }}{% endblocktrans %}{% endif %}</h1></div></div>
+<form class="card section" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% for field in form %}
+    {% if field.is_hidden %}{{ field }}
+    {% elif field.field.widget.input_type == "checkbox" %}
+      <label class="check">{{ field }} {{ field.label }}</label>
+    {% else %}
+      <label>{{ field.label }} {{ field }}</label>
+    {% endif %}
+    {% for e in field.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  {% endfor %}
+  {% if section == "experience" %}<p class="muted xs">{% trans "Tip: pick your company from the suggestions. Its logo is added automatically and colleagues at the same company are connected and notified." %}</p>
+  {% elif section == "education" %}<p class="muted xs">{% trans "Tip: pick your university from the suggestions and its logo is added automatically." %}</p>{% endif %}
+  <div class="form-actions">
+    <a class="btn btn-ghost" href="{{ user.get_absolute_url }}">{% trans "Cancel" %}</a>
+    <button class="btn btn-primary" type="submit">{% trans "Save" %}</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/suggest.js' %}"></script>{% endblock %}

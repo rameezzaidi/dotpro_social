@@ -1,0 +1,288 @@
+from django.http import Http404
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db.models import Count, Q
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
+
+from notifications.services import notify
+
+from .forms import ApplicationForm, CompanyForm, JobForm, ServiceForm, ServiceRequestForm
+from .models import Application, Company, Job, SavedJob, Service, ServiceRequest
+from .services import match_score
+
+
+# ---------------- Jobs ----------------
+@login_required
+def job_list(request):
+    q = request.GET.get("q", "").strip()
+    kind = request.GET.get("kind", "")
+    workplace = request.GET.get("workplace", "")
+    qs = Job.objects.filter(is_open=True).select_related("company", "poster")
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(skills__icontains=q) | Q(company__name__icontains=q) | Q(description__icontains=q))
+    if kind in dict(Job.KINDS):
+        qs = qs.filter(kind=kind)
+    if workplace in dict(Job.WORKPLACES):
+        qs = qs.filter(workplace=workplace)
+    page = Paginator(qs, 12).get_page(request.GET.get("page"))
+    jobs = list(page.object_list)
+    saved = set(SavedJob.objects.filter(user=request.user, job__in=jobs).values_list("job_id", flat=True))
+    applied = set(Application.objects.filter(applicant=request.user, job__in=jobs).values_list("job_id", flat=True))
+    for j in jobs:
+        j.match, j.matched, j.missing = match_score(request.user, j.skills)
+        j.saved, j.applied = j.id in saved, j.id in applied
+    jobs.sort(key=lambda j: -(j.match or 0)) if request.GET.get("sort") == "match" else None
+    return render(request, "careers/job_list.html", {
+        "jobs": jobs, "page": page, "q": q, "kind": kind, "workplace": workplace, "sort": request.GET.get("sort", ""),
+        "kinds": Job.KINDS, "workplaces": Job.WORKPLACES,
+    })
+
+
+@login_required
+def job_detail(request, pk):
+    job = get_object_or_404(Job.objects.select_related("company", "poster"), pk=pk)
+    mine = job.poster_id == request.user.id
+    application = Application.objects.filter(job=job, applicant=request.user).first()
+    score, matched, missing = match_score(request.user, job.skills)
+    form = None
+    if not mine and not application and job.accepting:
+        form = ApplicationForm(request.POST or None)
+        if request.method == "POST" and form.is_valid():
+            app = form.save(commit=False)
+            app.job, app.applicant = job, request.user
+            app.save()
+            notify(job.poster, request.user, "job_application", link=f"/careers/jobs/{job.pk}/applicants/")
+            messages.success(request, _("Application sent."))
+            return redirect(job)
+    from growth.services import can_see_whatsapp, wa_link
+
+    wa_url = wa_link(job.poster.whatsapp, _("Hi, I saw your job '%(t)s' on ProNet.") % {"t": job.title}) if not mine and can_see_whatsapp(request.user, job.poster) else ""
+    return render(request, "careers/job_detail.html", {
+        "wa_url": wa_url, "job": job, "mine": mine, "application": application, "form": form, "score": score, "matched": matched, "missing": missing,
+        "saved": SavedJob.objects.filter(user=request.user, job=job).exists(),
+    })
+
+
+@login_required
+def job_form(request, pk=None):
+    job = get_object_or_404(Job, pk=pk, poster=request.user) if pk else None
+    form = JobForm(request.POST or None, instance=job, user=request.user)
+    if request.method == "POST" and form.is_valid():
+        obj = form.save(commit=False)
+        obj.poster = request.user
+        obj.save()
+        messages.success(request, _("Job saved."))
+        return redirect(obj)
+    return render(request, "careers/form.html", {"form": form, "title": _("Edit job") if job else _("Post a job or project"), "back": "careers:jobs", "icon": "briefcase"})
+
+
+@login_required
+@require_POST
+def job_toggle_save(request, pk):
+    job = get_object_or_404(Job, pk=pk)
+    obj, created = SavedJob.objects.get_or_create(user=request.user, job=job)
+    if not created:
+        obj.delete()
+    return redirect(request.POST.get("next") or job)
+
+
+@login_required
+@require_POST
+def job_toggle_open(request, pk):
+    job = get_object_or_404(Job, pk=pk, poster=request.user)
+    job.is_open = not job.is_open
+    job.save(update_fields=["is_open"])
+    return redirect("careers:my_jobs")
+
+
+@login_required
+def my_jobs(request):
+    jobs = Job.objects.filter(poster=request.user).annotate(app_count=Count("applications")).select_related("company")
+    return render(request, "careers/my_jobs.html", {"jobs": jobs})
+
+
+@login_required
+def job_applicants(request, pk):
+    job = get_object_or_404(Job, pk=pk, poster=request.user)
+    apps = list(job.applications.select_related("applicant"))
+    for a in apps:
+        a.match, a.matched, a.missing = match_score(a.applicant, job.skills)
+    apps.sort(key=lambda a: -(a.match or 0))
+    return render(request, "careers/applicants.html", {"job": job, "apps": apps, "statuses": Application.STATUSES})
+
+
+@login_required
+@require_POST
+def application_status(request, pk):
+    app = get_object_or_404(Application.objects.select_related("job"), pk=pk, job__poster=request.user)
+    st = request.POST.get("status")
+    if st in dict(Application.STATUSES):
+        app.status = st
+        app.save(update_fields=["status"])
+        notify(app.applicant, request.user, "application_status", link="/careers/applications/")
+    return redirect("careers:applicants", pk=app.job_id)
+
+
+@login_required
+def my_applications(request):
+    apps = Application.objects.filter(applicant=request.user).select_related("job__company")
+    saved = SavedJob.objects.filter(user=request.user).select_related("job__company")
+    return render(request, "careers/my_applications.html", {"apps": apps, "saved": saved})
+
+
+# ---------------- Companies / business pages ----------------
+@login_required
+def company_list(request):
+    q = request.GET.get("q", "").strip()
+    qs = Company.objects.annotate(job_count=Count("jobs", filter=Q(jobs__is_open=True), distinct=True), follower_count=Count("followers", distinct=True))
+    if q:
+        qs = qs.filter(Q(name__icontains=q) | Q(industry__icontains=q) | Q(tagline__icontains=q))
+    page = Paginator(qs.order_by("-follower_count", "name"), 12).get_page(request.GET.get("page"))
+    return render(request, "careers/company_list.html", {"page": page, "q": q})
+
+
+@login_required
+def company_detail(request, slug):
+    from accounts.companies import company_key
+    from accounts.models import Experience
+    from feed.forms import CommentForm, PostForm
+    from feed.services import attach_extras, feed_queryset, record_impressions
+
+    c = get_object_or_404(Company.objects.select_related("owner"), slug=slug)
+    posts = attach_extras(list(feed_queryset().filter(company=c)[:10]), request.user)
+    record_impressions(posts, request.user)
+    key = company_key(c.name)
+    team = Experience.objects.filter(company_key=key, is_current=True).values("user").distinct().count()
+    mine = c.can_manage(request.user)
+    if not mine:
+        from community.services import log_page_visit
+
+        log_page_visit(c, request.user)
+    return render(request, "careers/company_detail.html", {
+        "c": c, "jobs": c.jobs.filter(is_open=True), "following": c.followers.filter(pk=request.user.pk).exists(),
+        "follower_count": c.followers.count(), "mine": mine, "posts": posts, "team": team, "team_key": key,
+        "post_form": PostForm() if mine else None, "comment_form": CommentForm(), "is_owner": c.owner_id == request.user.id,
+        "can_message": not mine,
+    })
+
+
+@login_required
+@require_POST
+def company_post(request, slug):
+    """Page ki taraf se post (sirf page owner). Followers ki feed me aati hai."""
+    from feed.forms import PostForm
+
+    c = get_object_or_404(Company, slug=slug)
+    if not c.can_manage(request.user):
+        raise Http404
+    form = PostForm(request.POST, request.FILES)
+    if form.is_valid():
+        post = form.save(commit=False)
+        post.author, post.company = request.user, c
+        post.save()
+        form.save_media(post)
+        messages.success(request, _("Posted as %(name)s.") % {"name": c.name})
+    else:
+        for errs in form.errors.values():
+            for e in errs:
+                messages.error(request, e)
+    return redirect(c)
+
+
+@login_required
+def company_form(request, slug=None):
+    c = get_object_or_404(Company, slug=slug, owner=request.user) if slug else None
+    form = CompanyForm(request.POST or None, request.FILES or None, instance=c)
+    if request.method == "POST" and form.is_valid():
+        obj = form.save(commit=False)
+        obj.owner = request.user
+        obj.save()
+        messages.success(request, _("Business page saved."))
+        return redirect(obj)
+    return render(request, "careers/form.html", {"form": form, "title": _("Edit business page") if c else _("Create a business page"), "back": "careers:companies", "icon": "briefcase", "multipart": True})
+
+
+@login_required
+@require_POST
+def company_follow(request, slug):
+    c = get_object_or_404(Company, slug=slug)
+    from community.models import FollowEvent
+
+    if c.followers.filter(pk=request.user.pk).exists():
+        c.followers.remove(request.user)
+        FollowEvent.objects.create(company=c, user=request.user, followed=False)
+    else:
+        c.followers.add(request.user)
+        FollowEvent.objects.create(company=c, user=request.user, followed=True)
+        if not c.can_manage(request.user):
+            notify(c.owner, request.user, "page_follow", link=c.get_absolute_url(), note=c.name)
+    return redirect(c)
+
+
+# ---------------- Services (clients hire professionals) ----------------
+@login_required
+def service_list(request):
+    q = request.GET.get("q", "").strip()
+    qs = Service.objects.filter(is_active=True).select_related("provider")
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(skills__icontains=q) | Q(category__icontains=q) | Q(description__icontains=q))
+    page = Paginator(qs, 12).get_page(request.GET.get("page"))
+    return render(request, "careers/service_list.html", {"page": page, "q": q})
+
+
+@login_required
+def service_detail(request, pk):
+    s = get_object_or_404(Service.objects.select_related("provider"), pk=pk)
+    mine = s.provider_id == request.user.id
+    form = None
+    if not mine and s.is_active:
+        form = ServiceRequestForm(request.POST or None)
+        if request.method == "POST" and form.is_valid():
+            r = form.save(commit=False)
+            r.service, r.client = s, request.user
+            r.save()
+            notify(s.provider, request.user, "service_request", link="/careers/services/requests/")
+            messages.success(request, _("Request sent to %(name)s.") % {"name": s.provider.full_name})
+            return redirect("careers:my_requests")
+    return render(request, "careers/service_detail.html", {"s": s, "mine": mine, "form": form})
+
+
+@login_required
+def service_form(request, pk=None):
+    s = get_object_or_404(Service, pk=pk, provider=request.user) if pk else None
+    form = ServiceForm(request.POST or None, instance=s)
+    if request.method == "POST" and form.is_valid():
+        obj = form.save(commit=False)
+        obj.provider = request.user
+        obj.save()
+        messages.success(request, _("Service saved."))
+        return redirect(obj)
+    return render(request, "careers/form.html", {"form": form, "title": _("Edit service") if s else _("Offer a service"), "back": "careers:services", "icon": "briefcase"})
+
+
+@login_required
+def service_requests(request):
+    """Provider ko aaye hue requests + unki apni offered services."""
+    incoming = ServiceRequest.objects.filter(service__provider=request.user).select_related("service", "client")
+    return render(request, "careers/service_requests.html", {"incoming": incoming, "services": Service.objects.filter(provider=request.user)})
+
+
+@login_required
+def my_requests(request):
+    mine = ServiceRequest.objects.filter(client=request.user).select_related("service__provider")
+    return render(request, "careers/my_requests.html", {"mine": mine})
+
+
+@login_required
+@require_POST
+def request_status(request, pk):
+    r = get_object_or_404(ServiceRequest.objects.select_related("service"), pk=pk, service__provider=request.user)
+    st = request.POST.get("status")
+    if st in dict(ServiceRequest.STATUSES) and st != "new":
+        r.status = st
+        r.save(update_fields=["status"])
+        notify(r.client, request.user, "service_reply", link="/careers/services/my-requests/")
+    return redirect("careers:service_requests")

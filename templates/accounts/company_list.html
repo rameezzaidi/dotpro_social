@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Company networks" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="building" %}</span><div><h1>{% trans "Company networks" %}</h1><p class="muted small">{% trans "See everyone who works (or worked) at the same company, as a team tree." %}</p></div></div>
+<form class="filters card section" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search company' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button></form>
+{% for r in rows %}<div class="card job-card"><div class="job-logo"><span>{{ r.name|slice:":2"|upper }}</span></div>
+  <div class="job-main"><a class="job-title" href="{% url 'accounts:company_tree' r.company_key %}">{{ r.name }}</a><div class="muted small">{{ r.current }} {% trans "current" %} · {{ r.people }} {% trans "people in total" %}</div></div>
+  <div class="job-side">{% if r.company_key in mine %}<span class="chip chip-ok">{% trans "Your company" %}</span>{% endif %}</div></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No companies found." %}</p></div>{% endfor %}
+{% endblock %}

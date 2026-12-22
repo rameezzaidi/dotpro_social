@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Verification review" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="verified" %}</span><div><h1>{% trans "Verification review" %}</h1><p class="muted small">{% trans "Staff only." %}</p></div></div>
+<nav class="tabs"><a class="{% if tab == 'pending' %}active{% endif %}" href="?tab=pending">{% trans "Pending" %} ({{ counts.pending }})</a><a class="{% if tab == 'approved' %}active{% endif %}" href="?tab=approved">{% trans "Approved" %} ({{ counts.approved }})</a><a class="{% if tab == 'rejected' %}active{% endif %}" href="?tab=rejected">{% trans "Rejected" %} ({{ counts.rejected }})</a></nav>
+<div class="card section">
+{% for v in items %}<a class="person" href="{{ v.get_absolute_url }}" style="color:inherit">{% include "partials/avatar.html" with u=v.user size="md" %}<div class="person-info"><b>{{ v.user.full_name }}</b><div class="muted xs">{{ v.get_doc_type_display }} · ****{{ v.id_last4 }} · {{ v.submitted|default:v.created|timesince }} {% trans "ago" %}</div></div><span class="chip">{{ v.get_status_display }}</span></a>
+{% empty %}<p class="muted">{% trans "Nothing here." %}</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{% trans "Free post boosts" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'growth:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Growth tools" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="sparkle" %}</span><div><h1>{% trans "Free post boosts" %}</h1><p class="muted small">{% blocktrans with n=left t=total h=hours %}You have {{ n }} of {{ t }} free boosts this month. A boost shows your post to more relevant people for {{ h }} hours. No payment, ever.{% endblocktrans %}</p></div></div>
+{% for b in rows %}<div class="card section"><div class="muted xs">{{ b.starts|date:"DATETIME_FORMAT" }} {% if b.is_active %}<span class="chip chip-ok">{% trans "Active" %}</span>{% endif %}</div>
+  <a href="{{ b.post.get_absolute_url }}"><b>{{ b.post.body|plain|truncatechars:90|default:_("(photo post)") }}</b></a>
+  <div class="boost-stats"><span>{% include "partials/icon.html" with name="eye" %} <b>{{ b.stats.imp }}</b> {% trans "impressions" %} <small class="muted">({% trans "before" %}: {{ b.stats.imp_before }})</small></span><span>{% include "partials/icon.html" with name="network" %} <b>{{ b.stats.reach }}</b> {% trans "reach" %} <small class="muted">({% trans "before" %}: {{ b.stats.reach_before }})</small></span></div></div>
+{% empty %}<div class="card section"><p class="muted">{% trans "No boosts yet. Press Boost under any of your posts." %}</p></div>{% endfor %}
+{% endblock %}

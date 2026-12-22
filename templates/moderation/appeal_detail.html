@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Appeal" %}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'moderation:appeal_list' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to appeals" %}</span></a>
+<div class="page-head">{% include "partials/avatar.html" with u=a.user size="lg" %}<div><h1><a href="{% url 'moderation:user_detail' a.user.pk %}">{{ a.user.full_name }}</a>{% include "partials/vbadge.html" with u=a.user %}</h1><p class="muted small">{{ s.get_kind_display }} · {{ a.get_status_display }}{% if a.user.is_verified %} · {% trans "identity verified" %}{% endif %}</p></div></div>
+<div class="grid-2 top">
+  <div>
+    <div class="card section"><h3>{% trans "The decision" %}</h3>
+      <p><span class="chip">{{ s.get_kind_display }}</span> <span class="chip">{{ s.get_rule_display }}</span> <span class="muted xs">{{ s.starts|date:"DATETIME_FORMAT" }}{% if s.ends %} → {{ s.ends|date:"DATETIME_FORMAT" }}{% endif %}</span></p>
+      <p>{{ s.reason }}</p>{% if s.internal_note %}<p class="muted small">{% trans "Internal note" %}: {{ s.internal_note }}</p>{% endif %}
+      <p class="muted xs">{% trans "Decided by" %}: {{ s.issued_by.full_name|default:"-" }}</p>
+      {% for r in reports %}<div class="log-row"><span class="chip">{{ r.get_reason_display }}</span> <span class="muted xs">{{ r.reporter.full_name }} · {% trans "weight" %} {{ r.weight }}</span>{% if r.snapshot %}<div class="quote small">{{ r.snapshot }}</div>{% endif %}</div>{% endfor %}</div>
+    <div class="card section"><h3>{% trans "Earlier record" %}</h3>{% for h in history %}<div class="log-row"><span class="chip">{{ h.get_kind_display }}</span> {{ h.get_rule_display }} <span class="muted xs">{{ h.starts|date:"d M Y" }} · {{ h.get_status_display }}</span></div>{% empty %}<p class="muted small">{% trans "No other decisions." %}</p>{% endfor %}</div>
+  </div>
+  <div>
+    <div class="card section"><h3>{% trans "The member's appeal" %}</h3><div class="quote">{{ a.message|linebreaksbr }}</div>
+      {% if a.evidence %}<img class="v-img" src="{% url 'moderation:evidence' a.pk %}" alt="">{% endif %}</div>
+    {% if a.status == "pending" %}
+      {% if can_decide %}
+      <form class="card section" method="post" action="{% url 'moderation:appeal_decide' a.pk %}">{% csrf_token %}
+        <h3>{% trans "Your decision" %}</h3>
+        <label for="note">{% trans "Reply shown to the member (required if the decision stays)" %}</label><textarea id="note" name="note" rows="3" maxlength="500"></textarea>
+        <div class="form-actions"><button class="btn btn-ghost" name="action" value="reject" type="submit">{% trans "Keep the decision" %}</button><button class="btn btn-primary" name="action" value="accept" type="submit">{% trans "Accept and restore the account" %}</button></div>
+      </form>
+      {% else %}<div class="card section"><p class="mod-note warn">{% include "partials/icon.html" with name="lock" %} {% trans "You made the original decision, so another moderator must judge this appeal." %}</p></div>{% endif %}
+    {% else %}<div class="card section"><h3>{% trans "Result" %}</h3><p><b>{{ a.get_status_display }}</b> · {{ a.reviewer.full_name }} · {{ a.reviewed|date:"DATETIME_FORMAT" }}</p><p class="muted">{{ a.reviewer_note }}</p></div>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% load richtext %}
+{% load i18n %}<article class="card post" id="post-{{ post.pk }}">
+  <header class="post-head">
+    {% if post.company %}<a href="{{ post.company.get_absolute_url }}"><span class="job-logo sm">{% if post.company.logo %}<img src="{{ post.company.logo.url }}" alt="">{% else %}<span>{{ post.company.initials }}</span>{% endif %}</span></a>
+    {% else %}<a href="{{ post.author.get_absolute_url }}">{% include "partials/avatar.html" with u=post.author size="md" %}</a>{% endif %}
+    <div class="post-meta">
+      {% if post.company %}<a class="person-name" href="{{ post.company.get_absolute_url }}">{{ post.company.name }}</a> <span class="chip page-chip">{% trans "Page" %}</span>
+      <div class="muted small">{{ post.company.tagline|default:post.company.industry }}</div>
+      {% else %}<a class="person-name" href="{{ post.author.get_absolute_url }}">{{ post.author.full_name }}</a>{% include "partials/vbadge.html" with u=post.author %}{% if post.is_repost %} <span class="repost-tag">{% include "partials/icon.html" with name="repeat" %} {% trans "reposted this" %}</span>{% endif %}
+      <div class="muted small">{{ post.author.headline|default:_("ProNet member") }}</div>{% endif %}
+      <div class="muted xs">{% if post.group %}<a class="chip group-chip" href="{{ post.group.get_absolute_url }}">{% include "partials/icon.html" with name="users" %} {{ post.group.name }}</a> {% endif %}<a href="{{ post.get_absolute_url }}" title="{{ post.created|date:'DATETIME_FORMAT' }} ({{ user.timezone }})">{% blocktrans with t=post.created|timesince %}{{ t }} ago{% endblocktrans %}</a></div>
+    </div>
+    <form method="post" action="{% url 'articles:save_post' post.pk %}" class="save-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="icon-btn" title="{% trans 'Save for later' %}" type="submit">{% include "partials/icon.html" with name="bookmark" %}</button></form>
+    {% if post.author_id != user.id and not post.company %}<a class="icon-btn" href="{% url 'moderation:report' 'post' post.pk %}?next={{ request.get_full_path|urlencode }}" title="{% trans 'Report this post' %}">{% include "partials/icon.html" with name="flag" %}</a>{% endif %}
+    {% if post.can_delete %}
+    <form method="post" action="{% url 'feed:post_delete' post.pk %}" data-confirm="{% trans 'Delete this post?' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'feed:home' %}"><button class="icon-btn" title="{% trans 'Delete' %}" type="submit">{% include "partials/icon.html" with name="trash" %}</button></form>
+    {% endif %}
+  </header>
+  {% if post.mod_state == "review" %}<div class="mod-note warn">{% include "partials/icon.html" with name="flag" %} {% trans "This post is hidden from others while our team reviews reports about it." %}</div>
+  {% elif post.mod_state == "removed" %}<div class="mod-note bad">{% include "partials/icon.html" with name="ban" %} {% trans "This post was removed because it broke our rules." %}</div>{% endif %}
+  {% if post.matched_skills %}<div class="match-skills">{% include "partials/icon.html" with name="target" %} {% trans "Matches your skills" %}: {% for sk in post.matched_skills|slice:":3" %}<span class="sk hit">{{ sk }}</span>{% endfor %}</div>{% endif %}
+  {% if post.body %}<div class="post-body rich">{{ post|post_body }}</div>{% endif %}
+  {% if post.is_repost %}{% include "partials/embedded_post.html" with p=post.shared_from %}{% endif %}
+  {% if post.image %}<img class="post-img" src="{{ post.image.url }}" alt="" loading="lazy">{% endif %}
+  {% include "partials/post_media.html" %}
+  {% include "partials/post_poll.html" %}
+  <div class="post-stats muted small">
+    <a class="likers" href="{% url 'feed:likes' post.pk %}" title="{% trans 'See who liked this' %}">
+      {% if post.top_reactions %}<span class="r-top">{% for e in post.top_reactions %}<i>{{ e }}</i>{% endfor %}</span>{% endif %}{% if post.recent_likers %}<span class="stack">{% for u in post.recent_likers %}{% include "partials/avatar.html" with u=u size="xs" %}{% endfor %}</span>{% endif %}
+      <span><b data-like-count="{{ post.pk }}">{{ post.like_total }}</b> {% trans "likes" %}</span>
+    </a>
+    <span class="stat-right">
+      <a href="{{ post.get_absolute_url }}#comments">{{ post.comment_total }} {% trans "comments" %}</a>
+      {% if post.share_total %}<span>· {{ post.share_total }} {% trans "shares" %}</span>{% endif %}
+    </span>
+  </div>
+  {% if post.boosted %}<div class="boost-badge">{% include "partials/icon.html" with name="sparkle" %} {% if post.author_id == user.id %}{% trans "Your post is boosted" %}{% else %}{% trans "Boosted" %}{% endif %}</div>{% endif %}
+  {% if post.can_manage %}
+  <a class="insights" href="{% url 'feed:post_analytics' post.pk %}" title="{% trans 'View post analytics' %}">
+    <span>{% include "partials/icon.html" with name="eye" %} <b>{{ post.impressions }}</b> {% trans "impressions" %}</span>
+    <span>{% include "partials/icon.html" with name="network" %} <b>{{ post.reach }}</b> {% trans "reach" %}</span>
+    <span class="insights-link">{% trans "Analytics" %} {% include "partials/icon.html" with name="chevron" %}</span>
+  </a>
+  {% endif %}
+  <div class="post-actions">
+    <form method="post" action="{% url 'feed:like' post.pk %}" class="like-form" data-post="{{ post.pk }}" data-liked-text="{% trans 'Liked' %}" data-like-text="{% trans 'Like' %}">{% csrf_token %}
+      <button type="submit" class="act {% if post.liked %}on r-{{ post.my_kind }}{% endif %}"><span class="r-ic">{% if post.liked %}{{ post.my_emoji }}{% else %}{% include "partials/icon.html" with name="like" %}{% endif %}</span><span class="r-label">{% if post.liked %}{% if post.my_kind == "like" %}{% trans "Liked" %}{% elif post.my_kind == "love" %}{% trans "Love" %}{% elif post.my_kind == "haha" %}{% trans "Haha" %}{% elif post.my_kind == "wow" %}{% trans "Wow" %}{% elif post.my_kind == "sad" %}{% trans "Sad" %}{% else %}{% trans "Angry" %}{% endif %}{% else %}{% trans "Like" %}{% endif %}</span></button>
+      <span class="r-def" hidden>{% include "partials/icon.html" with name="like" %}</span>
+      <div class="react-pop" role="menu" aria-label="{% trans 'Reactions' %}">
+        <button type="button" data-kind="like" title="{% trans 'Like' %}">👍</button><button type="button" data-kind="love" title="{% trans 'Love' %}">❤️</button><button type="button" data-kind="haha" title="{% trans 'Haha' %}">😂</button><button type="button" data-kind="wow" title="{% trans 'Wow' %}">😮</button><button type="button" data-kind="sad" title="{% trans 'Sad' %}">😢</button><button type="button" data-kind="angry" title="{% trans 'Angry' %}">😡</button>
+      </div>
+    </form>
+    <a class="act" href="{{ post.get_absolute_url }}#comments">{% include "partials/icon.html" with name="comment" %}<span>{% trans "Comment" %}</span></a>
+    {% if post.can_boost and not post.boosted %}<form method="post" action="{% url 'growth:boost' post.pk %}" data-confirm="{% trans 'Boost this post for free? It will be shown to more people for 48 hours. You get a few free boosts every month.' %}" data-confirm-kind="accept" data-confirm-ok="{% trans 'Boost it' %}" data-confirm-title="{% trans 'Free boost' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="act">{% include "partials/icon.html" with name="sparkle" %}<span>{% trans "Boost" %}</span></button></form>{% endif %}
+    {% if not post.is_repost or post.shared_from %}
+    {% with t=post.shared_from|default:post %}
+    <button type="button" class="act js-share" data-repost-url="{% url 'feed:repost' t.pk %}" data-send-url="{% url 'chat:share' t.pk %}" data-link="{{ t.get_absolute_url }}" data-author="{{ t.author.full_name }}" data-excerpt="{{ t.body|truncatechars:120 }}" data-own="{% if t.author_id == user.id %}1{% endif %}">{% include "partials/icon.html" with name="share" %}<span>{% trans "Share" %}</span></button>
+    {% endwith %}
+    {% endif %}
+    {% if post.author_id != user.id and not post.group %}
+    <details class="tip-drop"><summary class="act">{% include "partials/icon.html" with name="wallet" %}<span>{% trans "Tip" %}</span></summary>
+      <form method="post" action="{% url 'creator:tip' post.author_id %}" class="tip-form">{% csrf_token %}<input type="hidden" name="post" value="{{ post.pk }}"><input type="hidden" name="next" value="{{ post.get_absolute_url }}"><input type="number" name="amount" min="1" step="1" value="50" required><button class="btn btn-primary btn-sm" type="submit">{% trans "Send" %}</button></form></details>
+    {% endif %}
+  </div>
+  {% if detail %}
+  <section class="comments" id="comments">
+    <form class="comment-form" method="post" action="{% url 'feed:comment' post.pk %}">{% csrf_token %}
+      {% include "partials/avatar.html" with u=user size="sm" %}
+      {{ comment_form.body }}
+      {% if post.page_manager %}<label class="as-page"><input type="checkbox" name="as_page" value="1" checked> {% blocktrans with n=post.company.name %}as {{ n }}{% endblocktrans %}</label>{% endif %}
+      <button class="btn btn-primary btn-sm" type="submit">{% trans "Post" %}</button>
+    </form>
+    {% for c in post.comments.all %}
+    <div class="comment">
+      {% if c.as_page and post.company %}<a href="{{ post.company.get_absolute_url }}"><span class="job-logo sm xs"><span>{{ post.company.initials }}</span></span></a>
+      {% else %}<a href="{{ c.author.get_absolute_url }}">{% include "partials/avatar.html" with u=c.author size="sm" %}</a>{% endif %}
+      <div class="comment-bubble">
+        <div>{% if c.as_page and post.company %}<a class="person-name" href="{{ post.company.get_absolute_url }}">{{ post.company.name }}</a> <span class="chip page-chip">{% trans "Page" %}</span>{% else %}<a class="person-name" href="{{ c.author.get_absolute_url }}">{{ c.author.full_name }}</a>{% include "partials/vbadge.html" with u=c.author %}{% endif %} <span class="muted xs" title="{{ c.created|date:'DATETIME_FORMAT' }}">· {% blocktrans with t=c.created|timesince %}{{ t }} ago{% endblocktrans %}</span></div>
+        <div class="small muted-dark">{{ c.body|linebreaksbr }}</div>
+      </div>
+      {% if c.author_id != user.id %}<a class="icon-btn" href="{% url 'moderation:report' 'comment' c.pk %}?next={{ request.get_full_path|urlencode }}" title="{% trans 'Report this comment' %}">{% include "partials/icon.html" with name="flag" %}</a>{% endif %}
+      {% if c.author_id == user.id or post.can_delete %}
+      <form method="post" action="{% url 'feed:comment_delete' c.pk %}">{% csrf_token %}<button class="icon-btn" title="{% trans 'Delete' %}" type="submit">{% include "partials/icon.html" with name="x" %}</button></form>
+      {% endif %}
+    </div>
+    {% empty %}<p class="muted small">{% trans "No comments yet. Be the first!" %}</p>{% endfor %}
+  </section>
+  {% endif %}
+</article>

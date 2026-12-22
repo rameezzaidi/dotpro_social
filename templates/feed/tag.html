@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}#{{ tag }}{% endblock %}
+{% block content %}
+<div class="feed-layout">
+  <section class="feed-col" style="grid-column:span 2">
+    <div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="search" %}</span>
+      <div><h1>#{{ tag }}</h1><p class="muted">{% blocktrans count n=page.paginator.count %}{{ n }} post{% plural %}{{ n }} posts{% endblocktrans %}</p></div></div>
+    {% for post in posts %}{% include "partials/post.html" %}{% empty %}
+    <div class="card section center"><p class="muted">{% trans "No posts with this hashtag yet." %}</p></div>
+    {% endfor %}
+    {% if page.has_other_pages %}<div class="pager">
+      {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?page={{ page.previous_page_number }}">{% trans "Newer" %}</a>{% endif %}
+      <span class="muted small">{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+      {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?page={{ page.next_page_number }}">{% trans "Older" %}</a>{% endif %}
+    </div>{% endif %}
+  </section>
+  <aside class="side-right">{% include "feed/_trending.html" %}</aside>
+</div>
+{% endblock %}

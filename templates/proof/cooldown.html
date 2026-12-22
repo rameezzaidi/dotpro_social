@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card section center"><h2>{{ a.title }}</h2><p class="muted">{% trans "You can retake this test after" %} <b>{{ retry|date:"DATETIME_FORMAT" }}</b>.</p><a class="btn btn-primary" href="{% url 'proof:assessments' %}">{% trans "Back to tests" %}</a></div>
+{% endblock %}

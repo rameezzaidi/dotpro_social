@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{{ g.name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card"><div class="banner">{% if g.cover %}<img src="{{ g.cover.url }}" alt="" style="width:100%;height:100%;object-fit:cover">{% endif %}</div>
+  <div class="section" style="padding-top:0">
+    <div class="job-logo xl"><span>{{ g.initials }}</span></div>
+    <div class="section-head"><div><h1>{{ g.name }}</h1>
+      <div class="muted small">{% if g.privacy == "private" %}{% include "partials/icon.html" with name="lock" %} {% trans "Private group" %}{% else %}{% trans "Public group" %}{% endif %} · <a href="{% url 'community:group_members' g.slug %}">{{ count }} {% trans "members" %}</a></div></div>
+      <div class="person-action">
+        {% if member %}
+          {% if is_admin %}<a class="btn btn-outline btn-sm" href="{% url 'community:group_edit' g.slug %}">{% trans "Edit group" %}</a>{% endif %}
+          <form method="post" action="{% url 'community:group_leave' g.slug %}" data-confirm="{% trans 'Leave this group?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Leave" %}</button></form>
+        {% elif pending_me %}
+          <form method="post" action="{% url 'community:group_join' g.slug %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Cancel request" %}</button></form>
+        {% else %}
+          <form method="post" action="{% url 'community:group_join' g.slug %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% if g.privacy == "private" %}{% trans "Request to join" %}{% else %}{% trans "Join group" %}{% endif %}</button></form>
+        {% endif %}
+      </div></div>
+    {% if g.description %}<div class="rich">{{ g.description|rich }}</div>{% endif %}
+  </div></div>
+{% if not can_see %}
+<div class="card section center">{% include "partials/icon.html" with name="lock" %}<h3>{% trans "This group is private" %}</h3><p class="muted">{% trans "Join the group to see posts and members. Your request must be approved by an admin." %}</p></div>
+{% else %}
+{% if is_admin and pending %}<div class="card section"><h3>{% trans "Join requests" %}</h3>
+  {% for r in pending %}<div class="person"><a href="{{ r.user.get_absolute_url }}">{% include "partials/avatar.html" with u=r.user size="md" %}</a><div class="person-info"><b>{{ r.user.full_name }}</b><div class="muted xs">{{ r.user.headline }}</div></div>
+    <form method="post" class="person-action" action="{% url 'community:group_member_action' g.slug r.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" name="action" value="approve">{% trans "Approve" %}</button><button class="btn btn-ghost btn-sm" name="action" value="decline">{% trans "Decline" %}</button></form></div>{% endfor %}</div>{% endif %}
+{% if g.rules %}<details class="card section"><summary><b>{% trans "Group rules" %}</b></summary><div class="rich small">{{ g.rules|rich }}</div></details>{% endif %}
+{% if member %}<form class="card composer" method="post" action="{% url 'community:group_post' g.slug %}" enctype="multipart/form-data" style="margin-top:14px">{% csrf_token %}
+  <div class="composer-row">{% include "partials/avatar.html" with u=user size="md" %}{{ post_form.body }}</div>
+  <div class="att-list" hidden></div>
+      <div class="composer-bar">{% include "feed/_attach.html" %}{% include "feed/_poll_box.html" %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Post to group" %}</button></div></form>{% endif %}
+<h3 class="section-title">{% trans "Discussion" %}</h3>
+{% for post in posts %}{% include "partials/post.html" %}{% empty %}<div class="card section"><p class="muted">{% trans "No posts yet." %}</p></div>{% endfor %}
+{% endif %}
+{% endblock %}

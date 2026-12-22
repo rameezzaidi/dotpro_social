@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Articles" %}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<div class="art-head">
+  <div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="book" %}</span><div><h1>{% trans "Articles" %}</h1><p class="muted small">{% trans "Long-form knowledge from people in your field. Read, save and write your own." %}</p></div></div>
+  <div class="art-head-actions"><a class="btn btn-outline btn-sm" href="{% url 'articles:saved' %}">{% include "partials/icon.html" with name="bookmark" %} {% trans "Reading list" %}</a><a class="btn btn-outline btn-sm" href="{% url 'articles:mine' %}">{% trans "My articles" %}</a><a class="btn btn-primary btn-sm" href="{% url 'articles:write' %}">{% include "partials/icon.html" with name="edit" %} {% trans "Write an article" %}</a></div>
+</div>
+<form class="art-search" method="get"><input type="hidden" name="scope" value="{{ scope }}"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search articles, topics or authors' %}"><button class="btn btn-outline btn-sm" type="submit">{% trans "Search" %}</button></form>
+<div class="tabs"><a class="{% if scope == 'latest' %}active{% endif %}" href="?scope=latest">{% trans "Latest" %}</a><a class="{% if scope == 'popular' %}active{% endif %}" href="?scope=popular">{% trans "Popular" %}</a><a class="{% if scope == 'network' %}active{% endif %}" href="?scope=network">{% trans "My network" %}</a></div>
+{% if top_tags %}<div class="chips art-tags">{% for t in top_tags %}<a class="chip{% if t == tag %} on{% endif %}" href="?tag={{ t }}">#{{ t }}</a>{% endfor %}{% if tag %}<a class="chip" href="?">✕ {% trans "Clear" %}</a>{% endif %}</div>{% endif %}
+<div class="art-grid">{% for a in page %}{% include "articles/_card.html" %}{% empty %}<div class="card section center" style="grid-column:1/-1"><p class="muted">{% trans "No articles here yet. Be the first to write one." %}</p><a class="btn btn-primary btn-sm" href="{% url 'articles:write' %}">{% trans "Write an article" %}</a></div>{% endfor %}</div>
+{% include "partials/pager.html" %}
+{% endblock %}

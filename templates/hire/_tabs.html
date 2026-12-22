@@ -1,0 +1,9 @@
+{% load i18n %}
+<nav class="hire-tabs">
+  <a href="{% url 'hire:gigs' %}" class="{% if tab == 'gigs' %}on{% endif %}">{% trans "Gigs" %}</a>
+  <a href="{% url 'hire:hunt' %}" class="{% if tab == 'hunt' %}on{% endif %}">{% trans "Find projects" %}</a>
+  <a href="{% url 'hire:freelancers' %}" class="{% if tab == 'freelancers' %}on{% endif %}">{% trans "Freelancers" %}</a>
+  <a href="{% url 'hire:talent' %}" class="{% if tab == 'talent' %}on{% endif %}">{% trans "Verified Talent" %}</a>
+  <a href="{% url 'hire:results' %}" class="{% if tab == 'results' %}on{% endif %}">{% trans "Pay-per-Result" %}</a>
+  <a href="{% url 'hire:mine' %}" class="{% if tab == 'mine' %}on{% endif %}">{% trans "My work" %}</a>
+</nav>

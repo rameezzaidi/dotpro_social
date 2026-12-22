@@ -1,0 +1,23 @@
+{% load richtext %}
+{% load i18n %}
+{% if verified or is_me %}
+<div class="card section">
+  <div class="section-head"><h3>{% include "partials/icon.html" with name="shield" %} {% trans "Verified skills" %}</h3>{% if is_me %}<a class="small" href="{% url 'proof:assessments' %}">{% trans "Prove a skill" %}</a>{% endif %}</div>
+  <div class="chips">{% for b in verified %}<span class="chip chip-ok" title="{% if b.kind == 'test' %}{% trans 'Skill test' %}{% else %}{% trans 'Challenge' %}{% endif %}">{% include "partials/icon.html" with name="shield" %} {{ b.name }} · {{ b.detail }}</span>{% empty %}<span class="muted small">{% trans "No verified skills yet." %}</span>{% endfor %}</div>
+</div>{% endif %}
+<div class="card section" id="showcase">
+  <div class="section-head"><h3>{% trans "Project showcase" %}</h3>{% if is_me %}<a class="icon-btn" title="{% trans 'Import from GitHub' %}" href="{% url 'growth:github' %}">{% include "partials/icon.html" with name="network" %}</a><a class="icon-btn" title="{% trans 'Add project' %}" href="{% url 'proof:item_add' 'project' %}">{% include "partials/icon.html" with name="plus" %}</a>{% endif %}</div>
+  {% if projects %}<div class="proj-grid">{% for p in projects %}<div class="proj-wrap">{% include "proof/_project_card.html" %}
+    {% if is_me %}<div class="proj-actions"><a class="icon-btn" href="{% url 'proof:item_edit' 'project' p.pk %}">{% include "partials/icon.html" with name="pencil" %}</a><form method="post" action="{% url 'proof:item_delete' 'project' p.pk %}" data-confirm="{% trans 'Delete this entry?' %}">{% csrf_token %}<button class="icon-btn" type="submit">{% include "partials/icon.html" with name="trash" %}</button></form></div>{% endif %}</div>{% endfor %}</div>
+  {% else %}<p class="muted small">{% trans "No projects yet." %}</p>{% endif %}
+</div>
+{% if certifications or is_me %}
+<div class="card section" id="certificates">
+  <div class="section-head"><h3>{% trans "Certificates" %}</h3>{% if is_me %}<a class="icon-btn" href="{% url 'proof:item_add' 'certification' %}">{% include "partials/icon.html" with name="plus" %}</a>{% endif %}</div>
+  {% if certifications %}<div class="cert-grid">{% for c in certifications %}<div class="cert-wrap"><a class="cert-card" href="{{ c.get_absolute_url }}">
+    <span class="cc-img">{% if c.file and not c.is_pdf %}<img src="{{ c.file.url }}" alt="" loading="lazy">{% elif c.is_pdf %}<i>PDF</i>{% else %}<i>{% include "partials/icon.html" with name="award" %}</i>{% endif %}</span>
+    <span class="cc-body"><b>{{ c.name }}</b><small class="muted">{{ c.issuer }}{% if c.issued %} · {{ c.issued|date:"M Y" }}{% endif %}</small>{% if c.is_expired %}<small class="expired">{% trans "Expired" %}</small>{% endif %}</span></a>
+    {% if is_me %}<div class="proj-actions"><a class="icon-btn" href="{% url 'proof:item_edit' 'certification' c.pk %}">{% include "partials/icon.html" with name="pencil" %}</a><form method="post" action="{% url 'proof:item_delete' 'certification' c.pk %}" data-confirm="{% trans 'Delete this entry?' %}">{% csrf_token %}<button class="icon-btn" type="submit">{% include "partials/icon.html" with name="trash" %}</button></form></div>{% endif %}</div>{% endfor %}</div>
+  {% else %}<p class="muted small">{% trans "No certificates yet." %}</p>{% endif %}
+</div>{% endif %}
+{% if services %}<div class="card section"><h3>{% trans "Services offered" %}</h3>{% for s in services %}<div class="person"><div class="person-info"><a class="person-name" href="{{ s.get_absolute_url }}">{{ s.title }}</a></div><span class="chip chip-ok">{{ s.currency }} {{ s.price_from }}</span></div>{% endfor %}</div>{% endif %}

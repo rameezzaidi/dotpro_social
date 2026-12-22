@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Become a mentor" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "mentor/_tabs.html" with tab="me" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="users" %}</span><div><h1>{% trans "Become a mentor" %}</h1><p class="muted small">{% trans "Share your experience, earn from your time. ProNet keeps a small fee only when a session is completed." %}</p></div></div>
+<form class="card section" method="post">{% csrf_token %}{% include "partials/form_fields.html" %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div></form>
+{% endblock %}

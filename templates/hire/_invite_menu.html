@@ -1,0 +1,3 @@
+{% load i18n %}
+{% if gigs %}<details class="tip-drop"><summary class="btn btn-primary btn-sm">{% trans "Invite to a gig" %}</summary>
+  <div class="tip-form" style="flex-direction:column;align-items:stretch">{% for g in gigs %}<form method="post" action="{% url 'hire:invite' g.pk profile.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-ghost btn-sm" type="submit">{{ g.title|truncatechars:30 }}</button></form>{% endfor %}</div></details>{% endif %}

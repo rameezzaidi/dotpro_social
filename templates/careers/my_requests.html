@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My requests" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "Requests I sent" %}</h1></div></div>
+{% include "careers/_tabs.html" with tab="services" %}
+<div class="card section">{% for r in mine %}<div class="person"><div class="person-info"><a class="person-name" href="{{ r.service.get_absolute_url }}">{{ r.service.title }}</a><div class="muted small">{{ r.service.provider.full_name }} · {{ r.created|date:"DATE_FORMAT" }}</div></div><span class="chip {% if r.status == 'accepted' or r.status == 'completed' %}chip-ok{% endif %}">{{ r.get_status_display }}</span></div>{% empty %}<p class="muted">{% trans "No requests yet." %}</p>{% endfor %}</div>
+{% endblock %}

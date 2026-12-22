@@ -1,0 +1,1 @@
+{% if u.avatar %}<img class="avatar {{ size|default:'md' }}" src="{{ u.avatar.url }}" alt="{{ u.full_name }}">{% else %}<span class="avatar {{ size|default:'md' }}" style="background:{{ u.avatar_color }}">{{ u.initials }}</span>{% endif %}

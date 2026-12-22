@@ -1,0 +1,3138 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ProNet 1.0\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(n)s likes"
+msgstr "%(n)s لائکس"
+
+msgid "(photo)"
+msgstr "(تصویر)"
+
+msgid "A message cannot be empty."
+msgstr "پیغام خالی نہیں ہو سکتا۔"
+
+msgid "Add a message (optional)..."
+msgstr "پیغام شامل کریں (اختیاری)..."
+
+msgid "Add your thoughts (optional)..."
+msgstr "اپنی رائے لکھیں (اختیاری)..."
+
+msgid "All analytics"
+msgstr "تمام اینالیٹکس"
+
+msgid "Analytics"
+msgstr "اینالیٹکس"
+
+msgid "Back"
+msgstr "واپس"
+
+msgid "Back to post"
+msgstr "پوسٹ پر واپس"
+
+msgid "Choose at least one connection."
+msgstr "کم از کم ایک کنکشن منتخب کریں۔"
+
+msgid "Close"
+msgstr "بند کریں"
+
+msgid "Comments"
+msgstr "تبصرے"
+
+msgid "Connect with people to start chatting."
+msgstr "چیٹ شروع کرنے کے لیے لوگوں سے کنیکٹ کریں۔"
+
+msgid "Copied!"
+msgstr "کاپی ہو گیا!"
+
+msgid "Copy"
+msgstr "کاپی"
+
+msgid "Copy link"
+msgstr "لنک کاپی کریں"
+
+msgid "Create your first post"
+msgstr "اپنی پہلی پوسٹ بنائیں"
+
+msgid "Engagement rate"
+msgstr "انگیجمنٹ ریٹ"
+
+msgid "How your posts performed in the last 28 days."
+msgstr "پچھلے 28 دنوں میں آپ کی پوسٹس کی کارکردگی۔"
+
+msgid "Impressions"
+msgstr "امپریشنز"
+
+msgid ""
+"Impressions count each time your post is shown to someone else (once per 30 "
+"minutes per person). Reach counts the unique people who saw it."
+msgstr ""
+"امپریشنز تب گنے جاتے ہیں جب آپ کی پوسٹ کسی اور کو دکھائی جائے (ہر شخص کے لیے"
+" 30 منٹ میں ایک بار)۔ ریچ ان منفرد لوگوں کی تعداد ہے جنہوں نے اسے دیکھا۔"
+
+msgid "Impressions per day"
+msgstr "روزانہ امپریشنز"
+
+msgid "Last 14 days"
+msgstr "پچھلے 14 دن"
+
+msgid "Likes"
+msgstr "لائکس"
+
+msgid "Loading..."
+msgstr "لوڈ ہو رہا ہے..."
+
+msgid "Message"
+msgstr "پیغام"
+
+msgid "Messages"
+msgstr "پیغامات"
+
+msgid "No likes yet."
+msgstr "ابھی تک کوئی لائک نہیں۔"
+
+msgid "Open post"
+msgstr "پوسٹ کھولیں"
+
+msgid "People who liked this"
+msgstr "جنہوں نے اسے لائک کیا"
+
+msgid "Jobs"
+msgstr "نوکریاں"
+
+msgid "Explore"
+msgstr "ایکسپلور"
+
+msgid "Companies"
+msgstr "کمپنیاں"
+
+msgid "Services"
+msgstr "خدمات"
+
+msgid "Collaborate"
+msgstr "اشتراک"
+
+msgid "Skill tests"
+msgstr "اسکل ٹیسٹ"
+
+msgid "Practical challenges"
+msgstr "عملی چیلنجز"
+
+msgid "Knowledge store"
+msgstr "نالج اسٹور"
+
+msgid "Creator hub"
+msgstr "کریٹر ہب"
+
+msgid "AI Career Coach"
+msgstr "اے آئی کیریئر کوچ"
+
+msgid "My applications"
+msgstr "میری درخواستیں"
+
+msgid "My jobs"
+msgstr "میری نوکریاں"
+
+msgid "Tip"
+msgstr "ٹِپ"
+
+msgid "Send"
+msgstr "بھیجیں"
+
+msgid "Verified skills"
+msgstr "تصدیق شدہ مہارتیں"
+
+msgid "Portfolio"
+msgstr "پورٹ فولیو"
+
+msgid "Certifications"
+msgstr "سرٹیفکیشنز"
+
+msgid "Profile strength"
+msgstr "پروفائل کی مضبوطی"
+
+msgid "Endorse"
+msgstr "توثیق کریں"
+
+msgid "Wallet balance"
+msgstr "والیٹ بیلنس"
+
+msgid "Task board"
+msgstr "ٹاسک بورڈ"
+
+msgid "Start a project"
+msgstr "پروجیکٹ شروع کریں"
+
+msgid "Company networks"
+msgstr "کمپنی نیٹ ورکس"
+
+msgid "Leadership"
+msgstr "قیادت"
+
+msgid "Management"
+msgstr "مینجمنٹ"
+
+msgid "Senior & Leads"
+msgstr "سینئر اور لیڈز"
+
+msgid "Alumni (past employees)"
+msgstr "سابق ملازمین"
+
+msgid "joined your company"
+msgstr "نے آپ کی کمپنی جوائن کی"
+
+msgid "also added your company to their experience"
+msgstr "نے آپ کی کمپنی اپنے تجربے میں شامل کی"
+
+msgid "I work / worked here"
+msgstr "میں یہاں کام کرتا/کرتی ہوں یا کیا ہے"
+
+msgid "For you"
+msgstr "آپ کے لیے"
+
+msgid "Matches your skills"
+msgstr "آپ کی مہارتوں سے مطابقت"
+
+msgid "Create a company page"
+msgstr "کمپنی پیج بنائیں"
+
+msgid "Page"
+msgstr "پیج"
+
+msgid "Page updates"
+msgstr "پیج اپڈیٹس"
+
+msgid "Personalise your feed"
+msgstr "اپنی فیڈ کو اپنے مطابق بنائیں"
+
+msgid "Add skills"
+msgstr "مہارتیں شامل کریں"
+
+msgid "Profile views"
+msgstr "پروفائل ویوز"
+
+msgid "Groups"
+msgstr "گروپس"
+
+msgid "Pages & companies"
+msgstr "پیجز اور کمپنیاں"
+
+msgid "Pages & businesses"
+msgstr "پیجز اور کاروبار"
+
+msgid "Create page"
+msgstr "پیج بنائیں"
+
+msgid "Create group"
+msgstr "گروپ بنائیں"
+
+msgid "Who viewed your profile"
+msgstr "آپ کی پروفائل کس نے دیکھی"
+
+msgid "Recent viewers"
+msgstr "حالیہ ناظرین"
+
+msgid "Last 7 days"
+msgstr "پچھلے 7 دن"
+
+msgid "Last 30 days"
+msgstr "پچھلے 30 دن"
+
+msgid "Browse profiles privately"
+msgstr "نجی طور پر پروفائلز دیکھیں"
+
+msgid "Page analytics"
+msgstr "پیج اینالیٹکس"
+
+msgid "Page visits"
+msgstr "پیج وزٹس"
+
+msgid "Unique visitors"
+msgstr "منفرد وزیٹرز"
+
+msgid "New followers"
+msgstr "نئے فالوورز"
+
+msgid "Followers"
+msgstr "فالوورز"
+
+msgid "Top posts"
+msgstr "بہترین پوسٹس"
+
+msgid "Inbox"
+msgstr "ان باکس"
+
+msgid "Members"
+msgstr "ممبرز"
+
+msgid "Join group"
+msgstr "گروپ جوائن کریں"
+
+msgid "Request to join"
+msgstr "شمولیت کی درخواست"
+
+msgid "Leave"
+msgstr "چھوڑیں"
+
+msgid "Approve"
+msgstr "منظور کریں"
+
+msgid "Decline"
+msgstr "مسترد کریں"
+
+msgid "Join requests"
+msgstr "شمولیت کی درخواستیں"
+
+msgid "Private group"
+msgstr "نجی گروپ"
+
+msgid "Public group"
+msgstr "عوامی گروپ"
+
+msgid "Post to group"
+msgstr "گروپ میں پوسٹ کریں"
+
+msgid "Discussion"
+msgstr "گفتگو"
+
+msgid "Your groups"
+msgstr "آپ کے گروپس"
+
+msgid "Discover groups"
+msgstr "گروپس دریافت کریں"
+
+msgid "Add admin"
+msgstr "ایڈمن شامل کریں"
+
+msgid "Admins"
+msgstr "ایڈمنز"
+
+msgid "Reply as %(n)s"
+msgstr "%(n)s کے طور پر جواب دیں"
+
+msgid "Messages received"
+msgstr "موصول پیغامات"
+
+msgid "Follower locations"
+msgstr "فالوورز کے مقامات"
+
+msgid "Follower skills"
+msgstr "فالوورز کی مہارتیں"
+
+msgid "Overview, last %(days)s days"
+msgstr "پچھلے %(days)s دن کا خلاصہ"
+
+msgid "as %(n)s"
+msgstr "بطور %(n)s"
+
+msgid "%(n)s unread conversations in your inbox"
+msgstr "آپ کے ان باکس میں %(n)s نئی گفتگو"
+
+msgid "Page manager"
+msgstr "پیج مینیجر"
+
+msgid "Posted as %(name)s."
+msgstr "%(name)s کے طور پر پوسٹ ہو گیا۔"
+
+msgid "Start the conversation. Say hello to the page."
+msgstr "بات شروع کریں۔ پیج کو سلام کہیں۔"
+
+msgid "Select a conversation."
+msgstr "کوئی گفتگو منتخب کریں۔"
+
+msgid "This group is private"
+msgstr "یہ گروپ نجی ہے"
+
+msgid "You joined the group."
+msgstr "آپ گروپ میں شامل ہو گئے۔"
+
+msgid "Request sent. A group admin will review it."
+msgstr "درخواست بھیج دی گئی۔ گروپ ایڈمن اسے دیکھے گا۔"
+
+msgid "Group created."
+msgstr "گروپ بن گیا۔"
+
+msgid "Get verified"
+msgstr "ویریفائی ہوں"
+
+msgid "Identity verification"
+msgstr "شناخت کی تصدیق"
+
+msgid "Verified identity"
+msgstr "تصدیق شدہ شناخت"
+
+msgid "Verification review"
+msgstr "ویریفکیشن ریویو"
+
+msgid "Start verification"
+msgstr "ویریفکیشن شروع کریں"
+
+msgid "Under review"
+msgstr "زیرِ جائزہ"
+
+msgid "Not approved"
+msgstr "منظور نہیں ہوا"
+
+msgid "You are verified"
+msgstr "آپ ویریفائیڈ ہیں"
+
+msgid "How it works"
+msgstr "یہ کیسے کام کرتا ہے"
+
+msgid "Choose one document"
+msgstr "ایک دستاویز منتخب کریں"
+
+msgid "Document number"
+msgstr "دستاویز نمبر"
+
+msgid "Continue to face video"
+msgstr "فیس ویڈیو کی طرف بڑھیں"
+
+msgid "Face video"
+msgstr "چہرے کی ویڈیو"
+
+msgid "Start camera"
+msgstr "کیمرا شروع کریں"
+
+msgid "Begin check"
+msgstr "جانچ شروع کریں"
+
+msgid "Show that a real person is here"
+msgstr "ثابت کریں کہ آپ اصلی انسان ہیں"
+
+msgid "Slowly turn your head to your LEFT"
+msgstr "آہستہ سے سر اپنی بائیں طرف موڑیں"
+
+msgid "Slowly turn your head to your RIGHT"
+msgstr "آہستہ سے سر اپنی دائیں طرف موڑیں"
+
+msgid "Slowly tilt your head UP"
+msgstr "آہستہ سے سر اوپر کریں"
+
+msgid "Slowly tilt your head DOWN"
+msgstr "آہستہ سے سر نیچے کریں"
+
+msgid "Look straight at the camera"
+msgstr "سیدھا کیمرے کی طرف دیکھیں"
+
+msgid "Approve and give badge"
+msgstr "منظور کریں اور بیج دیں"
+
+msgid "Reject"
+msgstr "مسترد کریں"
+
+msgid "Remove badge"
+msgstr "بیج ہٹائیں"
+
+msgid "Approved"
+msgstr "منظور شدہ"
+
+msgid "Rejected"
+msgstr "مسترد"
+
+msgid "Report"
+msgstr "رپورٹ"
+
+msgid "Block"
+msgstr "بلاک"
+
+msgid "Unblock"
+msgstr "ان بلاک"
+
+msgid "Blocked people"
+msgstr "بلاک کیے گئے لوگ"
+
+msgid "My reports"
+msgstr "میری رپورٹس"
+
+msgid "Account standing"
+msgstr "اکاؤنٹ کی حیثیت"
+
+msgid "Moderation"
+msgstr "ماڈریشن"
+
+msgid "Report this post"
+msgstr "اس پوسٹ کی رپورٹ کریں"
+
+msgid "Report this comment"
+msgstr "اس تبصرے کی رپورٹ کریں"
+
+msgid "Report this profile"
+msgstr "اس پروفائل کی رپورٹ کریں"
+
+msgid "What is wrong?"
+msgstr "کیا مسئلہ ہے؟"
+
+msgid "Send report"
+msgstr "رپورٹ بھیجیں"
+
+msgid "Spam or misleading promotion"
+msgstr "اسپیم یا گمراہ کن اشتہار"
+
+msgid "Fake profile or impersonation"
+msgstr "جعلی پروفائل یا کسی اور کا روپ"
+
+msgid "Harassment or bullying"
+msgstr "ہراسانی یا دھونس"
+
+msgid "Hate speech or discrimination"
+msgstr "نفرت انگیز بات یا امتیازی سلوک"
+
+msgid "Scam, fraud or fake job/offer"
+msgstr "فراڈ، دھوکہ یا جعلی نوکری/آفر"
+
+msgid "Nudity or sexual content"
+msgstr "عریانیت یا جنسی مواد"
+
+msgid "Violence or threats"
+msgstr "تشدد یا دھمکیاں"
+
+msgid "Shares private information"
+msgstr "نجی معلومات شیئر کرتا ہے"
+
+msgid "Something else"
+msgstr "کچھ اور"
+
+msgid "Warning"
+msgstr "وارننگ"
+
+msgid "Read-only mode"
+msgstr "صرف پڑھنے کا موڈ"
+
+msgid "Temporary suspension"
+msgstr "عارضی معطلی"
+
+msgid "Permanent ban"
+msgstr "مستقل پابندی"
+
+msgid "Your account is suspended"
+msgstr "آپ کا اکاؤنٹ معطل ہے"
+
+msgid "Your account was permanently closed"
+msgstr "آپ کا اکاؤنٹ مستقل بند کر دیا گیا"
+
+msgid "Your account is in read-only mode"
+msgstr "آپ کا اکاؤنٹ صرف پڑھنے کے موڈ میں ہے"
+
+msgid "Claim your account back"
+msgstr "اپنا اکاؤنٹ واپس مانگیں"
+
+msgid "Appeal this decision"
+msgstr "اس فیصلے کے خلاف اپیل کریں"
+
+msgid "Send appeal"
+msgstr "اپیل بھیجیں"
+
+msgid "I understand"
+msgstr "میں سمجھ گیا"
+
+msgid "You received a warning"
+msgstr "آپ کو وارننگ ملی ہے"
+
+msgid "Reason"
+msgstr "وجہ"
+
+msgid "Overview"
+msgstr "جائزہ"
+
+msgid "Reports"
+msgstr "رپورٹس"
+
+msgid "Appeals"
+msgstr "اپیلیں"
+
+msgid "Audit log"
+msgstr "آڈٹ لاگ"
+
+msgid "Apply decision"
+msgstr "فیصلہ نافذ کریں"
+
+msgid "This post was removed because it broke our rules."
+msgstr "یہ پوسٹ قوانین کی خلاف ورزی پر ہٹا دی گئی۔"
+
+msgid ""
+"This post is hidden from others while our team reviews reports about it."
+msgstr "رپورٹس کے جائزے تک یہ پوسٹ دوسروں سے چھپی ہے۔"
+
+msgid "Block this person? You will not see each other any more."
+msgstr "اس شخص کو بلاک کریں؟ آپ ایک دوسرے کو نہیں دیکھ سکیں گے۔"
+
+msgid "Your report is private. The person is never told who reported them."
+msgstr "آپ کی رپورٹ نجی ہے۔ اس شخص کو کبھی نہیں بتایا جاتا کہ کس نے رپورٹ کی۔"
+
+msgid "Appeals are read by a second moderator, never the one who decided."
+msgstr ""
+"اپیل وہ موڈریٹر نہیں بلکہ دوسرا موڈریٹر پڑھتا ہے جس نے فیصلہ نہیں کیا۔"
+
+msgid ""
+"Thank you. Our team will review your report. You can follow it under My "
+"reports."
+msgstr ""
+"شکریہ۔ ہماری ٹیم آپ کی رپورٹ دیکھے گی۔ آپ اسے 'میری رپورٹس' میں دیکھ سکتے "
+"ہیں۔"
+
+msgid "You cannot connect with this person."
+msgstr "آپ اس شخص سے کنیکٹ نہیں کر سکتے۔"
+
+msgid ""
+"Your account is in read-only mode, so this action is not available right "
+"now."
+msgstr "آپ کا اکاؤنٹ صرف پڑھنے کے موڈ میں ہے، اس لیے یہ عمل ابھی دستیاب نہیں۔"
+
+msgid "issued a warning on your account"
+msgstr "نے آپ کے اکاؤنٹ پر وارننگ جاری کی"
+
+msgid "put your account in read-only mode"
+msgstr "نے آپ کا اکاؤنٹ صرف پڑھنے کے موڈ میں کر دیا"
+
+msgid "suspended your account"
+msgstr "نے آپ کا اکاؤنٹ معطل کر دیا"
+
+msgid "permanently closed your account"
+msgstr "نے آپ کا اکاؤنٹ مستقل بند کر دیا"
+
+msgid "restored your account"
+msgstr "نے آپ کا اکاؤنٹ بحال کر دیا"
+
+msgid "removed one of your posts or comments"
+msgstr "نے آپ کی ایک پوسٹ یا تبصرہ ہٹا دیا"
+
+msgid "accepted your appeal"
+msgstr "نے آپ کی اپیل منظور کر لی"
+
+msgid "reviewed your appeal and kept the decision"
+msgstr "نے آپ کی اپیل دیکھ کر فیصلہ برقرار رکھا"
+
+msgid "reviewed your report. Thank you for helping keep ProNet safe"
+msgstr "نے آپ کی رپورٹ کا جائزہ لیا۔ پرو نیٹ کو محفوظ رکھنے میں مدد کا شکریہ"
+
+msgid "filed an appeal against a moderation decision"
+msgstr "نے ماڈریشن کے فیصلے کے خلاف اپیل دائر کی"
+
+msgid "hid your post while it is being reviewed"
+msgstr "نے جائزے کے دوران آپ کی پوسٹ چھپا دی"
+
+msgid "A post was hidden automatically after several reports"
+msgstr "کئی رپورٹس کے بعد ایک پوسٹ خود بخود چھپا دی گئی"
+
+msgid "Requests"
+msgstr "درخواستیں"
+
+msgid "Archived"
+msgstr "آرکائیو"
+
+msgid "Archive"
+msgstr "آرکائیو کریں"
+
+msgid "Unarchive"
+msgstr "آرکائیو ہٹائیں"
+
+msgid "Archive this conversation"
+msgstr "اس گفتگو کو آرکائیو کریں"
+
+msgid "Move back to inbox"
+msgstr "ان باکس میں واپس لائیں"
+
+msgid "Conversation archived."
+msgstr "گفتگو آرکائیو ہو گئی۔"
+
+msgid "Conversation moved back to your inbox."
+msgstr "گفتگو ان باکس میں واپس آ گئی۔"
+
+msgid "Accept the message request to reply."
+msgstr "جواب دینے کے لیے میسج ریکوئسٹ قبول کریں۔"
+
+msgid "Request accepted. You can reply now."
+msgstr "درخواست قبول ہو گئی۔ اب آپ جواب دے سکتے ہیں۔"
+
+msgid "Request ignored. They are not told."
+msgstr "درخواست نظر انداز کر دی گئی۔ انہیں نہیں بتایا جاتا۔"
+
+msgid ""
+"You are not connected. They cannot see whether you read this. Accept to "
+"reply, or block or ignore."
+msgstr ""
+"آپ کنیکٹڈ نہیں ہیں۔ انہیں معلوم نہیں ہوتا کہ آپ نے پڑھا یا نہیں۔ جواب کے لیے"
+" قبول کریں، یا بلاک یا نظر انداز کریں۔"
+
+msgid ""
+"No message requests. Messages from people outside your network wait here "
+"until you accept them."
+msgstr ""
+"کوئی میسج ریکوئسٹ نہیں۔ نیٹ ورک سے باہر کے لوگوں کے پیغام قبول کرنے تک یہاں "
+"رہتے ہیں۔"
+
+msgid ""
+"Nothing archived. Archived chats come back to your inbox when someone writes"
+" again."
+msgstr ""
+"کچھ آرکائیو نہیں۔ کوئی دوبارہ لکھے تو آرکائیو گفتگو ان باکس میں آ جاتی ہے۔"
+
+msgid "You cannot send messages here."
+msgstr "آپ یہاں پیغام نہیں بھیج سکتے۔"
+
+msgid "You cannot message this person."
+msgstr "آپ اس شخص کو پیغام نہیں بھیج سکتے۔"
+
+msgid "You cannot message yourself."
+msgstr "آپ خود کو پیغام نہیں بھیج سکتے۔"
+
+msgid "Auto-reply"
+msgstr "آٹو ریپلائی"
+
+msgid "Message request sent"
+msgstr "میسج ریکوئسٹ بھیج دی گئی"
+
+msgid "Message not sent"
+msgstr "پیغام نہیں بھیجا گیا"
+
+msgid "Something went wrong."
+msgstr "کچھ غلط ہو گیا۔"
+
+msgid "Are you sure?"
+msgstr "کیا آپ واقعی یقینی ہیں؟"
+
+msgid "Yes, continue"
+msgstr "جی ہاں، جاری رکھیں"
+
+msgid "OK"
+msgstr "ٹھیک ہے"
+
+msgid "Privacy & messaging"
+msgstr "پرائیویسی اور میسجنگ"
+
+msgid "Privacy settings saved."
+msgstr "پرائیویسی سیٹنگز محفوظ ہو گئیں۔"
+
+msgid "Save privacy settings"
+msgstr "پرائیویسی سیٹنگز محفوظ کریں"
+
+msgid ""
+"You decide who can reach you, who can find you and what others see about "
+"your activity."
+msgstr ""
+"آپ طے کرتے ہیں کہ کون آپ سے رابطہ کرے، کون آپ کو ڈھونڈے اور دوسرے آپ کی "
+"سرگرمی کا کیا دیکھیں۔"
+
+msgid "Who can message me"
+msgstr "کون مجھے پیغام بھیج سکتا ہے"
+
+msgid "Who can see my profile"
+msgstr "میرا پروفائل کون دیکھ سکتا ہے"
+
+msgid "Everyone (non-connections go to message requests)"
+msgstr "سب (نان کنیکشنز میسج ریکوئسٹ میں جائیں گے)"
+
+msgid "My connections only"
+msgstr "صرف میرے کنیکشنز"
+
+msgid "Nobody new"
+msgstr "کوئی نیا نہیں"
+
+msgid "Everyone on ProNet"
+msgstr "ProNet پر سب"
+
+msgid ""
+"Connections always land in your inbox. Other people can send one message "
+"request, which waits until you accept, ignore or block it."
+msgstr ""
+"کنیکشنز کے پیغام ہمیشہ ان باکس میں آتے ہیں۔ دوسرے لوگ ایک میسج ریکوئسٹ بھیج "
+"سکتے ہیں جو آپ کے قبول، نظر انداز یا بلاک کرنے تک رکی رہتی ہے۔"
+
+msgid "Show me in search and people suggestions"
+msgstr "مجھے سرچ اور لوگوں کی تجاویز میں دکھائیں"
+
+msgid ""
+"Turn off to stay out of search results and “People you may know”. Your "
+"connections still see you."
+msgstr ""
+"بند کریں تو آپ سرچ اور “جنہیں آپ جانتے ہوں” میں نہیں آئیں گے۔ آپ کے کنیکشنز "
+"پھر بھی آپ کو دیکھتے ہیں۔"
+
+msgid "Read receipts"
+msgstr "ریڈ رسیدیں"
+
+msgid ""
+"Show “Seen” in chats. If you turn this off you will not see it from others "
+"either."
+msgstr "چیٹ میں “Seen” دکھائیں۔ بند کریں تو آپ بھی دوسروں کا نہیں دیکھیں گے۔"
+
+msgid "Reply automatically when someone messages me"
+msgstr "کوئی پیغام بھیجے تو خودکار جواب دیں"
+
+msgid ""
+"Sent once per conversation every 24 hours, only to your connections and "
+"accepted chats. It is marked “Auto-reply”."
+msgstr ""
+"ہر گفتگو میں 24 گھنٹے میں ایک بار، صرف کنیکشنز اور قبول شدہ چیٹ کو۔ اس پر "
+"“آٹو ریپلائی” لکھا ہوتا ہے۔"
+
+msgid "Write the message that should be sent automatically."
+msgstr "وہ پیغام لکھیں جو خودکار بھیجا جائے۔"
+
+msgid "This profile is private. Only connections can see the rest."
+msgstr "یہ پروفائل نجی ہے۔ باقی صرف کنیکشنز دیکھ سکتے ہیں۔"
+
+msgid ""
+"Who can message you, who can find you and your auto-reply live on a separate"
+" page."
+msgstr ""
+"کون آپ کو پیغام بھیجے، کون ڈھونڈے اور آپ کا آٹو ریپلائی الگ صفحے پر ہیں۔"
+
+msgid "Block %(n)s? You will not see each other any more."
+msgstr "%(n)s کو بلاک کریں؟ آپ ایک دوسرے کو نہیں دیکھ سکیں گے۔"
+
+msgid "Growth tools"
+msgstr "گروتھ ٹولز"
+
+msgid "Smart connections"
+msgstr "اسمارٹ کنیکشنز"
+
+msgid "AI Interview Simulator"
+msgstr "اے آئی انٹرویو سمولیٹر"
+
+msgid "Interview Simulator"
+msgstr "انٹرویو سمولیٹر"
+
+msgid "Career Gap Detector"
+msgstr "کیریئر گیپ ڈیٹیکٹر"
+
+msgid "Import from GitHub"
+msgstr "گٹ ہب سے امپورٹ کریں"
+
+msgid "Free post boosts"
+msgstr "مفت پوسٹ بوسٹ"
+
+msgid "Invite on WhatsApp"
+msgstr "واٹس ایپ پر دعوت دیں"
+
+msgid "Share on WhatsApp"
+msgstr "واٹس ایپ پر شیئر کریں"
+
+msgid "Ask on WhatsApp"
+msgstr "واٹس ایپ پر پوچھیں"
+
+msgid "Boost"
+msgstr "بوسٹ"
+
+msgid "Boosted"
+msgstr "بوسٹ شدہ"
+
+msgid "Your post is boosted"
+msgstr "آپ کی پوسٹ بوسٹ ہے"
+
+msgid "Free boost"
+msgstr "مفت بوسٹ"
+
+msgid "Boost it"
+msgstr "بوسٹ کریں"
+
+msgid ""
+"Boost this post for free? It will be shown to more people for 48 hours. You "
+"get a few free boosts every month."
+msgstr ""
+"یہ پوسٹ مفت بوسٹ کریں؟ یہ 48 گھنٹے زیادہ لوگوں کو دکھائی جائے گی۔ ہر ماہ چند"
+" مفت بوسٹ ملتے ہیں۔"
+
+msgid "You can only boost your own posts."
+msgstr "آپ صرف اپنی پوسٹ بوسٹ کر سکتے ہیں۔"
+
+msgid "This post cannot be boosted."
+msgstr "یہ پوسٹ بوسٹ نہیں ہو سکتی۔"
+
+msgid "This post is already boosted."
+msgstr "یہ پوسٹ پہلے سے بوسٹ ہے۔"
+
+msgid "You have used all %(n)s free boosts this month."
+msgstr "آپ اس ماہ کے تمام %(n)s مفت بوسٹ استعمال کر چکے ہیں۔"
+
+msgid ""
+"Post boosted for %(h)s hours. You have %(n)s free boosts left this month."
+msgstr "پوسٹ %(h)s گھنٹے کے لیے بوسٹ ہو گئی۔ اس ماہ %(n)s مفت بوسٹ باقی ہیں۔"
+
+msgid "Find my skill gaps"
+msgstr "میری مہارت کی کمی تلاش کریں"
+
+msgid "Desired job"
+msgstr "مطلوبہ نوکری"
+
+msgid "You already have"
+msgstr "آپ کے پاس پہلے سے ہے"
+
+msgid "Skills to learn"
+msgstr "سیکھنے کی مہارتیں"
+
+msgid "Your plan"
+msgstr "آپ کا منصوبہ"
+
+msgid "Take the skill test"
+msgstr "اسکل ٹیسٹ دیں"
+
+msgid "Do a challenge"
+msgstr "چیلنج کریں"
+
+msgid "Add a project"
+msgstr "پروجیکٹ شامل کریں"
+
+msgid "Start interview"
+msgstr "انٹرویو شروع کریں"
+
+msgid "Try again"
+msgstr "دوبارہ کوشش کریں"
+
+msgid "Skip"
+msgstr "چھوڑیں"
+
+msgid "Finish"
+msgstr "ختم کریں"
+
+msgid "Communication"
+msgstr "کمیونیکیشن"
+
+msgid "Technical answers"
+msgstr "تکنیکی جوابات"
+
+msgid "Problem solving"
+msgstr "مسئلہ حل کرنا"
+
+msgid "Your scores"
+msgstr "آپ کے اسکور"
+
+msgid "Find repositories"
+msgstr "ریپوزٹریز تلاش کریں"
+
+msgid "Add selected to my portfolio"
+msgstr "منتخب کو میرے پورٹ فولیو میں شامل کریں"
+
+msgid "WhatsApp number"
+msgstr "واٹس ایپ نمبر"
+
+msgid "Use international format, e.g. +923001234567."
+msgstr "بین الاقوامی فارمیٹ استعمال کریں، مثلاً +923001234567۔"
+
+msgid "Who sees my WhatsApp button"
+msgstr "میرا واٹس ایپ بٹن کون دیکھے"
+
+msgid "See smart matches"
+msgstr "اسمارٹ میچز دیکھیں"
+
+msgid "Is hiring for skills you have"
+msgstr "آپ کی مہارتوں کے لیے بھرتی کر رہا ہے"
+
+msgid "Practise an interview for this role"
+msgstr "اس رول کے لیے انٹرویو کی مشق کریں"
+
+msgid "Find people who can help"
+msgstr "مدد کرنے والے لوگ تلاش کریں"
+
+msgid "Trust & reputation"
+msgstr "اعتماد اور ساکھ"
+
+msgid "Reputation"
+msgstr "ساکھ"
+
+msgid "Reputation cannot be bought"
+msgstr "ساکھ خریدی نہیں جا سکتی"
+
+msgid "Your reputation score"
+msgstr "آپ کا ریپیوٹیشن اسکور"
+
+msgid "How this score is made"
+msgstr "یہ اسکور کیسے بنتا ہے"
+
+msgid "Client feedback"
+msgstr "کلائنٹ فیڈبیک"
+
+msgid "Feedback to give"
+msgstr "دینے کے لیے فیڈبیک"
+
+msgid "Give feedback"
+msgstr "فیڈبیک دیں"
+
+msgid "Send feedback"
+msgstr "فیڈبیک بھیجیں"
+
+msgid "Thank you for your feedback."
+msgstr "آپ کے فیڈبیک کا شکریہ۔"
+
+msgid "Nothing to rate right now."
+msgstr "ابھی کوئی ریٹنگ باقی نہیں۔"
+
+msgid "Highly trusted"
+msgstr "انتہائی قابلِ اعتماد"
+
+msgid "Trusted"
+msgstr "قابلِ اعتماد"
+
+msgid "Established"
+msgstr "مستحکم"
+
+msgid "Emerging"
+msgstr "ابھرتا ہوا"
+
+msgid "New"
+msgstr "نیا"
+
+msgid "Identity & profile"
+msgstr "شناخت اور پروفائل"
+
+msgid "Live-verified skills"
+msgstr "لائیو تصدیق شدہ مہارتیں"
+
+msgid "Verified experience"
+msgstr "تصدیق شدہ تجربہ"
+
+msgid "Completed work"
+msgstr "مکمل کام"
+
+msgid "Verify your experience"
+msgstr "اپنے تجربے کی تصدیق کروائیں"
+
+msgid "Ask colleagues to verify"
+msgstr "ساتھیوں سے تصدیق کروائیں"
+
+msgid "Ask colleagues to confirm"
+msgstr "ساتھیوں سے تصدیق مانگیں"
+
+msgid "Colleague requests"
+msgstr "ساتھیوں کی درخواستیں"
+
+msgid "Send requests"
+msgstr "درخواستیں بھیجیں"
+
+msgid "Yes, I confirm"
+msgstr "جی، میں تصدیق کرتا ہوں"
+
+msgid "Verified by colleagues"
+msgstr "ساتھیوں سے تصدیق شدہ"
+
+msgid "Verified"
+msgstr "تصدیق شدہ"
+
+msgid "Not verified"
+msgstr "تصدیق نہیں"
+
+msgid "Verified by %(n)s colleagues"
+msgstr "%(n)s ساتھیوں سے تصدیق شدہ"
+
+msgid "Live skill tests"
+msgstr "لائیو اسکل ٹیسٹ"
+
+msgid "Submit test"
+msgstr "ٹیسٹ جمع کریں"
+
+msgid "Leave for now"
+msgstr "ابھی چھوڑیں"
+
+msgid "Time ran out before you submitted."
+msgstr "جمع کرانے سے پہلے وقت ختم ہو گیا۔"
+
+msgid "You left the test tab too many times, so the attempt was ended."
+msgstr "آپ نے ٹیسٹ ٹیب بہت بار چھوڑا، اس لیے کوشش ختم کر دی گئی۔"
+
+msgid ""
+"Only people who worked at this company at the same time can confirm. They "
+"are asked once and can decline."
+msgstr "صرف وہ لوگ تصدیق کر سکتے ہیں جنہوں نے اسی وقت اس کمپنی میں کام کیا۔"
+
+msgid ""
+"Only confirm what you personally know. False confirmations can lower your "
+"own reputation."
+msgstr "صرف وہی تصدیق کریں جو آپ ذاتی طور پر جانتے ہیں۔"
+
+msgid ""
+"Reputation is calculated from verified facts only. It cannot be bought, "
+"boosted or gifted."
+msgstr ""
+"ساکھ صرف تصدیق شدہ حقائق سے بنتی ہے۔ اسے خریدا، بوسٹ یا تحفے میں نہیں دیا جا"
+" سکتا۔"
+
+msgid "You can only give feedback after working together."
+msgstr "فیڈبیک صرف مل کر کام کرنے کے بعد دیا جا سکتا ہے۔"
+
+msgid "Chat"
+msgstr "چیٹ"
+
+msgid "Messaging"
+msgstr "میسجنگ"
+
+msgid "Search chats"
+msgstr "چیٹس تلاش کریں"
+
+msgid "Start a chat"
+msgstr "چیٹ شروع کریں"
+
+msgid "Open full chat"
+msgstr "مکمل چیٹ کھولیں"
+
+msgid "Open request"
+msgstr "درخواست کھولیں"
+
+msgid "You"
+msgstr "آپ"
+
+msgid "No conversations yet. Connect with people to start chatting."
+msgstr "ابھی کوئی گفتگو نہیں۔ چیٹ شروع کرنے کے لیے لوگوں سے جڑیں۔"
+
+msgid ""
+"Your message request is waiting. You can write again once they accept it."
+msgstr ""
+"آپ کی میسج ریکوئسٹ انتظار میں ہے۔ قبول ہونے کے بعد دوبارہ لکھ سکیں گے۔"
+
+msgid "This is a message request. Open it to accept, ignore or block."
+msgstr "یہ میسج ریکوئسٹ ہے۔ قبول، نظرانداز یا بلاک کرنے کے لیے کھولیں۔"
+
+msgid "%(n)s message request"
+msgstr "%(n)s میسج ریکوئسٹ"
+
+msgid "%(n)s message requests"
+msgstr "%(n)s میسج ریکوئسٹس"
+
+msgid ""
+"Tip: pick your company from the suggestions. Its logo is added automatically"
+" and colleagues at the same company are connected and notified."
+msgstr ""
+"ٹپ: تجاویز میں سے اپنی کمپنی چنیں۔ اس کا لوگو خود شامل ہو جائے گا اور اسی "
+"کمپنی کے ساتھیوں کو جوڑ کر اطلاع دی جائے گی۔"
+
+msgid ""
+"Tip: pick your university from the suggestions and its logo is added "
+"automatically."
+msgstr ""
+"ٹپ: تجاویز میں سے اپنی یونیورسٹی چنیں، اس کا لوگو خود شامل ہو جائے گا۔"
+
+msgid "Bold"
+msgstr "بولڈ"
+
+msgid "Italic"
+msgstr "ترچھا"
+
+msgid "Underline"
+msgstr "انڈرلائن"
+
+msgid "Heading"
+msgstr "عنوان"
+
+msgid "Bullet list"
+msgstr "نقطوں والی فہرست"
+
+msgid "Numbered list"
+msgstr "نمبر والی فہرست"
+
+msgid "Quote"
+msgstr "اقتباس"
+
+msgid "Link"
+msgstr "لنک"
+
+msgid "Emoji"
+msgstr "ایموجی"
+
+msgid "Clear formatting"
+msgstr "فارمیٹنگ ہٹائیں"
+
+msgid "Paste or type a link"
+msgstr "لنک پیسٹ یا ٹائپ کریں"
+
+msgid "characters"
+msgstr "حروف"
+
+msgid "This text is too long."
+msgstr "یہ متن بہت لمبا ہے۔"
+
+msgid "Please keep this under %(n)s characters."
+msgstr "براہِ کرم اسے %(n)s حروف سے کم رکھیں۔"
+
+msgid "Trending hashtags"
+msgstr "ٹرینڈنگ ہیش ٹیگز"
+
+msgid "No posts with this hashtag yet."
+msgstr "اس ہیش ٹیگ کے ساتھ ابھی کوئی پوسٹ نہیں۔"
+
+msgid "mentioned you in a post"
+msgstr "نے ایک پوسٹ میں آپ کا ذکر کیا"
+
+msgid "People"
+msgstr "لوگ"
+
+msgid "Posts"
+msgstr "پوسٹس"
+
+msgid "Name or keyword"
+msgstr "نام یا کلیدی لفظ"
+
+msgid "Skill"
+msgstr "مہارت"
+
+msgid "City or country"
+msgstr "شہر یا ملک"
+
+msgid "Verified only"
+msgstr "صرف تصدیق شدہ"
+
+msgid ""
+"Find people by name, skill, company, city or headline. Use # to search "
+"hashtags in posts."
+msgstr ""
+"نام، مہارت، کمپنی، شہر یا ہیڈ لائن سے لوگ تلاش کریں۔ پوسٹس میں ہیش ٹیگ تلاش "
+"کرنے کے لیے # استعمال کریں۔"
+
+msgid "Results will appear here."
+msgstr "نتائج یہاں نظر آئیں گے۔"
+
+msgid "Type something in the search box to search posts. Try a #hashtag."
+msgstr "پوسٹس تلاش کرنے کے لیے سرچ باکس میں کچھ لکھیں۔ کوئی #ہیش ٹیگ آزمائیں۔"
+
+msgid "No matching posts found."
+msgstr "کوئی مماثل پوسٹ نہیں ملی۔"
+
+msgid "Attach"
+msgstr "منسلک کریں"
+
+msgid "Photos, videos, PDF, PowerPoint, Word, Excel"
+msgstr "تصاویر، ویڈیوز، پی ڈی ایف، پاور پوائنٹ، ورڈ، ایکسل"
+
+msgid "A post cannot be empty: add text or an attachment."
+msgstr "پوسٹ خالی نہیں ہو سکتی: متن یا فائل شامل کریں۔"
+
+msgid "You can attach up to %(n)s files to one post."
+msgstr "ایک پوسٹ میں زیادہ سے زیادہ %(n)s فائلیں لگائی جا سکتی ہیں۔"
+
+msgid "“%(name)s”: this file type is not allowed."
+msgstr "“%(name)s”: اس قسم کی فائل کی اجازت نہیں۔"
+
+msgid "“%(name)s” is larger than %(mb)s MB."
+msgstr "“%(name)s” %(mb)s MB سے بڑی ہے۔"
+
+msgid "“%(name)s” does not look like a valid %(ext)s file."
+msgstr "“%(name)s” درست %(ext)s فائل معلوم نہیں ہوتی۔"
+
+msgid "View"
+msgstr "دیکھیں"
+
+msgid "Download"
+msgstr "ڈاؤن لوڈ"
+
+msgid "Connect your GitHub account"
+msgstr "اپنا گٹ ہب اکاؤنٹ جوڑیں"
+
+msgid ""
+"Prove it is your account and show your repositories, stars and languages on "
+"your profile."
+msgstr ""
+"ثابت کریں کہ یہ آپ کا اکاؤنٹ ہے اور پروفائل پر اپنی ریپوزٹریز، اسٹارز اور "
+"زبانیں دکھائیں۔"
+
+msgid "Connect GitHub"
+msgstr "گٹ ہب جوڑیں"
+
+msgid "repos"
+msgstr "ریپوز"
+
+msgid "Verified GitHub account"
+msgstr "تصدیق شدہ گٹ ہب اکاؤنٹ"
+
+msgid "GitHub account"
+msgstr "گٹ ہب اکاؤنٹ"
+
+msgid "Your GitHub account"
+msgstr "آپ کا گٹ ہب اکاؤنٹ"
+
+msgid ""
+"Link your GitHub account to prove your work. Only public data is shown on "
+"your profile, and ProNet never stores a GitHub password or token."
+msgstr ""
+"اپنا کام ثابت کرنے کے لیے گٹ ہب اکاؤنٹ جوڑیں۔ پروفائل پر صرف عوامی ڈیٹا "
+"دکھایا جاتا ہے اور ProNet کبھی گٹ ہب پاس ورڈ یا ٹوکن محفوظ نہیں کرتا۔"
+
+msgid "GitHub account verified and linked."
+msgstr "گٹ ہب اکاؤنٹ کی تصدیق ہو گئی اور جڑ گیا۔"
+
+msgid "GitHub data refreshed."
+msgstr "گٹ ہب ڈیٹا اپڈیٹ ہو گیا۔"
+
+msgid "GitHub account disconnected."
+msgstr "گٹ ہب اکاؤنٹ الگ کر دیا گیا۔"
+
+msgid "Verified"
+msgstr "تصدیق شدہ"
+
+msgid "Repositories"
+msgstr "ریپوزٹریز"
+
+msgid "Stars"
+msgstr "اسٹارز"
+
+msgid "Top languages"
+msgstr "اہم زبانیں"
+
+msgid "Import repositories to my portfolio"
+msgstr "ریپوزٹریز میرے پورٹ فولیو میں شامل کریں"
+
+msgid "Refresh data"
+msgstr "ڈیٹا اپڈیٹ کریں"
+
+msgid "Disconnect"
+msgstr "الگ کریں"
+
+msgid "Disconnect your GitHub account?"
+msgstr "کیا گٹ ہب اکاؤنٹ الگ کریں؟"
+
+msgid "Open your GitHub profile settings and edit your Bio."
+msgstr "اپنی گٹ ہب پروفائل سیٹنگز کھولیں اور Bio میں ترمیم کریں۔"
+
+msgid "Add this code anywhere in the bio, then save:"
+msgstr "یہ کوڈ Bio میں کہیں بھی لگائیں اور محفوظ کریں:"
+
+msgid "Come back here and press Verify. You can remove the code afterwards."
+msgstr "یہاں واپس آ کر Verify دبائیں۔ بعد میں کوڈ ہٹایا جا سکتا ہے۔"
+
+msgid "Verify"
+msgstr "تصدیق کریں"
+
+msgid "Use another account"
+msgstr "دوسرا اکاؤنٹ استعمال کریں"
+
+msgid "Sign in with GitHub"
+msgstr "گٹ ہب سے سائن ان کریں"
+
+msgid "The quickest way. GitHub confirms that the account is yours."
+msgstr "سب سے تیز طریقہ۔ گٹ ہب تصدیق کرتا ہے کہ اکاؤنٹ آپ کا ہے۔"
+
+msgid "Continue with GitHub"
+msgstr "گٹ ہب کے ساتھ جاری رکھیں"
+
+msgid "Link with your username"
+msgstr "یوزر نیم سے جوڑیں"
+
+msgid "GitHub username or profile link"
+msgstr "گٹ ہب یوزر نیم یا پروفائل لنک"
+
+msgid ""
+"Next you will paste a short code into your GitHub bio so we can confirm the "
+"account is yours."
+msgstr ""
+"اگلے مرحلے میں آپ ایک مختصر کوڈ اپنی گٹ ہب Bio میں لگائیں گے تاکہ ہم تصدیق "
+"کر سکیں کہ اکاؤنٹ آپ کا ہے۔"
+
+msgid "Continue"
+msgstr "جاری رکھیں"
+
+msgid "Please enter a personal GitHub account, not an organization."
+msgstr "براہِ کرم ذاتی گٹ ہب اکاؤنٹ لکھیں، تنظیم کا نہیں۔"
+
+msgid "This GitHub account is already linked to another member."
+msgstr "یہ گٹ ہب اکاؤنٹ پہلے ہی کسی اور رکن سے جڑا ہوا ہے۔"
+
+msgid ""
+"The code was not found in your GitHub bio yet. Save it on GitHub and try "
+"again."
+msgstr ""
+"کوڈ ابھی آپ کی گٹ ہب Bio میں نہیں ملا۔ اسے گٹ ہب پر محفوظ کریں اور دوبارہ "
+"کوشش کریں۔"
+
+msgid "GitHub sign-in was not completed."
+msgstr "گٹ ہب سائن ان مکمل نہیں ہوا۔"
+
+msgid "Poll"
+msgstr "پول"
+
+msgid "Reels"
+msgstr "ریلز"
+
+msgid "Reel"
+msgstr "ریل"
+
+msgid "Create reel"
+msgstr "ریل بنائیں"
+
+msgid "Create a reel"
+msgstr "ریل بنائیں"
+
+msgid "Share reel"
+msgstr "ریل شیئر کریں"
+
+msgid "Your reel is live."
+msgstr "آپ کی ریل لائیو ہے۔"
+
+msgid "No reels yet"
+msgstr "ابھی کوئی ریل نہیں"
+
+msgid "Be the first to share a short video."
+msgstr "پہلی مختصر ویڈیو شیئر کریں۔"
+
+msgid "Choose a video for your reel."
+msgstr "ریل کے لیے ویڈیو چنیں۔"
+
+msgid "A reel must be a video."
+msgstr "ریل ویڈیو ہونی چاہیے۔"
+
+msgid "This video is longer than the reel limit."
+msgstr "یہ ویڈیو ریل کی حد سے لمبی ہے۔"
+
+msgid "This video is still being processed."
+msgstr "یہ ویڈیو ابھی پروسیس ہو رہی ہے۔"
+
+msgid "Video is being processed. It will play here shortly."
+msgstr "ویڈیو پروسیس ہو رہی ہے، جلد چلے گی۔"
+
+msgid ""
+"This video format cannot be played in the browser. Download it to watch."
+msgstr "یہ ویڈیو فارمیٹ براؤزر میں نہیں چلتا۔ دیکھنے کے لیے ڈاؤن لوڈ کریں۔"
+
+msgid "views"
+msgstr "ویوز"
+
+msgid "Watch as reel"
+msgstr "ریل کے طور پر دیکھیں"
+
+msgid "Sound"
+msgstr "آواز"
+
+msgid "Caption"
+msgstr "کیپشن"
+
+msgid "Video"
+msgstr "ویڈیو"
+
+msgid "Say something about your reel..."
+msgstr "اپنی ریل کے بارے میں کچھ لکھیں..."
+
+msgid "you can use #hashtags and @mentions"
+msgstr "آپ #ہیش ٹیگ اور @مینشن استعمال کر سکتے ہیں"
+
+msgid "Your post text is the question. Add 2 to 6 options."
+msgstr "آپ کی پوسٹ کا متن سوال ہے۔ 2 سے 6 آپشن لکھیں۔"
+
+msgid "Option 1"
+msgstr "آپشن 1"
+
+msgid "Option 2"
+msgstr "آپشن 2"
+
+msgid "Option 3 (optional)"
+msgstr "آپشن 3 (اختیاری)"
+
+msgid "Option 4 (optional)"
+msgstr "آپشن 4 (اختیاری)"
+
+msgid "Poll length"
+msgstr "پول کی مدت"
+
+msgid "day"
+msgstr "دن"
+
+msgid "days"
+msgstr "دن"
+
+msgid "Poll ended"
+msgstr "پول ختم ہو گیا"
+
+msgid "This poll has ended."
+msgstr "یہ پول ختم ہو چکا ہے۔"
+
+msgid "Choose one of the options."
+msgstr "کوئی ایک آپشن چنیں۔"
+
+msgid "You have already voted in this poll."
+msgstr "آپ اس پول میں ووٹ دے چکے ہیں۔"
+
+msgid "A poll needs at least two options."
+msgstr "پول کے لیے کم از کم دو آپشن چاہییں۔"
+
+msgid "Write your question in the post text to start a poll."
+msgstr "پول شروع کرنے کے لیے پوسٹ میں سوال لکھیں۔"
+
+msgid "Poll options must be different."
+msgstr "پول کے آپشن مختلف ہونے چاہییں۔"
+
+msgid "mentioned your page in a post"
+msgstr "نے ایک پوسٹ میں آپ کے پیج کو مینشن کیا"
+
+msgid "Company page"
+msgstr "کمپنی پیج"
+
+msgid "Hire & Pay"
+msgstr "ہائر اور پے"
+
+msgid "Post a gig"
+msgstr "گِگ پوسٹ کریں"
+
+msgid ""
+"Post a gig, pick a verified professional and pay safely through escrow. "
+"Money is released only when you are happy."
+msgstr ""
+"گِگ پوسٹ کریں، ویریفائیڈ پروفیشنل چنیں اور ایسکرو کے ذریعے محفوظ ادائیگی "
+"کریں۔ رقم صرف آپ کی تسلی پر جاری ہوتی ہے۔"
+
+msgid "My work"
+msgstr "میرا کام"
+
+msgid "Post or find a gig"
+msgstr "گِگ پوسٹ کریں یا تلاش کریں"
+
+msgid "Client funds escrow"
+msgstr "کلائنٹ ایسکرو میں رقم رکھتا ہے"
+
+msgid "Work is delivered"
+msgstr "کام ڈیلیور ہوتا ہے"
+
+msgid "Payment is released"
+msgstr "ادائیگی جاری ہوتی ہے"
+
+msgid "Verified talent"
+msgstr "ویریفائیڈ ٹیلنٹ"
+
+msgid "Verified Talent"
+msgstr "ویریفائیڈ ٹیلنٹ"
+
+msgid "proposals"
+msgstr "پروپوزلز"
+
+msgid "No open gigs yet. Be the first to post one."
+msgstr "ابھی کوئی کھلی گِگ نہیں۔ پہلی گِگ آپ پوسٹ کریں۔"
+
+msgid "Search gigs by title or skill"
+msgstr "عنوان یا مہارت سے گِگ تلاش کریں"
+
+msgid "Held in escrow"
+msgstr "ایسکرو میں رکی ہوئی رقم"
+
+msgid "Contracts"
+msgstr "معاہدے"
+
+msgid "Hired"
+msgstr "ہائر کیا"
+
+msgid "Client"
+msgstr "کلائنٹ"
+
+msgid "No contracts yet."
+msgstr "ابھی کوئی معاہدہ نہیں۔"
+
+msgid "My gigs"
+msgstr "میری گِگز"
+
+msgid "You have not posted a gig."
+msgstr "آپ نے کوئی گِگ پوسٹ نہیں کی۔"
+
+msgid "My pending proposals"
+msgstr "میرے زیرِ التوا پروپوزلز"
+
+msgid "No pending proposals."
+msgstr "کوئی زیرِ التوا پروپوزل نہیں۔"
+
+msgid "Freelancer"
+msgstr "فری لانسر"
+
+msgid "Contract value"
+msgstr "معاہدے کی مالیت"
+
+msgid "View gig"
+msgstr "گِگ دیکھیں"
+
+msgid "Rate your experience"
+msgstr "اپنے تجربے کی ریٹنگ دیں"
+
+msgid "Add funds"
+msgstr "رقم شامل کریں"
+
+msgid "Fund escrow"
+msgstr "ایسکرو میں رقم ڈالیں"
+
+msgid "Release payment"
+msgstr "ادائیگی جاری کریں"
+
+msgid "Ask for revision"
+msgstr "ترمیم کی درخواست کریں"
+
+msgid "Submit work"
+msgstr "کام جمع کروائیں"
+
+msgid "Refund client"
+msgstr "کلائنٹ کو رقم واپس کریں"
+
+msgid "Open dispute"
+msgstr "تنازع کھولیں"
+
+msgid "Split into milestones (optional)"
+msgstr "مراحل میں تقسیم کریں (اختیاری)"
+
+msgid "Save milestones"
+msgstr "مراحل محفوظ کریں"
+
+msgid "Release this payment to the freelancer?"
+msgstr "کیا یہ ادائیگی فری لانسر کو جاری کریں؟"
+
+msgid "What should change?"
+msgstr "کیا تبدیل ہونا چاہیے؟"
+
+msgid "Delivery note or link"
+msgstr "ڈیلیوری نوٹ یا لنک"
+
+msgid "Refund the client and cancel this milestone?"
+msgstr "کیا کلائنٹ کو رقم واپس کر کے یہ مرحلہ منسوخ کریں؟"
+
+msgid "Problem? Explain to a moderator"
+msgstr "مسئلہ ہے؟ موڈریٹر کو بتائیں"
+
+msgid "Milestone title"
+msgstr "مرحلے کا عنوان"
+
+msgid ""
+"Professionals who passed live, timed skill tests. Unlock a profile to see "
+"their email and WhatsApp."
+msgstr ""
+"وہ پروفیشنلز جنہوں نے لائیو ٹائمڈ اسکل ٹیسٹ پاس کیے۔ ای میل اور واٹس ایپ "
+"دیکھنے کے لیے پروفائل ان لاک کریں۔"
+
+msgid "Any skill"
+msgstr "کوئی بھی مہارت"
+
+msgid "Any availability"
+msgstr "کوئی بھی دستیابی"
+
+msgid "Full-time"
+msgstr "فل ٹائم"
+
+msgid "Contract / freelance"
+msgstr "کنٹریکٹ / فری لانس"
+
+msgid "View contact"
+msgstr "رابطہ دیکھیں"
+
+msgid "Unlock contact"
+msgstr "رابطہ ان لاک کریں"
+
+msgid "No verified talent matches these filters yet."
+msgstr "ان فلٹرز سے کوئی ویریفائیڈ ٹیلنٹ نہیں ملا۔"
+
+msgid "Min score %"
+msgstr "کم از کم اسکور %"
+
+msgid "Open contract"
+msgstr "معاہدہ کھولیں"
+
+msgid "Close gig"
+msgstr "گِگ بند کریں"
+
+msgid "Close this gig?"
+msgstr "کیا یہ گِگ بند کریں؟"
+
+msgid "Proposals"
+msgstr "پروپوزلز"
+
+msgid "Reputation"
+msgstr "ساکھ"
+
+msgid "Accept & start contract"
+msgstr "قبول کریں اور معاہدہ شروع کریں"
+
+msgid "No proposals yet."
+msgstr "ابھی کوئی پروپوزل نہیں۔"
+
+msgid "Update your proposal"
+msgstr "اپنا پروپوزل اپ ڈیٹ کریں"
+
+msgid "Send a proposal"
+msgstr "پروپوزل بھیجیں"
+
+msgid "Send proposal"
+msgstr "پروپوزل بھیجیں"
+
+msgid "Your proposal"
+msgstr "آپ کا پروپوزل"
+
+msgid "ProNet keeps a small fee from each payment you receive."
+msgstr "ProNet آپ کو ملنے والی ہر ادائیگی سے معمولی فیس رکھتا ہے۔"
+
+msgid ""
+"Escrow: the client's money is held safely until the work is approved. If the"
+" client does not respond for 7 days after delivery, payment is released "
+"automatically."
+msgstr ""
+"ایسکرو: کلائنٹ کی رقم کام منظور ہونے تک محفوظ رہتی ہے۔ ڈیلیوری کے بعد 7 دن "
+"تک کلائنٹ جواب نہ دے تو ادائیگی خودکار جاری ہو جاتی ہے۔"
+
+msgid "Platform fee"
+msgstr "پلیٹ فارم فیس"
+
+msgid "Up to 6 steps. Amounts must add up to %(a)s."
+msgstr "زیادہ سے زیادہ 6 مراحل۔ رقوم کا مجموعہ %(a)s ہونا چاہیے۔"
+
+msgid "Unlocking one profile costs PKR %(p)s. Your wallet: %(b)s."
+msgstr "ایک پروفائل ان لاک کرنے کی قیمت PKR %(p)s ہے۔ آپ کا والٹ: %(b)s۔"
+
+msgid "Get listed"
+msgstr "لسٹ ہوں"
+
+msgid "Get found by employers"
+msgstr "آجرین آپ کو تلاش کریں"
+
+msgid ""
+"Pass a skill test, then list yourself. Employers see your name, headline and"
+" test results. Your email and WhatsApp stay hidden until they unlock your "
+"profile."
+msgstr ""
+"اسکل ٹیسٹ پاس کریں، پھر خود کو لسٹ کریں۔ آجر آپ کا نام، ہیڈ لائن اور ٹیسٹ "
+"نتائج دیکھتے ہیں۔ آپ کا ای میل اور واٹس ایپ پروفائل ان لاک ہونے تک چھپا رہتا"
+" ہے۔"
+
+msgid "You have not passed a skill test yet."
+msgstr "آپ نے ابھی کوئی اسکل ٹیسٹ پاس نہیں کیا۔"
+
+msgid "Take a skill test"
+msgstr "اسکل ٹیسٹ دیں"
+
+msgid "You can unlist yourself at any time. Blocked members never see you."
+msgstr ""
+"آپ کسی بھی وقت خود کو ہٹا سکتے ہیں۔ بلاک کیے گئے ممبر آپ کو نہیں دیکھتے۔"
+
+msgid ""
+"Describe the work and your budget. You only pay when you fund escrow with "
+"the person you choose."
+msgstr ""
+"کام اور بجٹ بیان کریں۔ ادائیگی صرف تب ہوتی ہے جب آپ اپنے چنے ہوئے شخص کے "
+"ساتھ ایسکرو میں رقم ڈالیں۔"
+
+msgid "Publish gig"
+msgstr "گِگ شائع کریں"
+
+msgid "Message on ProNet"
+msgstr "ProNet پر پیغام بھیجیں"
+
+msgid "Availability"
+msgstr "دستیابی"
+
+msgid ""
+"This member chose to be contacted by employers. Please be respectful and do "
+"not share these details."
+msgstr ""
+"اس ممبر نے آجرین سے رابطے کی اجازت دی ہے۔ براہِ کرم احترام رکھیں اور یہ "
+"تفصیلات شیئر نہ کریں۔"
+
+msgid "%(n)s employer unlocked your contact details."
+msgstr "%(n)s آجر نے آپ کی رابطہ تفصیلات ان لاک کیں۔"
+
+msgid "Your account is restricted right now."
+msgstr "آپ کا اکاؤنٹ فی الحال محدود ہے۔"
+
+msgid "You cannot bid on your own gig."
+msgstr "آپ اپنی ہی گِگ پر بولی نہیں لگا سکتے۔"
+
+msgid "This gig is no longer open."
+msgstr "یہ گِگ اب کھلی نہیں ہے۔"
+
+msgid "You cannot bid on this gig."
+msgstr "آپ اس گِگ پر بولی نہیں لگا سکتے۔"
+
+msgid "Only the client can accept a proposal."
+msgstr "صرف کلائنٹ پروپوزل قبول کر سکتا ہے۔"
+
+msgid "This proposal can no longer be accepted."
+msgstr "یہ پروپوزل اب قبول نہیں ہو سکتا۔"
+
+msgid "Full project"
+msgstr "مکمل پروجیکٹ"
+
+msgid "Not allowed."
+msgstr "اجازت نہیں۔"
+
+msgid "Milestones cannot be changed after funding has started."
+msgstr "فنڈنگ شروع ہونے کے بعد مراحل تبدیل نہیں ہو سکتے۔"
+
+msgid "Use 1 to 6 milestones."
+msgstr "1 سے 6 مراحل استعمال کریں۔"
+
+msgid "Milestone amounts must add up to %(amount)s."
+msgstr "مراحل کی رقوم کا مجموعہ %(amount)s ہونا چاہیے۔"
+
+msgid "Only the client can fund this."
+msgstr "صرف کلائنٹ اس کی فنڈنگ کر سکتا ہے۔"
+
+msgid "This milestone is already funded."
+msgstr "یہ مرحلہ پہلے سے فنڈ ہو چکا ہے۔"
+
+msgid "Your wallet balance is too low. Add funds first."
+msgstr "آپ کے والٹ میں رقم کم ہے۔ پہلے رقم شامل کریں۔"
+
+msgid "Work can only be submitted for a funded milestone."
+msgstr "کام صرف فنڈ شدہ مرحلے کے لیے جمع ہو سکتا ہے۔"
+
+msgid "Only the client can release payment."
+msgstr "صرف کلائنٹ ادائیگی جاری کر سکتا ہے۔"
+
+msgid "Nothing to release."
+msgstr "جاری کرنے کے لیے کچھ نہیں۔"
+
+msgid "Please explain the problem."
+msgstr "براہِ کرم مسئلہ بیان کریں۔"
+
+msgid "Not in dispute."
+msgstr "تنازع میں نہیں۔"
+
+msgid "This member is not listed."
+msgstr "یہ ممبر لسٹ میں نہیں ہے۔"
+
+msgid "Your gig is live. Proposals will appear here."
+msgstr "آپ کی گِگ لائیو ہے۔ پروپوزلز یہاں نظر آئیں گے۔"
+
+msgid "Proposal sent."
+msgstr "پروپوزل بھیج دیا گیا۔"
+
+msgid "Please check your proposal: "
+msgstr "براہِ کرم اپنا پروپوزل چیک کریں: "
+
+msgid "Proposal accepted. Fund the first milestone to start the work."
+msgstr "پروپوزل قبول ہو گیا۔ کام شروع کرنے کے لیے پہلا مرحلہ فنڈ کریں۔"
+
+msgid "Gig closed."
+msgstr "گِگ بند ہو گئی۔"
+
+msgid "Enter valid amounts."
+msgstr "درست رقوم درج کریں۔"
+
+msgid "Milestones saved."
+msgstr "مراحل محفوظ ہو گئے۔"
+
+msgid "Money is now held safely in escrow."
+msgstr "رقم اب ایسکرو میں محفوظ ہے۔"
+
+msgid "Work submitted. The client can now release payment."
+msgstr "کام جمع ہو گیا۔ اب کلائنٹ ادائیگی جاری کر سکتا ہے۔"
+
+msgid "Payment released."
+msgstr "ادائیگی جاری ہو گئی۔"
+
+msgid "Revision requested."
+msgstr "ترمیم کی درخواست کی گئی۔"
+
+msgid "The client was refunded."
+msgstr "کلائنٹ کو رقم واپس کر دی گئی۔"
+
+msgid "Dispute opened. A ProNet moderator will review it."
+msgstr "تنازع کھل گیا۔ ProNet کا موڈریٹر اس کا جائزہ لے گا۔"
+
+msgid "Contact details unlocked."
+msgstr "رابطہ تفصیلات ان لاک ہو گئیں۔"
+
+msgid "Pass at least one skill test first, then you can be listed."
+msgstr "پہلے کم از کم ایک اسکل ٹیسٹ پاس کریں، پھر آپ لسٹ ہو سکتے ہیں۔"
+
+msgid "Budget must be between 100 and 5,000,000."
+msgstr "بجٹ 100 سے 5,000,000 کے درمیان ہونا چاہیے۔"
+
+msgid "Choose 1 to 365 days."
+msgstr "1 سے 365 دن چنیں۔"
+
+msgid "Price must be between 100 and 5,000,000."
+msgstr "قیمت 100 سے 5,000,000 کے درمیان ہونی چاہیے۔"
+
+msgid "Open"
+msgstr "کھلی"
+
+msgid "In progress"
+msgstr "جاری"
+
+msgid "Completed"
+msgstr "مکمل"
+
+msgid "Closed"
+msgstr "بند"
+
+msgid "What needs to be done"
+msgstr "کیا کام کرنا ہے"
+
+msgid "Skills needed (comma separated)"
+msgstr "درکار مہارتیں (کاما سے الگ)"
+
+msgid "Budget (PKR)"
+msgstr "بجٹ (PKR)"
+
+msgid "Delivery time (days)"
+msgstr "ڈیلیوری کا وقت (دن)"
+
+msgid "Accepted"
+msgstr "قبول شدہ"
+
+msgid "Declined"
+msgstr "مسترد"
+
+msgid "Withdrawn"
+msgstr "واپس لیا گیا"
+
+msgid "Why you are the right person"
+msgstr "آپ ہی موزوں کیوں ہیں"
+
+msgid "Your price (PKR)"
+msgstr "آپ کی قیمت (PKR)"
+
+msgid "Active"
+msgstr "فعال"
+
+msgid "Cancelled"
+msgstr "منسوخ"
+
+msgid "Not funded"
+msgstr "فنڈ نہیں ہوا"
+
+msgid "In escrow"
+msgstr "ایسکرو میں"
+
+msgid "Work submitted"
+msgstr "کام جمع ہو گیا"
+
+msgid "Paid"
+msgstr "ادا شدہ"
+
+msgid "Refunded"
+msgstr "واپس کی گئی"
+
+msgid "In dispute"
+msgstr "تنازع میں"
+
+msgid "Full-time or contract"
+msgstr "فل ٹائم یا کنٹریکٹ"
+
+msgid "List me in Verified Talent"
+msgstr "مجھے ویریفائیڈ ٹیلنٹ میں لسٹ کریں"
+
+msgid "Short note for employers"
+msgstr "آجرین کے لیے مختصر نوٹ"
+
+msgid "sent a proposal for your gig"
+msgstr "نے آپ کی گِگ کے لیے پروپوزل بھیجا"
+
+msgid "accepted your proposal"
+msgstr "نے آپ کا پروپوزل قبول کیا"
+
+msgid "funded a milestone in escrow"
+msgstr "نے ایک مرحلہ ایسکرو میں فنڈ کیا"
+
+msgid "submitted work for your review"
+msgstr "نے آپ کے جائزے کے لیے کام جمع کروایا"
+
+msgid "asked for a revision"
+msgstr "نے ترمیم مانگی"
+
+msgid "released your payment"
+msgstr "نے آپ کی ادائیگی جاری کی"
+
+msgid "refunded the escrow payment"
+msgstr "نے ایسکرو کی رقم واپس کی"
+
+msgid "opened a dispute on a milestone"
+msgstr "نے ایک مرحلے پر تنازع کھولا"
+
+msgid "unlocked your contact details in Verified Talent"
+msgstr "نے ویریفائیڈ ٹیلنٹ میں آپ کی رابطہ تفصیلات ان لاک کیں"
+
+msgid "Escrow funded"
+msgstr "ایسکرو فنڈ"
+
+msgid "Escrow payment"
+msgstr "ایسکرو ادائیگی"
+
+msgid "Escrow refund"
+msgstr "ایسکرو واپسی"
+
+msgid "Talent unlock"
+msgstr "ٹیلنٹ ان لاک"
+
+msgid "Gig"
+msgstr "گِگ"
+
+msgid "Freelancers"
+msgstr "فری لانسرز"
+
+msgid "Gigs"
+msgstr "گِگز"
+
+msgid "Find projects"
+msgstr "پروجیکٹس تلاش کریں"
+
+msgid "Active freelancers"
+msgstr "ایکٹو فری لانسرز"
+
+msgid "Active freelancer"
+msgstr "ایکٹو فری لانسر"
+
+msgid ""
+"Members who are available for projects right now. Invite them to your gig."
+msgstr ""
+"وہ اراکین جو ابھی پروجیکٹس کے لیے دستیاب ہیں۔ انہیں اپنی گِگ پر مدعو کریں۔"
+
+msgid "Clear"
+msgstr "صاف کریں"
+
+msgid "hr"
+msgstr "گھنٹہ"
+
+msgid "Profile"
+msgstr "پروفائل"
+
+msgid "No active freelancers found."
+msgstr "کوئی ایکٹو فری لانسر نہیں ملا۔"
+
+msgid "Search by skill, name or what they do"
+msgstr "مہارت، نام یا کام سے تلاش کریں"
+
+msgid ""
+"Open client projects ranked by how well they fit the skills on your profile."
+msgstr "کھلے کلائنٹ پروجیکٹس، آپ کی پروفائل کی مہارتوں سے مطابقت کے لحاظ سے۔"
+
+msgid "You are active"
+msgstr "آپ ایکٹو ہیں"
+
+msgid "Freelance status"
+msgstr "فری لانس اسٹیٹس"
+
+msgid ""
+"Turn on “Active freelancer” so clients can find you and you get notified "
+"about matching projects."
+msgstr ""
+"“ایکٹو فری لانسر” آن کریں تاکہ کلائنٹس آپ کو ڈھونڈ سکیں اور آپ کو مماثل "
+"پروجیکٹس کی اطلاع ملے۔"
+
+msgid "I am available for freelance work"
+msgstr "میں فری لانس کام کے لیے دستیاب ہوں"
+
+msgid "Search results"
+msgstr "تلاش کے نتائج"
+
+msgid "No open projects match your search."
+msgstr "آپ کی تلاش سے کوئی کھلا پروجیکٹ نہیں ملتا۔"
+
+msgid "Matching your skills"
+msgstr "آپ کی مہارتوں سے مماثل"
+
+msgid ""
+"No open project matches your skills right now. We will notify you when one "
+"is posted."
+msgstr ""
+"ابھی کوئی کھلا پروجیکٹ آپ کی مہارتوں سے نہیں ملتا۔ نیا آنے پر اطلاع دیں گے۔"
+
+msgid "Add skills to your profile to see matching projects."
+msgstr "مماثل پروجیکٹس دیکھنے کے لیے پروفائل میں مہارتیں شامل کریں۔"
+
+msgid "Browse all gigs"
+msgstr "تمام گِگز دیکھیں"
+
+msgid "Search all open projects by title or skill"
+msgstr "عنوان یا مہارت سے تمام کھلے پروجیکٹس تلاش کریں"
+
+msgid "Invite to a gig"
+msgstr "گِگ پر مدعو کریں"
+
+msgid "match"
+msgstr "مماثلت"
+
+msgid "Suggested freelancers for your gigs"
+msgstr "آپ کی گِگز کے لیے تجویز کردہ فری لانسرز"
+
+msgid "for"
+msgstr "برائے"
+
+msgid "Invited"
+msgstr "مدعو کیا گیا"
+
+msgid "Invite"
+msgstr "مدعو کریں"
+
+msgid ""
+"When you are available, your profile shows an “Active freelancer” badge, you"
+" see projects that match your skills, and clients looking for your skills "
+"are told about you."
+msgstr ""
+"دستیاب ہونے پر آپ کی پروفائل پر “ایکٹو فری لانسر” بیج لگتا ہے، آپ کو مہارتوں"
+" سے مماثل پروجیکٹس نظر آتے ہیں اور آپ کی مہارتیں ڈھونڈنے والے کلائنٹس کو آپ "
+"کا بتایا جاتا ہے۔"
+
+msgid ""
+"Add your skills to your profile first: matching only works with the skills "
+"you list."
+msgstr ""
+"پہلے پروفائل میں مہارتیں شامل کریں: مماثلت صرف آپ کی درج کردہ مہارتوں سے "
+"ہوتی ہے۔"
+
+msgid "Projects for you"
+msgstr "آپ کے لیے پروجیکٹس"
+
+msgid "See all matching projects"
+msgstr "تمام مماثل پروجیکٹس دیکھیں"
+
+msgid "Freelancers for your gig"
+msgstr "آپ کی گِگ کے لیے فری لانسرز"
+
+msgid "Browse freelancers"
+msgstr "فری لانسرز دیکھیں"
+
+msgid "Suggested freelancers"
+msgstr "تجویز کردہ فری لانسرز"
+
+msgid "Active freelancers whose skills match this gig."
+msgstr "وہ ایکٹو فری لانسرز جن کی مہارتیں اس گِگ سے ملتی ہیں۔"
+
+msgid "Issued"
+msgstr "جاری"
+
+msgid "Expired"
+msgstr "میعاد ختم"
+
+msgid "Valid until"
+msgstr "میعاد تک"
+
+msgid "Credential ID"
+msgstr "اسناد کی آئی ڈی"
+
+msgid "Open PDF"
+msgstr "پی ڈی ایف کھولیں"
+
+msgid "No certificate file uploaded."
+msgstr "سرٹیفکیٹ فائل اپ لوڈ نہیں کی گئی۔"
+
+msgid "Verify on issuer website"
+msgstr "جاری کرنے والے کی ویب سائٹ پر تصدیق کریں"
+
+msgid "Open project link"
+msgstr "پروجیکٹ لنک کھولیں"
+
+msgid "Available for freelance work"
+msgstr "فری لانس کام کے لیے دستیاب"
+
+msgid "More from {{ n }}"
+msgstr "{{ n }} کا مزید کام"
+
+msgid "Featured"
+msgstr "نمایاں"
+
+msgid "Project showcase"
+msgstr "پروجیکٹ شو کیس"
+
+msgid "Certificates"
+msgstr "سرٹیفکیٹس"
+
+msgid "No certificates yet."
+msgstr "ابھی کوئی سرٹیفکیٹ نہیں۔"
+
+msgid ""
+"Show your best work: a cover, screenshots, your role and what you achieved."
+msgstr ""
+"اپنا بہترین کام دکھائیں: کور، اسکرین شاٹس، آپ کا کردار اور حاصل کردہ نتیجہ۔"
+
+msgid "Upload a photo or PDF of the certificate so visitors can see it."
+msgstr "سرٹیفکیٹ کی تصویر یا پی ڈی ایف اپ لوڈ کریں تاکہ وزیٹرز دیکھ سکیں۔"
+
+msgid "Screenshots (you can pick several)"
+msgstr "اسکرین شاٹس (کئی چن سکتے ہیں)"
+
+msgid "Current screenshots"
+msgstr "موجودہ اسکرین شاٹس"
+
+msgid "Up to {{ n }} images per project."
+msgstr "ہر پروجیکٹ میں زیادہ سے زیادہ {{ n }} تصاویر۔"
+
+msgid "Freelance: busy"
+msgstr "فری لانس: مصروف"
+
+msgid "Available for freelance projects"
+msgstr "فری لانس پروجیکٹس کے لیے دستیاب"
+
+msgid "%(n)d freelancer(s) with matching skills were told about it."
+msgstr "مماثل مہارتوں والے %(n)d فری لانسر(ز) کو بتا دیا گیا۔"
+
+msgid "You are now shown as an active freelancer."
+msgstr "اب آپ ایکٹو فری لانسر کے طور پر نظر آتے ہیں۔"
+
+msgid "Your freelance status is saved (not available)."
+msgstr "آپ کا فری لانس اسٹیٹس محفوظ ہو گیا (دستیاب نہیں)۔"
+
+msgid "You are shown as busy."
+msgstr "آپ مصروف دکھائے جا رہے ہیں۔"
+
+msgid "Invitation sent to %(n)s."
+msgstr "%(n)s کو دعوت بھیج دی گئی۔"
+
+msgid "You already invited %(n)s to this gig."
+msgstr "آپ %(n)s کو اس گِگ پر پہلے ہی مدعو کر چکے ہیں۔"
+
+msgid "That rate looks too high."
+msgstr "یہ ریٹ بہت زیادہ لگتا ہے۔"
+
+msgid "I am available for freelance projects"
+msgstr "میں فری لانس پروجیکٹس کے لیے دستیاب ہوں"
+
+msgid "What you do (e.g. Django developer)"
+msgstr "آپ کیا کام کرتے ہیں (مثلاً Django ڈویلپر)"
+
+msgid "Hourly rate (PKR, optional)"
+msgstr "فی گھنٹہ ریٹ (روپے، اختیاری)"
+
+msgid "Cover image"
+msgstr "کور تصویر"
+
+msgid "Your role"
+msgstr "آپ کا کردار"
+
+msgid "Client / company (optional)"
+msgstr "کلائنٹ / کمپنی (اختیاری)"
+
+msgid "Completed on"
+msgstr "مکمل ہونے کی تاریخ"
+
+msgid "Show first on my profile"
+msgstr "میری پروفائل پر پہلے دکھائیں"
+
+msgid "Expiry date (leave empty if it does not expire)"
+msgstr "میعاد ختم ہونے کی تاریخ (نہ ہو تو خالی چھوڑیں)"
+
+msgid "Certificate image or PDF"
+msgstr "سرٹیفکیٹ کی تصویر یا پی ڈی ایف"
+
+msgid "Expiry cannot be before the issue date."
+msgstr "میعاد ختم ہونے کی تاریخ اجرا سے پہلے نہیں ہو سکتی۔"
+
+msgid "You can have up to %(n)d screenshots per project."
+msgstr "ہر پروجیکٹ میں زیادہ سے زیادہ %(n)d اسکرین شاٹس ہو سکتے ہیں۔"
+
+msgid "“%(n)s”: allowed types are %(t)s."
+msgstr "“%(n)s”: اجازت شدہ اقسام %(t)s ہیں۔"
+
+msgid "“%(n)s” is too large."
+msgstr "“%(n)s” بہت بڑی ہے۔"
+
+msgid "“%(n)s” does not look like a valid %(e)s file."
+msgstr "“%(n)s” درست %(e)s فائل نہیں لگتی۔"
+
+msgid "posted a gig that matches your skills"
+msgstr "نے آپ کی مہارتوں سے مماثل گِگ پوسٹ کی"
+
+msgid "is available for freelance work that matches your gig"
+msgstr "آپ کی گِگ سے مماثل فری لانس کام کے لیے دستیاب ہے"
+
+msgid "invited you to send a proposal"
+msgstr "نے آپ کو پروپوزل بھیجنے کی دعوت دی"
+
+msgid "Fresh from your network"
+msgstr "تازہ خبریں آپ کے نیٹ ورک سے"
+
+msgid "Create"
+msgstr "بنائیں"
+
+msgid "Light / dark mode"
+msgstr "لائٹ / ڈارک موڈ"
+
+msgid "Love"
+msgstr "پسندیدہ"
+
+msgid "Haha"
+msgstr "ہاہا"
+
+msgid "Wow"
+msgstr "واہ"
+
+msgid "Sad"
+msgstr "اداس"
+
+msgid "Angry"
+msgstr "غصہ"
+
+msgid "Reactions"
+msgstr "ری ایکشنز"
+
+msgid "Skill Passport"
+msgstr "سکل پاسپورٹ"
+
+msgid "My Skill Passport"
+msgstr "میرا سکل پاسپورٹ"
+
+msgid "Verified jobs"
+msgstr "تصدیق شدہ ملازمتیں"
+
+msgid "Gigs completed"
+msgstr "مکمل کیے گئے گگز"
+
+msgid "Share your passport"
+msgstr "اپنا پاسپورٹ شیئر کریں"
+
+msgid "Download / print as PDF"
+msgstr "PDF ڈاؤن لوڈ / پرنٹ"
+
+msgid "Your gap plan"
+msgstr "آپ کا گیپ پلان"
+
+msgid "See your gap plan"
+msgstr "اپنا گیپ پلان دیکھیں"
+
+msgid "Prove what you already have"
+msgstr "جو آپ کے پاس ہے اسے ثابت کریں"
+
+msgid "Mentors"
+msgstr "مینٹرز"
+
+msgid "Mentor marketplace"
+msgstr "مینٹر مارکیٹ"
+
+msgid "Find a mentor"
+msgstr "مینٹر تلاش کریں"
+
+msgid "Become a mentor"
+msgstr "مینٹر بنیں"
+
+msgid "My sessions"
+msgstr "میرے سیشنز"
+
+msgid "Request a session"
+msgstr "سیشن کی درخواست"
+
+msgid "Join the session"
+msgstr "سیشن جوائن کریں"
+
+msgid "Pay-per-Result"
+msgstr "نتیجے پر ادائیگی"
+
+msgid "Pay-per-Result hiring"
+msgstr "نتیجے پر ادائیگی ہائرنگ"
+
+msgid "Pay-per-Result Hiring"
+msgstr "نتیجے پر ادائیگی ہائرنگ"
+
+msgid "Hire: pay on result"
+msgstr "ہائر: نتیجے پر ادائیگی"
+
+msgid "Success fee"
+msgstr "کامیابی فیس"
+
+msgid "I joined"
+msgstr "میں نے جوائن کر لیا"
+
+msgid "Work jobs (WhatsApp)"
+msgstr "ورک جابز (واٹس ایپ)"
+
+msgid "Work jobs on WhatsApp"
+msgstr "واٹس ایپ پر کام کی نوکریاں"
+
+msgid "Find workers"
+msgstr "کاریگر تلاش کریں"
+
+msgid "Find skilled workers"
+msgstr "ہنر مند کاریگر تلاش کریں"
+
+msgid "My work profile"
+msgstr "میرا ورک پروفائل"
+
+msgid "Quick work profile"
+msgstr "فوری ورک پروفائل"
+
+msgid "Apply on WhatsApp"
+msgstr "واٹس ایپ پر اپلائی کریں"
+
+msgid "Post a job"
+msgstr "نوکری پوسٹ کریں"
+
+msgid "Speak to type"
+msgstr "بول کر لکھیں"
+
+msgid "Voice language"
+msgstr "آواز کی زبان"
+
+msgid "Articles"
+msgstr "مضامین"
+
+msgid "Write an article"
+msgstr "مضمون لکھیں"
+
+msgid "Reading list"
+msgstr "پڑھنے کی فہرست"
+
+msgid "My articles"
+msgstr "میرے مضامین"
+
+msgid "Latest"
+msgstr "تازہ ترین"
+
+msgid "Popular"
+msgstr "مقبول"
+
+msgid "Publish"
+msgstr "شائع کریں"
+
+msgid "Save draft"
+msgstr "مسودہ محفوظ کریں"
+
+msgid "Draft"
+msgstr "مسودہ"
+
+msgid "Drafts"
+msgstr "مسودے"
+
+msgid "Published"
+msgstr "شائع شدہ"
+
+msgid "Add a cover image"
+msgstr "کور تصویر لگائیں"
+
+msgid "Allow comments"
+msgstr "تبصرے کی اجازت دیں"
+
+msgid "In this article"
+msgstr "اس مضمون میں"
+
+msgid "Share on my feed"
+msgstr "میری فیڈ پر شیئر کریں"
+
+msgid "Saved"
+msgstr "محفوظ"
+
+msgid "Save for later"
+msgstr "بعد کے لیے محفوظ کریں"
+
+msgid "Report this article"
+msgstr "اس مضمون کی رپورٹ کریں"
+
+msgid "Write your first article"
+msgstr "اپنا پہلا مضمون لکھیں"
+
+msgid "Browse articles"
+msgstr "مضامین دیکھیں"
+
+msgid "Article published."
+msgstr "مضمون شائع ہو گیا۔"
+
+msgid "Draft saved."
+msgstr "مسودہ محفوظ ہو گیا۔"
+
+msgid "Saved to your reading list."
+msgstr "پڑھنے کی فہرست میں محفوظ ہو گیا۔"
+
+msgid "Removed from your reading list."
+msgstr "پڑھنے کی فہرست سے ہٹا دیا گیا۔"
+
+msgid "commented on your article"
+msgstr "نے آپ کے مضمون پر تبصرہ کیا"
+
+msgid "Article"
+msgstr "مضمون"
+
+msgid "Post analytics"
+msgstr "پوسٹ اینالیٹکس"
+
+msgid "Post sent to %(n)d connection(s)."
+msgstr "پوسٹ %(n)d کنکشن(ز) کو بھیج دی گئی۔"
+
+msgid "Reach"
+msgstr "ریچ"
+
+msgid "Recent likes"
+msgstr "حالیہ لائکس"
+
+msgid "Repost"
+msgstr "ری پوسٹ"
+
+msgid "Repost to my feed"
+msgstr "میری فیڈ میں ری پوسٹ کریں"
+
+msgid "Reposted to your feed."
+msgstr "آپ کی فیڈ میں ری پوسٹ ہو گئی۔"
+
+msgid "Say hello to %(n)s 👋"
+msgstr "%(n)s کو سلام کہیں 👋"
+
+msgid "Search conversations..."
+msgstr "گفتگو تلاش کریں..."
+
+msgid "Search your connections..."
+msgstr "اپنے کنکشنز تلاش کریں..."
+
+msgid "See all"
+msgstr "سب دیکھیں"
+
+msgid "See who liked this"
+msgstr "دیکھیں کس نے لائک کیا"
+
+msgid "Seen"
+msgstr "دیکھ لیا گیا"
+
+msgid "Select a conversation or start a new one with a connection."
+msgstr "کوئی گفتگو منتخب کریں یا کسی کنکشن کے ساتھ نئی شروع کریں۔"
+
+msgid "Send"
+msgstr "بھیجیں"
+
+msgid "Send in message"
+msgstr "پیغام میں بھیجیں"
+
+msgid "Sent"
+msgstr "بھیج دیا گیا"
+
+msgid "Share"
+msgstr "شیئر کریں"
+
+msgid "Share post"
+msgstr "پوسٹ شیئر کریں"
+
+msgid "Shared a post"
+msgstr "ایک پوسٹ شیئر کی"
+
+msgid "Shares"
+msgstr "شیئرز"
+
+msgid "Start a conversation"
+msgstr "گفتگو شروع کریں"
+
+msgid "This post is no longer available."
+msgstr "یہ پوسٹ اب دستیاب نہیں ہے۔"
+
+msgid "View post analytics"
+msgstr "پوسٹ اینالیٹکس دیکھیں"
+
+msgid "Write a message..."
+msgstr "پیغام لکھیں..."
+
+msgid "You are no longer connected, so you cannot send new messages."
+msgstr "آپ اب کنیکٹڈ نہیں ہیں، اس لیے نئے پیغامات نہیں بھیج سکتے۔"
+
+msgid "You can only message people you are connected with."
+msgstr "آپ صرف ان لوگوں کو پیغام بھیج سکتے ہیں جن سے آپ کنیکٹڈ ہیں۔"
+
+msgid "You cannot repost your own post."
+msgstr "آپ اپنی ہی پوسٹ ری پوسٹ نہیں کر سکتے۔"
+
+msgid "You have already reposted this."
+msgstr "آپ یہ پہلے ہی ری پوسٹ کر چکے ہیں۔"
+
+msgid "You have no connections yet."
+msgstr "آپ کا ابھی کوئی کنکشن نہیں ہے۔"
+
+msgid "You have not posted anything yet."
+msgstr "آپ نے ابھی تک کچھ پوسٹ نہیں کیا۔"
+
+msgid "You:"
+msgstr "آپ:"
+
+msgid "Your messages"
+msgstr "آپ کے پیغامات"
+
+msgid "Your recent posts"
+msgstr "آپ کی حالیہ پوسٹس"
+
+msgid "impressions"
+msgstr "امپریشنز"
+
+msgid "reach"
+msgstr "ریچ"
+
+msgid "reposted this"
+msgstr "نے ری پوسٹ کیا"
+
+msgid "shared your post"
+msgstr "نے آپ کی پوسٹ شیئر کی"
+
+msgid "shares"
+msgstr "شیئرز"
+
+msgid "Incorrect email or password. Please try again."
+msgstr "ای میل یا پاس ورڈ غلط ہے۔ براہِ کرم دوبارہ کوشش کریں۔"
+
+msgid "This account is inactive."
+msgstr "یہ اکاؤنٹ غیر فعال ہے۔"
+
+msgid "At least 8 characters"
+msgstr "کم از کم 8 حروف"
+
+msgid "An account with this email already exists."
+msgstr "اس ای میل سے اکاؤنٹ پہلے سے موجود ہے۔"
+
+msgid "The two passwords do not match."
+msgstr "دونوں پاس ورڈ مماثل نہیں ہیں۔"
+
+msgid "Headline"
+msgstr "ہیڈ لائن"
+
+msgid "Location"
+msgstr "مقام"
+
+msgid "Profile photo"
+msgstr "پروفائل تصویر"
+
+msgid "Banner image"
+msgstr "بینر تصویر"
+
+msgid "e.g. Software Engineer at Acme"
+msgstr "مثلاً: Acme میں سافٹ ویئر انجینئر"
+
+msgid "City, Country"
+msgstr "شہر، ملک"
+
+msgid "Tell people about yourself..."
+msgstr "لوگوں کو اپنے بارے میں بتائیں..."
+
+msgid "This time zone does not belong to the selected country."
+msgstr "یہ ٹائم زون منتخب ملک سے تعلق نہیں رکھتا۔"
+
+msgid "Title"
+msgstr "عہدہ"
+
+msgid "Company"
+msgstr "کمپنی"
+
+msgid "Start date"
+msgstr "آغاز کی تاریخ"
+
+msgid "End date"
+msgstr "اختتام کی تاریخ"
+
+msgid "Description"
+msgstr "تفصیل"
+
+msgid "School / University"
+msgstr "اسکول / یونیورسٹی"
+
+msgid "Degree"
+msgstr "ڈگری"
+
+msgid "Field of study"
+msgstr "مضمون / شعبہ"
+
+msgid "Start year"
+msgstr "آغاز کا سال"
+
+msgid "End year"
+msgstr "اختتام کا سال"
+
+msgid "Add a skill, e.g. Python"
+msgstr "مہارت شامل کریں، مثلاً Python"
+
+msgid "I currently work here"
+msgstr "میں فی الوقت یہاں کام کرتا/کرتی ہوں"
+
+msgid "Enter an end date or tick \"I currently work here\"."
+msgstr ""
+"اختتامی تاریخ درج کریں یا \"میں فی الوقت یہاں کام کرتا/کرتی ہوں\" منتخب "
+"کریں۔"
+
+msgid "End date cannot be before the start date."
+msgstr "اختتامی تاریخ آغاز کی تاریخ سے پہلے نہیں ہو سکتی۔"
+
+msgid "End year cannot be before the start year."
+msgstr "اختتامی سال آغاز کے سال سے پہلے نہیں ہو سکتا۔"
+
+msgid "Welcome to ProNet! Let's complete your profile."
+msgstr "ProNet میں خوش آمدید! آئیے اپنی پروفائل مکمل کریں۔"
+
+msgid "Profile updated."
+msgstr "پروفائل اپ ڈیٹ ہو گئی۔"
+
+msgid "%(label)s saved."
+msgstr "%(label)s محفوظ ہو گیا۔"
+
+msgid "%(label)s entry deleted."
+msgstr "%(label)s کا اندراج حذف ہو گیا۔"
+
+msgid "You already have this skill."
+msgstr "یہ مہارت پہلے سے موجود ہے۔"
+
+msgid "Please enter a skill name."
+msgstr "براہِ کرم مہارت کا نام درج کریں۔"
+
+msgid "Preferences saved."
+msgstr "ترجیحات محفوظ ہو گئیں۔"
+
+msgid "Image must be smaller than %(mb)s MB."
+msgstr "تصویر %(mb)s MB سے چھوٹی ہونی چاہیے۔"
+
+msgid "Share something with your network..."
+msgstr "اپنے نیٹ ورک کے ساتھ کچھ شیئر کریں..."
+
+msgid "A post cannot be empty: add text or an image."
+msgstr "پوسٹ خالی نہیں ہو سکتی: متن یا تصویر شامل کریں۔"
+
+msgid "Write a comment..."
+msgstr "تبصرہ لکھیں..."
+
+msgid "A comment cannot be empty."
+msgstr "تبصرہ خالی نہیں ہو سکتا۔"
+
+msgid "Post published."
+msgstr "پوسٹ شائع ہو گئی۔"
+
+msgid "Post deleted."
+msgstr "پوسٹ حذف کر دی گئی۔"
+
+msgid "You cannot delete this comment."
+msgstr "آپ یہ تبصرہ حذف نہیں کر سکتے۔"
+
+msgid "You cannot connect with yourself."
+msgstr "آپ خود سے کنیکٹ نہیں ہو سکتے۔"
+
+msgid "You are now connected with %(name)s."
+msgstr "اب آپ %(name)s سے کنیکٹڈ ہیں۔"
+
+msgid "A request already exists."
+msgstr "درخواست پہلے سے موجود ہے۔"
+
+msgid "Connection request sent to %(name)s."
+msgstr "%(name)s کو کنکشن کی درخواست بھیج دی گئی۔"
+
+msgid "You accepted %(name)s's request."
+msgstr "آپ نے %(name)s کی درخواست قبول کر لی۔"
+
+msgid "Request ignored."
+msgstr "درخواست نظر انداز کر دی گئی۔"
+
+msgid "Invalid action."
+msgstr "غلط عمل۔"
+
+msgid "Request withdrawn."
+msgstr "درخواست واپس لے لی گئی۔"
+
+msgid "%(name)s was removed from your connections."
+msgstr "%(name)s کو آپ کے کنکشنز سے ہٹا دیا گیا۔"
+
+msgid "sent you a connection request"
+msgstr "نے آپ کو کنکشن کی درخواست بھیجی"
+
+msgid "accepted your connection request"
+msgstr "نے آپ کی کنکشن درخواست قبول کر لی"
+
+msgid "liked your post"
+msgstr "نے آپ کی پوسٹ کو پسند کیا"
+
+msgid "commented on your post"
+msgstr "نے آپ کی پوسٹ پر تبصرہ کیا"
+
+msgid "Professional network, reimagined"
+msgstr "پیشہ ورانہ نیٹ ورک، نئے انداز میں"
+
+msgid "Where careers connect and grow."
+msgstr "جہاں کیریئر جڑتے اور آگے بڑھتے ہیں۔"
+
+msgid ""
+"Build your professional identity, connect with the right people and discover"
+" new opportunities every day."
+msgstr ""
+"اپنی پیشہ ورانہ شناخت بنائیں، صحیح لوگوں سے جڑیں اور ہر روز نئے مواقع دریافت"
+" کریں۔"
+
+msgid "Smart networking"
+msgstr "سمارٹ نیٹ ورکنگ"
+
+msgid "Direct connections with verified professionals"
+msgstr "تصدیق شدہ پروفیشنلز سے براہِ راست رابطہ"
+
+msgid "A profile that stands out"
+msgstr "ایسی پروفائل جو نمایاں ہو"
+
+msgid "Experience, education and skills in one place"
+msgstr "تجربہ، تعلیم اور مہارتیں ایک ہی جگہ"
+
+msgid "Live professional feed"
+msgstr "لائیو پروفیشنل فیڈ"
+
+msgid "Updates, ideas and insights in real time"
+msgstr "اپ ڈیٹس، آئیڈیاز اور بصیرتیں فوری طور پر"
+
+msgid "Professionals"
+msgstr "پیشہ ور افراد"
+
+msgid "Companies"
+msgstr "کمپنیاں"
+
+msgid "Live feed"
+msgstr "لائیو فیڈ"
+
+msgid "Secure, encrypted sessions"
+msgstr "محفوظ، انکرپٹڈ سیشنز"
+
+msgid "Sign in"
+msgstr "سائن اِن"
+
+msgid "Welcome back"
+msgstr "خوش آمدید"
+
+msgid "Sign in to your account"
+msgstr "اپنے اکاؤنٹ میں سائن اِن کریں"
+
+msgid "Email address"
+msgstr "ای میل ایڈریس"
+
+msgid "Password"
+msgstr "پاس ورڈ"
+
+msgid "Show password"
+msgstr "پاس ورڈ دکھائیں"
+
+msgid "New to ProNet?"
+msgstr "ProNet پر نئے ہیں؟"
+
+msgid "Create your account"
+msgstr "اپنا اکاؤنٹ بنائیں"
+
+msgid ""
+"Choose your language, country and time zone. Dates and times across ProNet "
+"follow your time zone."
+msgstr ""
+"اپنی زبان، ملک اور ٹائم زون منتخب کریں۔ ProNet میں تاریخیں اور اوقات آپ کے "
+"ٹائم زون کے مطابق دکھائے جاتے ہیں۔"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Country & time zone"
+msgstr "ملک اور ٹائم زون"
+
+msgid "Country"
+msgstr "ملک"
+
+msgid "Time zone"
+msgstr "ٹائم زون"
+
+msgid "Save preferences"
+msgstr "ترجیحات محفوظ کریں"
+
+msgid "Website"
+msgstr "ویب سائٹ"
+
+msgid "Open to work"
+msgstr "ملازمت کے لیے دستیاب"
+
+msgid "About"
+msgstr "تعارف"
+
+msgid "Tell people about yourself."
+msgstr "لوگوں کو اپنے بارے میں بتائیں۔"
+
+msgid "Add now"
+msgstr "ابھی شامل کریں"
+
+msgid "Experience"
+msgstr "تجربہ"
+
+msgid "Add experience"
+msgstr "تجربہ شامل کریں"
+
+msgid "Present"
+msgstr "حال"
+
+msgid "Edit"
+msgstr "ترمیم"
+
+msgid "Delete this entry?"
+msgstr "کیا یہ اندراج حذف کریں؟"
+
+msgid "No experience added yet."
+msgstr "ابھی تک کوئی تجربہ شامل نہیں کیا گیا۔"
+
+msgid "Education"
+msgstr "تعلیم"
+
+msgid "Add education"
+msgstr "تعلیم شامل کریں"
+
+msgid "No education added yet."
+msgstr "ابھی تک کوئی تعلیم شامل نہیں کی گئی۔"
+
+msgid "Skills"
+msgstr "مہارتیں"
+
+msgid "No skills added yet."
+msgstr "ابھی تک کوئی مہارت شامل نہیں کی گئی۔"
+
+msgid "Add"
+msgstr "شامل کریں"
+
+msgid "Activity"
+msgstr "سرگرمی"
+
+msgid "No posts yet."
+msgstr "ابھی تک کوئی پوسٹ نہیں۔"
+
+msgid "No headline yet"
+msgstr "ابھی تک کوئی ہیڈ لائن نہیں"
+
+msgid "Keep your professional details up to date."
+msgstr "اپنی پیشہ ورانہ تفصیلات تازہ رکھیں۔"
+
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+msgid "Save"
+msgstr "محفوظ کریں"
+
+msgid "Join"
+msgstr "شامل ہوں"
+
+msgid "Build your professional identity."
+msgstr "اپنی پیشہ ورانہ شناخت بنائیں۔"
+
+msgid ""
+"A free account takes one minute. Then your profile, connections and feed are"
+" ready."
+msgstr ""
+"مفت اکاؤنٹ صرف ایک منٹ میں۔ پھر آپ کی پروفائل، کنکشنز اور فیڈ تیار ہیں۔"
+
+msgid "Join and start building your network"
+msgstr "شامل ہوں اور اپنا نیٹ ورک بنانا شروع کریں"
+
+msgid "First name"
+msgstr "پہلا نام"
+
+msgid "Last name"
+msgstr "آخری نام"
+
+msgid "Weak"
+msgstr "کمزور"
+
+msgid "Fair"
+msgstr "درمیانی"
+
+msgid "Good"
+msgstr "اچھی"
+
+msgid "Strong"
+msgstr "مضبوط"
+
+msgid "Confirm password"
+msgstr "پاس ورڈ کی تصدیق کریں"
+
+msgid "Agree & Join"
+msgstr "اتفاق کریں اور شامل ہوں"
+
+msgid "Already a member?"
+msgstr "پہلے سے رکن ہیں؟"
+
+msgid "Search"
+msgstr "تلاش"
+
+msgid "Search people"
+msgstr "لوگوں کو تلاش کریں"
+
+msgid ""
+"Use the search box above to find people by name, skill, headline or "
+"location."
+msgstr ""
+"نام، مہارت، ہیڈ لائن یا مقام سے لوگوں کو تلاش کرنے کے لیے اوپر سرچ باکس "
+"استعمال کریں۔"
+
+msgid "No matching people found."
+msgstr "کوئی مماثل شخص نہیں ملا۔"
+
+msgid "Previous"
+msgstr "پچھلا"
+
+msgid "Next"
+msgstr "اگلا"
+
+msgid "Results for “%(q)s”"
+msgstr "“%(q)s” کے نتائج"
+
+msgid "Edit %(label)s"
+msgstr "%(label)s میں ترمیم"
+
+msgid "Add %(label)s"
+msgstr "%(label)s شامل کریں"
+
+msgid "Photo"
+msgstr "تصویر"
+
+msgid "Discover"
+msgstr "دریافت کریں"
+
+msgid "Your feed is empty"
+msgstr "آپ کی فیڈ خالی ہے"
+
+msgid "Connect with people or check the Discover tab."
+msgstr "لوگوں سے کنیکٹ کریں یا \"دریافت کریں\" ٹیب دیکھیں۔"
+
+msgid "Grow my network"
+msgstr "میرا نیٹ ورک بڑھائیں"
+
+msgid "Your local time"
+msgstr "آپ کا مقامی وقت"
+
+msgid "Change"
+msgstr "تبدیل کریں"
+
+msgid "Add your headline"
+msgstr "اپنی ہیڈ لائن شامل کریں"
+
+msgid "Back to feed"
+msgstr "فیڈ پر واپس"
+
+msgid "My network"
+msgstr "میرا نیٹ ورک"
+
+msgid "Manage your connections and invitations."
+msgstr "اپنے کنکشنز اور دعوتوں کا نظم کریں۔"
+
+msgid "Invitations"
+msgstr "دعوتیں"
+
+msgid "Sent requests"
+msgstr "بھیجی گئی درخواستیں"
+
+msgid "Connections"
+msgstr "کنکشنز"
+
+msgid "Remove this connection?"
+msgstr "کیا یہ کنکشن ہٹائیں؟"
+
+msgid "Remove"
+msgstr "ہٹائیں"
+
+msgid "No connections yet. Start with the suggestions below."
+msgstr "ابھی تک کوئی کنکشن نہیں۔ نیچے دی گئی تجاویز سے آغاز کریں۔"
+
+msgid "People you may know"
+msgstr "وہ لوگ جنہیں آپ جانتے ہوں"
+
+msgid "No suggestions right now."
+msgstr "فی الحال کوئی تجویز نہیں۔"
+
+msgid "Notifications"
+msgstr "اطلاعات"
+
+msgid "Mark all as read"
+msgstr "سب کو پڑھا ہوا کریں"
+
+msgid "No notifications yet."
+msgstr "ابھی تک کوئی اطلاع نہیں۔"
+
+msgid "Newer"
+msgstr "نئے"
+
+msgid "Older"
+msgstr "پرانے"
+
+msgid "Page %(n)s of %(total)s"
+msgstr "صفحہ %(n)s از %(total)s"
+
+msgid "Connect"
+msgstr "کنیکٹ کریں"
+
+msgid "Withdraw request"
+msgstr "درخواست واپس لیں"
+
+msgid "Pending"
+msgstr "زیرِ التوا"
+
+msgid "Withdraw"
+msgstr "واپس لیں"
+
+msgid "Accept"
+msgstr "قبول کریں"
+
+msgid "Ignore"
+msgstr "نظر انداز کریں"
+
+msgid "Connected"
+msgstr "کنیکٹڈ"
+
+msgid "Search people, skills, locations..."
+msgstr "لوگ، مہارتیں، مقامات تلاش کریں..."
+
+msgid "Home"
+msgstr "ہوم"
+
+msgid "Network"
+msgstr "نیٹ ورک"
+
+msgid "Alerts"
+msgstr "اطلاعات"
+
+msgid "Me"
+msgstr "میں"
+
+msgid "View profile"
+msgstr "پروفائل دیکھیں"
+
+msgid "Edit profile"
+msgstr "پروفائل میں ترمیم"
+
+msgid "Language & region"
+msgstr "زبان اور خطہ"
+
+msgid "Admin panel"
+msgstr "ایڈمن پینل"
+
+msgid "Sign out"
+msgstr "سائن آؤٹ"
+
+msgid "ProNet member"
+msgstr "ProNet رکن"
+
+msgid "Delete this post?"
+msgstr "کیا یہ پوسٹ حذف کریں؟"
+
+msgid "Delete"
+msgstr "حذف کریں"
+
+msgid "likes"
+msgstr "پسندیدگیاں"
+
+msgid "comments"
+msgstr "تبصرے"
+
+msgid "Liked"
+msgstr "پسند کیا"
+
+msgid "Like"
+msgstr "پسند کریں"
+
+msgid "Comment"
+msgstr "تبصرہ"
+
+msgid "Post"
+msgstr "پوسٹ"
+
+msgid "No comments yet. Be the first!"
+msgstr "ابھی تک کوئی تبصرہ نہیں۔ پہلا تبصرہ آپ کریں!"
+
+msgid "%(t)s ago"
+msgstr "%(t)s پہلے"
+
+msgid "0 minutes"
+msgstr "0 منٹ"
+
+msgid ", "
+msgstr "، "
+
+msgid "<b>%(n)s</b> connection"
+msgid_plural "<b>%(n)s</b> connections"
+msgstr[0] "<b>%(n)s</b> کنکشن"
+msgstr[1] "<b>%(n)s</b> کنکشنز"
+
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d سال"
+msgstr[1] "%(num)d سال"
+
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "%(num)d ماہ"
+msgstr[1] "%(num)d ماہ"
+
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "%(num)d ہفتہ"
+msgstr[1] "%(num)d ہفتے"
+
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "%(num)d دن"
+msgstr[1] "%(num)d دن"
+
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d گھنٹہ"
+msgstr[1] "%(num)d گھنٹے"
+
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "%(num)d منٹ"
+msgstr[1] "%(num)d منٹ"

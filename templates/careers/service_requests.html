@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{% trans "Client requests" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "Client requests" %}</h1></div><a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'careers:service_new' %}">{% trans "Offer a service" %}</a></div>
+{% include "careers/_tabs.html" with tab="requests" %}
+{% for r in incoming %}
+<div class="card section"><div class="section-head"><div><b>{{ r.service.title }}</b><div class="muted small"><a href="{{ r.client.get_absolute_url }}">{{ r.client.full_name }}</a> · {{ r.created|date:"DATE_FORMAT" }}{% if r.budget %} · {% trans "Budget" %} {{ r.service.currency }} {{ r.budget }}{% endif %}</div></div><span class="chip">{{ r.get_status_display }}</span></div>
+  <div class="rich small muted-dark">{{ r.message|rich }}</div>
+  <form class="inline-form" method="post" action="{% url 'careers:request_status' r.pk %}">{% csrf_token %}
+    <button class="btn btn-primary btn-sm" name="status" value="accepted" type="submit">{% trans "Accept" %}</button>
+    <button class="btn btn-ghost btn-sm" name="status" value="declined" type="submit">{% trans "Decline" %}</button>
+    <button class="btn btn-outline btn-sm" name="status" value="completed" type="submit">{% trans "Mark completed" %}</button></form></div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No client requests yet." %}</p></div>{% endfor %}
+<h3 class="section-title">{% trans "My services" %}</h3>
+<div class="card section">{% for s in services %}<div class="person"><div class="person-info"><a class="person-name" href="{{ s.get_absolute_url }}">{{ s.title }}</a><div class="muted small">{{ s.currency }} {{ s.price_from }}</div></div></div>{% empty %}<p class="muted">{% trans "You are not offering any service yet." %}</p>{% endfor %}</div>
+{% endblock %}

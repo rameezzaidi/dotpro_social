@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load richtext %}
+{% load i18n %}
+{% block title %}{% trans "Post analytics" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="chart" %}</span><div><h1>{% trans "Post analytics" %}</h1><p class="muted small">{% trans "How your posts performed in the last 28 days." %}</p></div></div>
+<div class="card section">
+  {% include "feed/_metrics.html" %}
+  <p class="muted xs note">{% trans "Impressions count each time your post is shown to someone else (once per 30 minutes per person). Reach counts the unique people who saw it." %}</p>
+</div>
+<div class="card section">
+  <h3>{% trans "Impressions per day" %}</h3>
+  <p class="muted xs">{% trans "Last 14 days" %}</p>
+  {% include "feed/_bars.html" %}
+</div>
+<div class="card section">
+  <h3>{% trans "Your recent posts" %}</h3>
+  {% if posts %}
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>{% trans "Post" %}</th><th>{% trans "Impressions" %}</th><th>{% trans "Reach" %}</th><th>{% trans "Likes" %}</th><th>{% trans "Comments" %}</th><th>{% trans "Shares" %}</th></tr></thead>
+    <tbody>
+    {% for p in posts %}
+    <tr onclick="location.href='{% url 'feed:post_analytics' p.pk %}'">
+      <td class="cell-post"><a href="{% url 'feed:post_analytics' p.pk %}">{% if p.is_repost %}<span class="muted">↻ </span>{% endif %}{{ p.body|plain|default:_("(photo)")|truncatechars:60 }}</a><div class="muted xs">{{ p.created|date:"DATE_FORMAT" }}</div></td>
+      <td>{{ p.impressions }}</td><td>{{ p.reach }}</td><td>{{ p.like_total }}</td><td>{{ p.comment_total }}</td><td>{{ p.share_total }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="muted">{% trans "You have not posted anything yet." %} <a href="{% url 'feed:home' %}">{% trans "Create your first post" %}</a></p>{% endif %}
+</div>
+{% endblock %}

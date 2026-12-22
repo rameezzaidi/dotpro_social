@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Get listed" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'hire:talent' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Verified Talent" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="verified" %}</span><div><h1>{% trans "Get found by employers" %}</h1><p class="muted small">{% trans "Pass a skill test, then list yourself. Employers see your name, headline and test results. Your email and WhatsApp stay hidden until they unlock your profile." %}</p></div></div>
+{% if not passed %}<div class="card section"><p>{% trans "You have not passed a skill test yet." %}</p><a class="btn btn-primary btn-sm" href="{% url 'proof:assessments' %}">{% trans "Take a skill test" %}</a></div>{% endif %}
+<form class="card section" method="post">{% csrf_token %}{% include "partials/form_fields.html" %}<p class="muted xs">{% trans "You can unlist yourself at any time. Blocked members never see you." %}</p><div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div></form>
+{% if unlocks %}<p class="muted small">{% blocktrans count n=unlocks %}{{ n }} employer unlocked your contact details.{% plural %}{{ n }} employers unlocked your contact details.{% endblocktrans %}</p>{% endif %}
+{% endblock %}

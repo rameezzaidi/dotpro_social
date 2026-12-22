@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ cand.full_name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'hire:talent' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Verified Talent" %}</span></a>
+<div class="card section"><div class="person">{% include "partials/avatar.html" with u=cand size="md" %}<div class="person-info"><a class="person-name" href="{{ cand.get_absolute_url }}">{{ cand.full_name }}</a><div class="muted small">{{ cand.headline }}</div></div></div>
+  <div class="chips tight" style="margin:10px 0">{% for skill, score in tests %}<span class="chip chip-ok">{{ skill }} · {{ score }}%</span>{% endfor %}</div>
+  <table class="tbl"><tbody>
+    <tr><td>{% trans "Email" %}</td><td><a href="mailto:{{ cand.email }}">{{ cand.email }}</a></td></tr>
+    {% if cand.whatsapp %}<tr><td>WhatsApp</td><td><a href="https://wa.me/{{ cand.whatsapp|cut:'+'|cut:' ' }}" target="_blank" rel="noopener">{{ cand.whatsapp }}</a></td></tr>{% endif %}
+    <tr><td>{% trans "Availability" %}</td><td>{{ tp.get_availability_display }}</td></tr></tbody></table>
+  <div class="form-actions"><a class="btn btn-primary btn-sm" href="{% url 'chat:thread' cand.pk %}">{% trans "Message on ProNet" %}</a></div>
+  <p class="muted xs">{% trans "This member chose to be contacted by employers. Please be respectful and do not share these details." %}</p></div>
+{% endblock %}

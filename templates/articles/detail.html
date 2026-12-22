@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ a.title|default:_("Untitled") }}{% endblock %}
+{% block main_class %}container art-page{% endblock %}
+{% block content %}
+<div class="read-bar" aria-hidden="true"><i></i></div>
+<article class="art-read">
+  {% if not a.is_published %}<div class="mod-note warn">{% trans "Draft: only you can see this page." %} <a href="{{ a.get_edit_url }}">{% trans "Keep editing" %}</a></div>{% endif %}
+  {% if a.cover %}<img class="art-hero" src="{{ a.cover.url }}" alt="">{% endif %}
+  <h1 class="art-title">{{ a.title }}</h1>
+  {% if a.subtitle %}<p class="art-sub">{{ a.subtitle }}</p>{% endif %}
+  <div class="art-byline">
+    <a href="{{ a.author.get_absolute_url }}">{% include "partials/avatar.html" with u=a.author size="md" %}</a>
+    <div><a class="person-name" href="{{ a.author.get_absolute_url }}">{{ a.author.full_name }}</a>{% include "partials/vbadge.html" with u=a.author %}<div class="muted xs">{{ a.author.headline }}</div>
+      <div class="muted xs">{% if a.published_at %}{{ a.published_at|date:"d M Y" }} · {% endif %}{% blocktrans with n=a.reading_minutes %}{{ n }} min read{% endblocktrans %} · {{ a.views }} {% trans "views" %}</div></div>
+    <div class="art-tools">
+      {% if is_owner %}<a class="btn btn-outline btn-sm" href="{{ a.get_edit_url }}">{% include "partials/icon.html" with name="edit" %} {% trans "Edit" %}</a>
+      {% else %}<a class="icon-btn" href="{% url 'moderation:report' 'article' a.pk %}?next={{ request.get_full_path|urlencode }}" title="{% trans 'Report this article' %}">{% include "partials/icon.html" with name="flag" %}</a>{% endif %}
+    </div>
+  </div>
+  {% if toc %}<nav class="art-toc card"><b>{% trans "In this article" %}</b>{% for h in toc %}<a class="l{{ h.level }}" href="#{{ h.id }}">{{ h.text }}</a>{% endfor %}</nav>{% endif %}
+  <div class="art-body rich">{{ body }}</div>
+  {% if a.tag_list %}<div class="chips art-tags">{% for t in a.tag_list %}<a class="chip" href="{% url 'articles:list' %}?tag={{ t }}">#{{ t }}</a>{% endfor %}</div>{% endif %}
+  {% if a.is_published %}
+  <div class="art-actions card">
+    <form method="post" action="{% url 'articles:like' a.pk %}">{% csrf_token %}<button class="act {% if liked %}on{% endif %}" type="submit">{% include "partials/icon.html" with name="like" %} {% if liked %}{% trans "Liked" %}{% else %}{% trans "Like" %}{% endif %} · {{ like_total }}</button></form>
+    <form method="post" action="{% url 'articles:save' a.pk %}">{% csrf_token %}<button class="act {% if saved %}on{% endif %}" type="submit">{% include "partials/icon.html" with name="bookmark" %} {% if saved %}{% trans "Saved" %}{% else %}{% trans "Save" %}{% endif %}</button></form>
+    <form method="post" action="{% url 'articles:share' a.pk %}">{% csrf_token %}<button class="act" type="submit">{% include "partials/icon.html" with name="repeat" %} {% trans "Share on my feed" %}</button></form>
+    <button class="act" type="button" data-copy="{{ request.build_absolute_uri }}">{% include "partials/icon.html" with name="link" %} {% trans "Copy link" %}</button>
+  </div>
+  {% endif %}
+  {% if a.is_published and a.allow_comments %}
+  <section class="card section" id="comments"><h3>{% blocktrans with n=comments|length %}Comments ({{ n }}){% endblocktrans %}</h3>
+    <form method="post" action="{% url 'articles:comment' a.pk %}" class="art-comment-form">{% csrf_token %}<input name="body" maxlength="1000" required placeholder="{% trans 'Add a thoughtful comment' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Post" %}</button></form>
+    {% for c in comments %}<div class="art-comment">{% include "partials/avatar.html" with u=c.author size="sm" %}<div><a class="person-name" href="{{ c.author.get_absolute_url }}">{{ c.author.full_name }}</a> <span class="muted xs">{{ c.created|timesince }}</span><p>{{ c.body }}</p></div>
+      {% if c.author_id == user.id or is_owner %}<form method="post" action="{% url 'articles:comment_delete' c.pk %}" data-confirm="{% trans 'Delete this comment?' %}">{% csrf_token %}<button class="icon-btn" type="submit" title="{% trans 'Delete' %}">{% include "partials/icon.html" with name="trash" %}</button></form>{% endif %}</div>
+    {% empty %}<p class="muted small">{% trans "No comments yet." %}</p>{% endfor %}
+  </section>
+  {% endif %}
+  {% if more or related %}<section class="art-more"><h3>{% if more %}{% blocktrans with n=a.author.first_name %}More from {{ n }}{% endblocktrans %}{% else %}{% trans "Related articles" %}{% endif %}</h3><div class="art-grid">{% for a in more %}{% include "articles/_card.html" %}{% endfor %}{% if not more %}{% for a in related %}{% include "articles/_card.html" %}{% endfor %}{% endif %}</div></section>{% endif %}
+</article>
+{% endblock %}
+{% block scripts %}<script>
+(function(){var bar=document.querySelector(".read-bar i"),art=document.querySelector(".art-body");if(!bar||!art)return;
+function up(){var r=art.getBoundingClientRect(),h=r.height-innerHeight*.5;var p=Math.min(1,Math.max(0,(-r.top+innerHeight*.3)/Math.max(h,1)));bar.style.width=(p*100)+"%";}
+addEventListener("scroll",up,{passive:true});up();
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var u=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent="✓"},function(){prompt("",u)})})});})();
+</script>{% endblock %}

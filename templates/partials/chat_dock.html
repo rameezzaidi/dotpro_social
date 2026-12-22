@@ -1,0 +1,11 @@
+{% load i18n %}
+<div id="chat-dock" class="chat-dock" data-list-url="{% url 'chat:dock_list' %}" data-thread-url="{% url 'chat:dock_thread' 0 %}" data-inbox-url="{% url 'chat:inbox' %}" data-csrf="{{ csrf_token }}"
+     data-t-type="{% trans 'Write a message...' as t %}{{ t|escapejs }}" data-t-full="{% trans 'Open full chat' as t %}{{ t|escapejs }}" data-t-wait="{% trans 'Your message request is waiting. You can write again once they accept it.' as t %}{{ t|escapejs }}" data-t-pending="{% trans 'This is a message request. Open it to accept, ignore or block.' as t %}{{ t|escapejs }}" data-t-open="{% trans 'Open request' as t %}{{ t|escapejs }}">
+  <div class="dk-wins" id="dk-wins"></div>
+  <div class="dk-panel" id="dk-panel" hidden>
+    <div class="dk-head"><b>{% trans "Messaging" %}</b><span class="dk-head-act"><a class="dk-ic" href="{% url 'chat:inbox' %}" title="{% trans 'Open full chat' %}">{% include "partials/icon.html" with name="expand" %}</a><button type="button" class="dk-ic" id="dk-close" aria-label="{% trans 'Close' %}">&times;</button></span></div>
+    <div class="dk-search"><input type="search" id="dk-filter" placeholder="{% trans 'Search chats' %}" autocomplete="off"></div>
+    <div class="dk-list" id="dk-list"><p class="muted small center" style="padding:24px">…</p></div>
+  </div>
+  <button type="button" class="dk-launch" id="dk-launch" aria-label="{% trans 'Messaging' %}">{% include "partials/icon.html" with name="message" %}<span>{% trans "Chat" %}</span><i class="dk-count" id="dk-count" {% if not unread_messages %}hidden{% endif %}>{{ unread_messages|default:"" }}</i></button>
+</div>

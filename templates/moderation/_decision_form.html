@@ -1,0 +1,30 @@
+{% load i18n %}
+{# expects: action_url, reasons, durations, sugg, default_rule, show_dismiss, can_remove #}
+<form method="post" action="{{ action_url }}" class="decide-form">{% csrf_token %}
+  {% if sugg %}<div class="sugg">{% include "partials/icon.html" with name="sparkle" %} <b>{% trans "Suggested by the strike ladder" %}:</b>
+    {% if sugg.kind == "warning" %}{% trans "Warning" %}{% elif sugg.kind == "limit" %}{% blocktrans with d=sugg.days %}{{ d }} days read-only{% endblocktrans %}{% elif sugg.kind == "suspend" %}{% blocktrans with d=sugg.days %}{{ d }} days suspension{% endblocktrans %}{% else %}{% trans "Permanent ban" %}{% endif %}
+    <span class="muted xs">· {% blocktrans with n=sugg.prior %}{{ n }} earlier decision(s) in 180 days{% endblocktrans %}{% if sugg.severe %} · {% trans "serious rule: one step higher" %}{% endif %}</span></div>{% endif %}
+  <div class="grid-2">
+    <div><label for="rule">{% trans "Rule broken" %}</label>
+      <select id="rule" name="rule">{% for code, label in reasons %}<option value="{{ code }}" {% if code == default_rule %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div><label for="action">{% trans "Decision" %}</label>
+      <select id="action" name="action">
+        {% if show_dismiss %}<option value="dismiss">{% trans "No violation: dismiss" %}</option>{% endif %}
+        {% if can_remove %}<option value="remove">{% trans "Remove content only" %}</option>{% endif %}
+        <option value="warning" {% if sugg.kind == "warning" %}selected{% endif %}>{% trans "Warning" %}</option>
+        <option value="limit" {% if sugg.kind == "limit" %}selected{% endif %}>{% trans "Read-only mode (temporary)" %}</option>
+        <option value="suspend" {% if sugg.kind == "suspend" %}selected{% endif %}>{% trans "Suspend account (temporary)" %}</option>
+        <option value="ban" {% if sugg.kind == "ban" %}selected{% endif %}>{% trans "Permanent ban" %}</option>
+      </select></div>
+  </div>
+  <div class="grid-2">
+    <div><label for="days">{% trans "Duration (read-only / suspension)" %}</label>
+      <select id="days" name="days">{% for d in durations %}<option value="{{ d }}" {% if d == sugg.days %}selected{% endif %}>{{ d }} {% trans "days" %}</option>{% endfor %}</select></div>
+    {% if can_remove %}<label class="check-row"><input type="checkbox" name="remove_content" value="1" checked> {% trans "Also remove the reported content" %}</label>{% endif %}
+  </div>
+  <label for="reason">{% trans "Reason shown to the user" %}</label>
+  <textarea id="reason" name="reason" rows="2" maxlength="600" placeholder="{% trans 'Say clearly what broke the rule. The user will read this.' %}"></textarea>
+  <label for="note">{% trans "Internal note (staff only)" %}</label>
+  <input type="text" id="note" name="note" maxlength="300">
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Apply decision" %}</button></div>
+</form>

@@ -1,0 +1,5 @@
+{% load i18n %}
+<a class="proj-card" href="{{ p.get_absolute_url }}">
+  <span class="pc-img">{% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% else %}<i>{% include "partials/icon.html" with name="briefcase" %}</i>{% endif %}{% if p.featured %}<em>★ {% trans "Featured" %}</em>{% endif %}</span>
+  <span class="pc-body"><b>{{ p.title }}</b>{% if p.role %}<small>{{ p.role }}</small>{% endif %}{% if p.skills %}<small class="muted">{{ p.skills|truncatechars:60 }}</small>{% endif %}</span>
+</a>

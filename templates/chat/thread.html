@@ -1,0 +1,37 @@
+{% extends "chat/_chat_base.html" %}
+{% load i18n %}
+{% block pane %}
+<header class="thread-head">
+  <a class="back-btn icon-btn" href="{% url 'chat:inbox' %}" title="{% trans 'Back' %}">{% include "partials/icon.html" with name="chevron" %}</a>
+  <a href="{{ other.get_absolute_url }}">{% include "partials/avatar.html" with u=other size="md" %}</a>
+  <div class="th-info"><a class="person-name" href="{{ other.get_absolute_url }}">{{ other.full_name }}</a><div class="muted xs">{{ other.headline|default:_("ProNet member")|truncatechars:70 }}</div></div>
+  <div class="th-actions">
+    <a class="btn btn-ghost btn-sm" href="{{ other.get_absolute_url }}">{% trans "View profile" %}</a>
+    <form method="post" action="{% url 'chat:archive' other.id %}">{% csrf_token %}<input type="hidden" name="action" value="{% if archived %}unarchive{% else %}archive{% endif %}"><button class="btn btn-ghost btn-sm" type="submit" title="{% if archived %}{% trans 'Move back to inbox' %}{% else %}{% trans 'Archive this conversation' %}{% endif %}">{% include "partials/icon.html" with name="archive" %}<span class="hide-sm"> {% if archived %}{% trans "Unarchive" %}{% else %}{% trans "Archive" %}{% endif %}</span></button></form>
+  </div>
+</header>
+{% if pending %}
+<div class="req-bar"><div><b>{% blocktrans with n=other.first_name %}{{ n }} wants to message you{% endblocktrans %}</b><div class="muted small">{% trans "You are not connected. They cannot see whether you read this. Accept to reply, or block or ignore." %}</div></div></div>
+{% endif %}
+<div class="thread-body" id="thread-body" data-poll-url="{% url 'chat:poll' other.id %}" data-last="{{ last_id }}" data-me="{{ user.id }}">
+  <div class="msg-list" id="msg-list">
+    {% include "chat/_messages.html" %}
+  </div>
+  {% if not chat_messages %}<p class="muted small center thread-hint" id="thread-hint">{% blocktrans with n=other.first_name %}Say hello to {{ n }} 👋{% endblocktrans %}</p>{% endif %}
+</div>
+{% if pending %}
+<div class="req-actions">
+  <form method="post" action="{% url 'chat:accept' other.id %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% include "partials/icon.html" with name="check" %} {% trans "Accept" %}</button></form>
+  <form method="post" action="{% url 'chat:ignore' other.id %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Ignore" %}</button></form>
+  <form method="post" action="{% url 'moderation:block' other.id %}" data-confirm="{% blocktrans with n=other.full_name %}Block {{ n }}? You will not see each other any more.{% endblocktrans %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'chat:inbox' %}?box=requests"><button class="btn btn-danger-soft" type="submit">{% include "partials/icon.html" with name="ban" %} {% trans "Block" %}</button></form>
+</div>
+{% elif can_send %}
+{% if mode == "request" %}<div class="req-note small">{% include "partials/icon.html" with name="clock" %} {% blocktrans with n=other.first_name %}You are not connected with {{ n }}. This goes to their message requests, and you can write again once they accept.{% endblocktrans %}</div>{% endif %}
+<form class="thread-composer" id="chat-form" method="post" action="{% url 'chat:send' other.id %}">{% csrf_token %}
+  <textarea name="body" id="chat-input" rows="1" maxlength="2000" placeholder="{% trans 'Write a message...' %}" autocomplete="off"></textarea>
+  <button class="btn btn-primary send-btn" type="submit" title="{% trans 'Send' %}">{% include "partials/icon.html" with name="send" %}<span>{% trans "Send" %}</span></button>
+</form>
+{% else %}
+<div class="thread-locked muted small">{% if send_error %}{{ send_error }}{% else %}{% trans "You cannot send messages here." %}{% endif %}</div>
+{% endif %}
+{% endblock %}

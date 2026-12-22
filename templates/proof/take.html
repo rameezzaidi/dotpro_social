@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ a.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="shield" %}</span><div><h1>{{ a.title }}</h1><p class="muted small">{{ questions|length }} {% trans "questions" %} · {% trans "pass mark" %} {{ a.pass_mark }}%</p></div>
+  <div class="timer" id="timer" data-seconds="{{ remaining }}" style="margin-inline-start:auto">--:--</div></div>
+<div class="card section live-note">{% include "partials/icon.html" with name="shield" %} <span>{% blocktrans with n=max_switches %}Live test: the timer runs on our server, questions and answer order are random, and leaving this tab is recorded ({{ n }} times ends the test).{% endblocktrans %} <b id="sw-count" hidden></b></span></div>
+<form method="post" id="test-form">{% csrf_token %}<input type="hidden" name="session" value="{{ session.pk }}"><input type="hidden" name="switches" id="switches" value="{{ session.switches }}">
+{% for q in questions %}
+  <div class="card section q-card"><div class="muted xs">{% trans "Question" %} {{ forloop.counter }}</div><p class="prewrap"><b>{{ q.text }}</b></p>
+    {% for k, label in q.shuffled %}<label class="opt"><input type="radio" name="q{{ q.id }}" value="{{ k }}"><span>{{ label }}</span></label>{% endfor %}</div>
+{% endfor %}
+<div class="form-actions"><a class="btn btn-ghost" href="{% url 'proof:assessments' %}">{% trans "Leave for now" %}</a><button class="btn btn-primary" type="submit">{% trans "Submit test" %}</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  var t=document.getElementById("timer"),f=document.getElementById("test-form"),sw=document.getElementById("switches"),lab=document.getElementById("sw-count");
+  var s=parseInt(t.dataset.seconds,10),max={{ max_switches }},sent=false;
+  function submit(){if(sent)return;sent=true;f.submit();}
+  function tick(){var m=Math.floor(s/60),x=s%60;t.textContent=(m<10?"0":"")+m+":"+(x<10?"0":"")+x;if(s--<=0){submit();return}setTimeout(tick,1000)}tick();
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState!=="hidden")return;
+    var n=parseInt(sw.value,10)+1;sw.value=n;lab.hidden=false;lab.textContent="("+n+"/"+max+")";
+    if(n>=max)submit();
+  });
+  f.addEventListener("submit",function(){sent=true;});
+})();
+</script>{% endblock %}

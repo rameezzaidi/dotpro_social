@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Find projects" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "hire/_tabs.html" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="search" %}</span><div><h1>{% trans "Find projects" %}</h1><p class="muted small">{% trans "Open client projects ranked by how well they fit the skills on your profile." %}</p></div>
+  <span style="margin-inline-start:auto" class="row-gap">{% if fl and fl.available %}<span class="chip frl">● {% trans "You are active" %}</span>{% endif %}<a class="btn btn-outline btn-sm" href="{% url 'hire:freelance_me' %}">{% trans "Freelance status" %}</a></span></div>
+{% if not fl or not fl.available %}<div class="card section"><p>{% trans "Turn on “Active freelancer” so clients can find you and you get notified about matching projects." %}</p>
+  <form method="post" action="{% url 'hire:freelance_toggle' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'hire:hunt' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "I am available for freelance work" %}</button></form></div>{% endif %}
+<form class="filters card section" method="get"><input type="search" name="q" value="{{ q }}" data-suggest="skill" data-all autocomplete="off" placeholder="{% trans 'Search all open projects by title or skill' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Search" %}</button>{% if q %}<a class="btn btn-ghost btn-sm" href="{% url 'hire:hunt' %}">{% trans "Clear" %}</a>{% endif %}</form>
+{% if q %}
+  <h3 class="muted">{% trans "Search results" %}</h3>
+  {% for g in others %}{% include "hire/_gig_row.html" with pct=0 hit="" %}{% empty %}<div class="card section center"><p class="muted">{% trans "No open projects match your search." %}</p></div>{% endfor %}
+{% else %}
+  <h3 class="muted">{% trans "Matching your skills" %}</h3>
+  {% for g, pct, hit in matches %}{% include "hire/_gig_row.html" %}
+  {% empty %}<div class="card section center"><p class="muted">{% if skill_count %}{% trans "No open project matches your skills right now. We will notify you when one is posted." %}{% else %}{% trans "Add skills to your profile to see matching projects." %} <a href="{% url 'accounts:profile_edit' %}">{% trans "Edit profile" %}</a>{% endif %}</p>
+    <a class="btn btn-ghost btn-sm" href="{% url 'hire:gigs' %}">{% trans "Browse all gigs" %}</a></div>{% endfor %}
+{% endif %}
+{% endblock %}

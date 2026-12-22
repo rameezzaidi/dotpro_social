@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My applications" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "My applications" %}</h1></div></div>
+{% include "careers/_tabs.html" with tab="applications" %}
+<div class="card section">
+{% for a in apps %}<div class="person"><div class="person-info"><a class="person-name" href="{{ a.job.get_absolute_url }}">{{ a.job.title }}</a><div class="muted small">{% if a.job.company %}{{ a.job.company.name }} · {% endif %}{{ a.created|date:"DATE_FORMAT" }}</div></div><span class="chip {% if a.status == 'hired' %}chip-ok{% endif %}">{{ a.get_status_display }}</span></div>
+{% empty %}<p class="muted">{% trans "You have not applied to anything yet." %} <a href="{% url 'careers:jobs' %}">{% trans "Browse jobs" %}</a></p>{% endfor %}
+</div>
+<h3 class="section-title">{% trans "Saved jobs" %}</h3>
+<div class="card section">{% for s in saved %}<div class="person"><div class="person-info"><a class="person-name" href="{{ s.job.get_absolute_url }}">{{ s.job.title }}</a><div class="muted small">{% if s.job.company %}{{ s.job.company.name }}{% else %}{{ s.job.poster.full_name }}{% endif %}</div></div></div>{% empty %}<p class="muted">{% trans "Nothing saved yet." %}</p>{% endfor %}</div>
+{% endblock %}

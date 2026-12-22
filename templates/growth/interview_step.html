@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ s.role }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card section">
+  <div class="muted small">{{ s.role }} · {% blocktrans with n=cur.order t=s.total %}Question {{ n }} of {{ t }}{% endblocktrans %}</div>
+  <div class="sprog"><i style="width:{% widthratio done s.total 100 %}%"></i></div>
+  <h2 class="iq">{{ cur.question }}</h2>
+  <form method="post">{% csrf_token %}
+    <textarea name="answer" rows="8" maxlength="3000" autofocus placeholder="{% trans 'Type your answer as you would say it in the interview…' %}"></textarea>
+    {% if error %}<p class="bad-text">{{ error }}</p>{% endif %}
+    <div class="form-actions"><button class="btn btn-ghost" name="skip" value="1" type="submit" formnovalidate>{% trans "Skip" %}</button><button class="btn btn-primary" type="submit">{% if cur.order == s.total %}{% trans "Finish" %}{% else %}{% trans "Next" %}{% endif %}</button></div>
+  </form>
+</div>
+{% endblock %}

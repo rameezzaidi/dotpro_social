@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Language & region" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="globe" %}</span>
+  <div><h1>{% trans "Language & region" %}</h1><p class="muted small">{% trans "Choose your language, country and time zone. Dates and times across ProNet follow your time zone." %}</p></div></div>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  <div class="card section">
+    <h3>{% trans "Language" %}</h3>
+    <div class="lang-grid">
+      {% for radio in form.language %}
+      <label class="lang-opt">{{ radio.tag }}<span><b lang="{{ radio.data.value }}">{{ radio.choice_label }}</b><small>{{ radio.data.value|upper }}</small></span></label>
+      {% endfor %}
+    </div>
+    {% for e in form.language.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  </div>
+
+  <div class="card section"><h3>{% trans "Privacy" %}</h3><p class="muted small">{% trans "Who can message you, who can find you and your auto-reply live on a separate page." %}</p><a class="btn btn-ghost btn-sm" href="{% url 'accounts:privacy' %}">{% include "partials/icon.html" with name="lock" %} {% trans "Privacy & messaging" %}</a></div>
+
+  <div class="card section">
+    <h3>{% trans "Country & time zone" %}</h3>
+    <div class="grid-2">
+      <div><label for="id_country">{% trans "Country" %}</label>{{ form.country }}{% for e in form.country.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div><label for="id_timezone">{% trans "Time zone" %}</label>{{ form.timezone }}{% for e in form.timezone.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+    </div>
+    <div class="live-time">
+      {% include "partials/icon.html" with name="clock" %}
+      <div><b id="pref-time">--:--:--</b><small id="pref-date"></small></div>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{% url 'feed:home' %}">{% trans "Cancel" %}</a>
+      <button class="btn btn-primary" type="submit">{% trans "Save preferences" %}</button>
+    </div>
+  </div>
+</form>
+{{ country_tz|json_script:"country-tz" }}
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var map=JSON.parse(document.getElementById('country-tz').textContent);
+  var c=document.getElementById('id_country'), z=document.getElementById('id_timezone');
+  var lang=document.documentElement.lang||'en';
+  function fill(keep){
+    var list=map[c.value]||[]; var cur=keep||z.value;
+    if(!list.length) return;
+    z.innerHTML=''; list.forEach(function(t){ var o=document.createElement('option'); o.value=t[0]; o.textContent=t[1]; z.appendChild(o); });
+    z.value=list.some(function(t){return t[0]===cur})?cur:list[0][0];
+    tick();
+  }
+  function tick(){
+    try{
+      var d=new Date();
+      document.getElementById('pref-time').textContent=d.toLocaleTimeString(lang,{timeZone:z.value,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      document.getElementById('pref-date').textContent=d.toLocaleDateString(lang,{timeZone:z.value,weekday:'long',year:'numeric',month:'long',day:'numeric'})+' · '+z.value;
+    }catch(e){}
+  }
+  c.addEventListener('change',function(){fill(null)}); z.addEventListener('change',tick);
+  setInterval(tick,1000); tick();
+})();
+</script>
+{% endblock %}

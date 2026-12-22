@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Profile views" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="eye" %}</span><div><h1>{% trans "Who viewed your profile" %}</h1><p class="muted small">{% trans "People who visited your profile in the last 30 days." %}</p></div></div>
+<div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+  <div class="kpi card"><span>{% trans "Last 7 days" %}</span><b>{{ last7 }}</b></div>
+  <div class="kpi card"><span>{% trans "Last 30 days" %}</span><b>{{ last30 }}</b></div>
+  <div class="kpi card"><span>{% trans "Private viewers (30d)" %}</span><b>{{ anon }}</b></div>
+</div>
+<div class="card section"><h3>{% trans "Views per day" %}</h3><p class="muted xs">{% trans "Last 14 days" %}</p>{% include "feed/_bars.html" %}</div>
+{% if private %}<div class="card section hint"><p class="small">{% trans "You are browsing privately, so others do not see your visits." %} <a href="{% url 'accounts:preferences' %}">{% trans "Change" %}</a></p></div>{% endif %}
+<div class="card section"><h3>{% trans "Recent viewers" %}</h3>
+{% for v in rows %}<div class="person"><a href="{{ v.person.get_absolute_url }}">{% include "partials/avatar.html" with u=v.person size="md" %}</a><div class="person-info"><a class="person-name" href="{{ v.person.get_absolute_url }}">{{ v.person.full_name }}</a><div class="muted xs">{{ v.person.headline|default:_("ProNet member") }} · {{ v.created|timesince }} {% trans "ago" %}</div></div></div>
+{% empty %}<p class="muted">{% trans "No visible profile views yet." %}</p>{% endfor %}</div>
+{% endblock %}

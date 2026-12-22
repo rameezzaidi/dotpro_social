@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Privacy & messaging" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="lock" %}</span>
+  <div><h1>{% trans "Privacy & messaging" %}</h1><p class="muted small">{% trans "You decide who can reach you, who can find you and what others see about your activity." %}</p></div></div>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  <div class="card section">
+    <h3>{% trans "Who can message me" %}</h3>
+    <div class="opt-list">
+      {% for radio in form.message_privacy %}
+      <label class="opt-row">{{ radio.tag }}<span><b>{{ radio.choice_label }}</b></span></label>
+      {% endfor %}
+    </div>
+    <p class="muted small">{% trans "Connections always land in your inbox. Other people can send one message request, which waits until you accept, ignore or block it." %}</p>
+  </div>
+
+  <div class="card section">
+    <h3>{% trans "Who can see my profile" %}</h3>
+    <div class="opt-list">
+      {% for radio in form.profile_visibility %}
+      <label class="opt-row">{{ radio.tag }}<span><b>{{ radio.choice_label }}</b></span></label>
+      {% endfor %}
+    </div>
+    <label class="check-row">{{ form.searchable }} <span><b>{% trans "Show me in search and people suggestions" %}</b><br><small class="muted">{% trans "Turn off to stay out of search results and “People you may know”. Your connections still see you." %}</small></span></label>
+  </div>
+
+  <div class="card section">
+    <h3>{% trans "Activity" %}</h3>
+    <label class="check-row">{{ form.show_read_receipts }} <span><b>{% trans "Read receipts" %}</b><br><small class="muted">{% trans "Show “Seen” in chats. If you turn this off you will not see it from others either." %}</small></span></label>
+    <label class="check-row">{{ form.private_profile_views }} <span><b>{% trans "Browse profiles privately" %}</b><br><small class="muted">{% trans "People will not be notified when you view their profile, and they will not see your name in their profile views." %}</small></span></label>
+  </div>
+
+  <div class="card section">
+    <h3>{% trans "Auto-reply" %}</h3>
+    <label class="check-row">{{ form.auto_reply_enabled }} <span><b>{% trans "Reply automatically when someone messages me" %}</b><br><small class="muted">{% trans "Sent once per conversation every 24 hours, only to your connections and accepted chats. It is marked “Auto-reply”." %}</small></span></label>
+    {{ form.auto_reply_text }}
+    {% for e in form.auto_reply_text.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  </div>
+
+  <div class="card section">
+    <h3>WhatsApp</h3>
+    <p class="muted small">{% trans "Add your number so people can start a WhatsApp chat with you from your profile or your jobs. ProNet never sends messages from your number." %}</p>
+    <label class="field"><span>{% trans "WhatsApp number" %}</span>{{ form.whatsapp }}</label>{% for e in form.whatsapp.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    <div class="opt-list">{% for radio in form.whatsapp_visibility %}<label class="opt-row">{{ radio.tag }}<span><b>{{ radio.choice_label }}</b></span></label>{% endfor %}</div>
+  </div>
+
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save privacy settings" %}</button> <a class="btn btn-ghost" href="{% url 'moderation:blocked' %}">{% include "partials/icon.html" with name="ban" %} {% trans "Blocked people" %}</a></div>
+</form>
+{% endblock %}

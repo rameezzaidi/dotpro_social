@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Work jobs" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "blue/_tabs.html" %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{% trans "Work jobs on WhatsApp" %}</h1><p class="muted small">{% trans "Drivers, electricians, cooks, guards, technicians and more. Apply with one tap on WhatsApp, no CV needed." %}</p></div></div>
+{% if not mine %}<div class="card section"><b>{% trans "Looking for work?" %}</b> {% trans "Make a quick profile with just your phone number." %} <a class="btn btn-primary btn-sm" href="{% url 'blue:me' %}">{% trans "Create profile" %}</a></div>{% endif %}
+{% include "blue/_filters.html" %}
+{% for j in rows %}<a class="card job-card" href="{{ j.get_absolute_url }}"><div class="job-main"><b class="job-title">{{ j.title }}</b><div class="muted small">{{ j.get_trade_display }} · {{ j.city }}</div></div><div class="job-side">{% if j.salary_min %}<span class="chip chip-ok">PKR {{ j.salary_min }}{% if j.salary_max %}–{{ j.salary_max }}{% endif %}</span>{% endif %}</div></a>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No jobs match yet." %}</p></div>{% endfor %}
+<div class="card section"><p class="muted small">{% blocktrans %}Tip: you can also message our WhatsApp number with "electrician, Karachi, 5, 40000" to create a profile without opening the website.{% endblocktrans %}</p></div>
+{% endblock %}

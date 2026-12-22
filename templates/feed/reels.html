@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n richtext %}
+{% block title %}{% trans "Reels" %}{% endblock %}
+{% block main_class %}container reels-page{% endblock %}
+{% block dock %}{% endblock %}
+{% block content %}
+<div class="reels-top"><h1>{% trans "Reels" %}</h1><a class="btn btn-primary btn-sm" href="{% url 'feed:reel_new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Create reel" %}</a></div>
+<div id="reels" class="reels">
+  {% for r in reels %}{% with v=r.media_videos.0 %}
+  <article class="reel" data-post="{{ r.pk }}">
+    {% if v and v.playable %}<video loop playsinline muted preload="metadata" data-mid="{{ v.id }}" {% if v.poster %}poster="{{ v.poster.url }}"{% endif %} src="{{ v.file.url }}"></video>
+    {% else %}<div class="reel-wait">{% trans "This video is still being processed." %}</div>{% endif %}
+    <div class="reel-bar"><i></i></div>
+    <div class="reel-info">
+      <a class="reel-author" href="{{ r.author.get_absolute_url }}">{% include "partials/avatar.html" with u=r.author size="sm" %} <b>{{ r.author.full_name }}</b></a>
+      <div class="reel-cap">{{ r|post_body }}</div>
+      <div class="reel-views">👁 <span data-views="{{ v.id }}">{{ v.view_count }}</span> {% trans "views" %}</div>
+    </div>
+    <div class="reel-actions">
+      <button type="button" class="reel-btn js-like {% if r.liked %}on{% endif %}" data-url="{% url 'feed:like' r.pk %}" aria-label="{% trans 'Like' %}">{% include "partials/icon.html" with name="like" %}<b>{{ r.like_total }}</b></button>
+      <a class="reel-btn" href="{{ r.get_absolute_url }}#comments" aria-label="{% trans 'Comment' %}">{% include "partials/icon.html" with name="comment" %}<b>{{ r.comment_total }}</b></a>
+      <button type="button" class="reel-btn js-sound" aria-label="{% trans 'Sound' %}">🔊</button>
+    </div>
+  </article>{% endwith %}
+  {% empty %}<div class="card section center"><h3>{% trans "No reels yet" %}</h3><p class="muted">{% trans "Be the first to share a short video." %}</p><a class="btn btn-primary" href="{% url 'feed:reel_new' %}">{% trans "Create reel" %}</a></div>{% endfor %}
+</div>
+{% endblock %}

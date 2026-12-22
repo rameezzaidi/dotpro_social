@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ mp.user.full_name }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+{% include "mentor/_tabs.html" with tab="list" %}
+<div class="card section gap-head"><div class="pp-id">{% include "partials/avatar.html" with u=mp.user size="xl" %}<div><h1>{{ mp.user.full_name }}</h1><p class="muted">{{ mp.headline }}</p>{% if avg %}<p class="small">★ {{ avg }} · {{ n }} {% trans "sessions rated" %}</p>{% endif %}
+  <div class="chips tight">{% for t in mp.topic_list %}<span class="chip">{{ t }}</span>{% endfor %}</div></div></div><div class="center"><b style="font-size:1.4rem">PKR {{ mp.price }}</b><div class="muted xs">/ 30 {% trans "min" %}</div></div></div>
+{% if mp.about %}<div class="card section"><p>{{ mp.about|linebreaksbr }}</p></div>{% endif %}
+{% if form %}
+<form class="card section" method="post">{% csrf_token %}<h3>{% trans "Request a session" %}</h3>
+  {% include "partials/form_fields.html" %}
+  <p class="muted xs">{% blocktrans with b=balance %}Your wallet: PKR {{ b }}. The fee is held in escrow and paid to the mentor only after the session. Free cancellation until the mentor confirms.{% endblocktrans %} <a href="{% url 'creator:hub' %}">{% trans "Add funds" %}</a></p>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Pay PKR" %} {{ mp.price }} {% trans "and request" %}</button></div></form>
+{% elif mp.user_id == user.id %}<div class="card section"><a class="btn btn-outline btn-sm" href="{% url 'mentor:me' %}">{% trans "Edit mentor profile" %}</a></div>{% endif %}
+{% if reviews %}<div class="card section"><h3>{% trans "What mentees say" %}</h3>{% for r in reviews %}<div class="review"><b>{{ "★★★★★"|slice:r.rating }}</b> <span class="muted small">{{ r.mentee.full_name }}</span>{% if r.review %}<div class="small">{{ r.review }}</div>{% endif %}</div>{% endfor %}</div>{% endif %}
+{% endblock %}

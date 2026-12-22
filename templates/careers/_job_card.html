@@ -1,0 +1,15 @@
+{% load i18n %}
+<div class="card job-card">
+  <div class="job-logo">{% if j.company and j.company.logo %}<img src="{{ j.company.logo.url }}" alt="">{% else %}<span>{% if j.company %}{{ j.company.initials }}{% else %}{{ j.poster.initials }}{% endif %}</span>{% endif %}</div>
+  <div class="job-main">
+    <a class="job-title" href="{{ j.get_absolute_url }}">{{ j.title }}</a>
+    <div class="muted small">{% if j.company %}<a href="{{ j.company.get_absolute_url }}">{{ j.company.name }}</a>{% else %}{{ j.poster.full_name }}{% endif %}{% if j.location %} · {{ j.location }}{% endif %}</div>
+    <div class="chips tight"><span class="chip">{{ j.get_kind_display }}</span><span class="chip">{{ j.get_workplace_display }}</span>{% if j.budget_text %}<span class="chip chip-ok">{{ j.budget_text }}</span>{% endif %}</div>
+    {% if j.skill_list %}<div class="skill-row">{% for sk in j.skill_list|slice:":6" %}<span class="sk {% if sk in j.matched %}hit{% endif %}">{{ sk }}</span>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="job-side">
+    {% if j.match is not None %}<div class="match" title="{% trans 'Match with your skills' %}"><b>{{ j.match }}%</b><span>{% trans "match" %}</span></div>{% endif %}
+    {% if j.applied %}<span class="chip chip-ok">{% trans "Applied" %}</span>{% endif %}
+    <form method="post" action="{% url 'careers:job_save' j.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="icon-btn {% if j.saved %}on{% endif %}" title="{% trans 'Save' %}" type="submit">{% include "partials/icon.html" with name="bookmark" %}</button></form>
+  </div>
+</div>

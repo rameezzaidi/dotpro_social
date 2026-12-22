@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if a.pk %}{% trans "Edit article" %}{% else %}{% trans "Write an article" %}{% endif %}{% endblock %}
+{% block main_class %}container art-write-page{% endblock %}
+{% block content %}
+{% with d=draft %}
+<form method="post" enctype="multipart/form-data" class="art-write" id="art-form" data-autosave="{% if not a.is_published %}1{% endif %}" data-url="{% if a.pk %}{% url 'articles:edit' a.pk %}{% else %}{% url 'articles:write' %}{% endif %}" data-upload="{% url 'articles:upload_image' %}">{% csrf_token %}
+  <div class="art-write-top">
+    <div><b>{% if a.is_published %}{% trans "Editing published article" %}{% elif a.pk %}{% trans "Draft" %}{% else %}{% trans "New article" %}{% endif %}</b> <span class="muted xs" id="art-saved"></span></div>
+    <div class="art-write-btns">
+      {% if a.pk %}<a class="btn btn-ghost btn-sm" href="{{ a.get_absolute_url }}">{% trans "Preview" %}</a>{% endif %}
+      {% if not a.is_published %}<button class="btn btn-outline btn-sm" name="action" value="draft" type="submit">{% trans "Save draft" %}</button><button class="btn btn-primary btn-sm" name="action" value="publish" type="submit">{% trans "Publish" %}</button>
+      {% else %}<button class="btn btn-primary btn-sm" name="action" value="update" type="submit">{% trans "Update" %}</button>{% endif %}
+    </div>
+  </div>
+  <div class="art-cover-pick card">
+    {% if a.cover %}<img src="{{ a.cover.url }}" alt=""><label class="chk"><input type="checkbox" name="remove_cover"> {% trans "Remove cover" %}</label>{% endif %}
+    <label class="btn btn-ghost btn-sm" for="cover">{% include "partials/icon.html" with name="image" %} {% if a.cover %}{% trans "Change cover image" %}{% else %}{% trans "Add a cover image" %}{% endif %}</label><input id="cover" type="file" name="cover" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+  </div>
+  <input class="art-title-in" name="title" maxlength="160" placeholder="{% trans 'Title' %}" value="{% if d %}{{ d.title }}{% else %}{{ a.title }}{% endif %}" autocomplete="off">
+  <input class="art-sub-in" name="subtitle" maxlength="240" placeholder="{% trans 'Subtitle (one line that makes people want to read)' %}" value="{% if d %}{{ d.subtitle }}{% else %}{{ a.subtitle }}{% endif %}" autocomplete="off">
+  <textarea name="body" data-rich="article" data-draft="art-{{ a.pk|default:'new' }}" rows="16" placeholder="{% trans 'Tell your story. Use the toolbar for headings, quotes, images and lists, or type # for a heading and - for a list.' %}">{% if d %}{{ d.body }}{% else %}{{ a.body }}{% endif %}</textarea>
+  <div class="art-opts card">
+    <label>{% trans "Topics (up to 5, comma separated)" %}<input name="tags" maxlength="120" placeholder="django, hiring, career" value="{% if d %}{{ d.tags }}{% else %}{{ a.tags }}{% endif %}"></label>
+    <label class="chk"><input type="checkbox" name="allow_comments" {% if a.allow_comments or not a.pk %}checked{% endif %}> {% trans "Allow comments" %}</label>
+    {% if not a.is_published %}<label class="chk"><input type="checkbox" name="share" checked> {% trans "When I publish, also share it on my feed" %}</label>{% endif %}
+  </div>
+  {% if a.pk and not a.is_published %}<p class="muted xs">{% trans "Your draft is saved automatically while you write." %}</p>{% endif %}
+</form>
+{% endwith %}
+{% endblock %}
+{% block scripts %}<script>
+(function(){var f=document.getElementById("art-form");if(!f||f.dataset.autosave!=="1")return;
+var url=f.dataset.url,label=document.getElementById("art-saved"),last="",busy=false,T=window.PRO_TEXT||{};
+function snap(){var fd=new FormData();["title","subtitle","body","tags"].forEach(function(n){fd.append(n,f.elements[n].value)});if(f.elements.allow_comments.checked)fd.append("allow_comments","1");return fd;}
+function key(fd){return fd.get("title")+"|"+fd.get("subtitle")+"|"+fd.get("body")+"|"+fd.get("tags");}
+function tick(){if(busy)return;var fd=snap();var k=key(fd);if(k===last||(!fd.get("title")&&!(fd.get("body")||"").replace(/<[^>]*>/g,"").trim()))return;
+fd.append("autosave","1");busy=true;
+fetch(url,{method:"POST",body:fd,credentials:"same-origin",headers:{"X-CSRFToken":f.querySelector("[name=csrfmiddlewaretoken]").value,"X-Requested-With":"XMLHttpRequest"}}).then(function(r){return r.json()}).then(function(d){busy=false;
+if(d.ok){last=k;label.textContent=(T.artSaved||"Saved")+" "+d.at;if(d.edit&&url.indexOf("/write/")>-1){url=d.edit;f.dataset.url=url;history.replaceState(null,"",d.edit);}}}).catch(function(){busy=false});}
+setInterval(tick,15000);window.addEventListener("beforeunload",function(){});})();
+</script>{% endblock %}
