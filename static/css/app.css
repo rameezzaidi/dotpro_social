@@ -1581,3 +1581,7 @@ html:not([data-theme=dark]) .li-addfeed .btn-outline:hover{background:#f3f2ef;bo
 html[data-theme=dark] .li-stat:hover,html[data-theme=dark] .li-link:hover,html[data-theme=dark] .li-tabs.tabs a:hover{background:rgba(255,255,255,.06)}
 html[data-theme=dark] .li-av .avatar{border-color:#1b1f23}
 html[data-theme=dark] .li-tabs.tabs a.active{color:#fff}
+
+/* Phase 22 fix: LinkedIn-style rules must never touch the dark auth pages */
+html body.auth-body,html:not([data-theme=dark]) body.auth-body,html[data-theme=dark] body.auth-body{background:#060b1e!important;background-image:none!important;color:#e8ecff!important}
+html:not([data-theme=dark]) body.auth-body .card{border:0!important;background:transparent!important}
