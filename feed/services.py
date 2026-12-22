@@ -186,7 +186,7 @@ def for_you(user, limit=300):
     from growth.services import active_boost_ids
 
     boosted = active_boost_ids()
-    base = visible_to(feed_queryset(), user).filter(created__gte=since, is_reel=False).exclude(author=user)
+    base = visible_to(feed_queryset(), user).filter(created__gte=since, is_reel=False)
     qs = list(base[:limit])
     if boosted:  # boosted posts always get a chance, even if they are not among the newest
         have = {p.id for p in qs}
@@ -198,6 +198,10 @@ def for_you(user, limit=300):
             text += " " + to_text(p.shared_from.body)
         matched = [n for n, rx in patterns if rx.search(text)]
         score = 3.0 * len(matched)
+        if p.author_id == user.id:  # your own recent posts show up in your feed (like LinkedIn), older ones do not
+            if (now - p.created) > timedelta(hours=72):
+                continue
+            score += 4
         if p.author_id in network and not p.company_id:
             score += 2
         if p.company_id and p.company_id in followed:

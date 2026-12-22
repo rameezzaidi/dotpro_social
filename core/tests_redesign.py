@@ -13,14 +13,14 @@ class Redesign(TestCase):
     def test_theme_hooks(self):
         self.client.force_login(self.a)
         h=self.client.get(reverse("feed:home")).content.decode()
-        self.assertIn("data-theme-toggle",h); self.assertIn("pn_theme",h); self.assertIn('class="stories"',h)
+        self.assertIn("data-theme-toggle",h); self.assertIn("pn_theme",h); self.assertIn('li-profile',h)
 
     def test_story_row_has_recent_poster(self):
         Connection.objects.create(sender=self.a,receiver=self.b,status="accepted")
         Post.objects.create(author=self.b,body="hello")
         self.client.force_login(self.a)
         h=self.client.get(reverse("feed:home")).content.decode()
-        self.assertIn("Bee",h); self.assertIn("story-ring",h)
+        self.assertIn("Bee",h); self.assertIn("hello",h)
 
     def test_reactions(self):
         from feed.models import Like
