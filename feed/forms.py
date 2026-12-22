@@ -12,7 +12,7 @@ class PostForm(RichFormMixin, forms.ModelForm):
     class Meta:
         model = Post
         fields = ["body"]
-        widgets = {"body": forms.Textarea(attrs={"rows": 3, "placeholder": _("Share something with your network...")})}
+        widgets = {"body": forms.Textarea(attrs={"rows": 3, "placeholder": _("Start a post")})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

@@ -2419,6 +2419,24 @@ msgstr "ने आपके लेख पर टिप्पणी की"
 msgid "Article"
 msgstr "लेख"
 
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "Profile viewers"
+msgstr "प्रोफ़ाइल देखने वाले"
+
+msgid "Post impressions"
+msgstr "पोस्ट इंप्रेशन"
+
+msgid "Manage"
+msgstr "प्रबंधित करें"
+
+msgid "Add to your feed"
+msgstr "अपनी फ़ीड में जोड़ें"
+
+msgid "Start a post"
+msgstr "पोस्ट शुरू करें"
+
 msgid "Post analytics"
 msgstr "पोस्ट एनालिटिक्स"
 

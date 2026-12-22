@@ -4,30 +4,39 @@
 {% block content %}
 <div class="feed-layout">
   <aside class="side-left">
-    <div class="card mini-profile">
+    <div class="card li-profile">
       <div class="banner sm" {% if user.banner %}style="background-image:url('{{ user.banner.url }}')"{% endif %}></div>
-      <div class="mini-body">
-        <a href="{{ user.get_absolute_url }}">{% include "partials/avatar.html" with u=user size="lg" %}</a>
-        <a class="person-name" href="{{ user.get_absolute_url }}">{{ user.full_name }}</a>
-        <div class="muted small">{{ user.headline|default:_("Add your headline") }}</div>
+      <div class="li-pbody">
+        <a class="li-av" href="{{ user.get_absolute_url }}">{% include "partials/avatar.html" with u=user size="lg" %}</a>
+        <a class="li-name" href="{{ user.get_absolute_url }}">{{ user.full_name }}{% if user.is_verified %} <span class="li-ver" title="{% trans 'Verified' %}">{% include "partials/icon.html" with name="verified" %}</span>{% endif %}</a>
+        <div class="li-head">{{ user.headline|default:_("Add your headline")|truncatechars:80 }}</div>
+        {% if user.location %}<div class="li-loc">{{ user.location }}</div>{% endif %}
+        {% with exp=user.experiences.first %}{% if exp %}<div class="li-org">{% if exp.logo_url %}<img src="{{ exp.logo_url }}" alt="" loading="lazy" onerror="this.remove()">{% else %}{% include "partials/icon.html" with name="building" %}{% endif %}<b>{{ exp.company|truncatechars:34 }}</b></div>{% endif %}{% endwith %}
       </div>
-      {% for pg in my_pages %}<a class="mini-link" href="{{ pg.get_absolute_url }}"><span>{{ pg.name }}</span>{% include "partials/icon.html" with name="building" %}</a>{% endfor %}
-      <a class="mini-link" href="{% url 'careers:company_new' %}"><span>{% trans "Create a company page" %}</span>{% include "partials/icon.html" with name="plus" %}</a>
-      <a class="mini-link" href="{% url 'network:index' %}"><span>{% trans "Connections" %}</span><b>{{ connection_count }}</b></a>
-      <a class="mini-link" href="{% url 'chat:inbox' %}"><span>{% trans "Messages" %}</span>{% if unread_messages %}<b class="count-pill">{{ unread_messages }}</b>{% else %}{% include "partials/icon.html" with name="message" %}{% endif %}</a>
-      <a class="mini-link" href="{% url 'accounts:profile_views' %}"><span>{% trans "Profile views" %}</span>{% if profile_views_7d %}<b class="count-pill">{{ profile_views_7d }}</b>{% else %}{% include "partials/icon.html" with name="eye" %}{% endif %}</a>
-      <a class="mini-link" href="{% url 'community:groups' %}"><span>{% trans "Groups" %}</span>{% include "partials/icon.html" with name="users" %}</a>
-      <a class="mini-link" href="{% url 'feed:analytics' %}"><span>{% trans "Post analytics" %}</span>{% include "partials/icon.html" with name="chart" %}</a>
-      <a class="mini-link" href="{% url 'accounts:profile_edit' %}"><span>{% trans "Edit profile" %}</span>{% include "partials/icon.html" with name="chevron" %}</a>
-      <a class="mini-link" href="{% url 'accounts:preferences' %}"><span>{% trans "Language & region" %}</span>{% include "partials/icon.html" with name="globe" %}</a>
+    </div>
+    <div class="card li-dash">
+      <a class="li-dash-h" href="{% url 'feed:analytics' %}"><b>{% trans "Dashboard" %}</b>{% include "partials/icon.html" with name="chevron" %}</a>
+      <a class="li-stat" href="{% url 'accounts:profile_views' %}"><span>{% trans "Profile viewers" %}</span><b>{{ profile_views_7d }}</b></a>
+      <a class="li-stat" href="{% url 'feed:analytics' %}"><span>{% trans "Post impressions" %}</span><b>{{ post_impressions_7d }}</b></a>
+      <a class="li-stat" href="{% url 'network:index' %}"><span>{% trans "Connections" %}</span><b>{{ connection_count }}</b></a>
+    </div>
+    <div class="card li-manage">
+      <h4>{% trans "Manage" %}</h4>
+      {% for pg in my_pages %}<a class="li-link" href="{{ pg.get_absolute_url }}">{% include "partials/icon.html" with name="building" %}<span>{{ pg.name }}</span></a>{% endfor %}
+      <a class="li-link" href="{% url 'careers:company_new' %}">{% include "partials/icon.html" with name="plus" %}<span>{% trans "Create a company page" %}</span></a>
+      <a class="li-link" href="{% url 'community:groups' %}">{% include "partials/icon.html" with name="users" %}<span>{% trans "Groups" %}</span></a>
+      <a class="li-link" href="{% url 'articles:saved' %}">{% include "partials/icon.html" with name="bookmark" %}<span>{% trans "Reading list" %}</span></a>
+      <a class="li-link" href="{% url 'chat:inbox' %}">{% include "partials/icon.html" with name="message" %}<span>{% trans "Messages" %}</span>{% if unread_messages %}<b class="count-pill">{{ unread_messages }}</b>{% endif %}</a>
+      <a class="li-link" href="{% url 'accounts:profile_edit' %}">{% include "partials/icon.html" with name="pencil" %}<span>{% trans "Edit profile" %}</span></a>
     </div>
   </aside>
 
   <section class="feed-col">
-    <div class="stories" aria-label="{% trans 'Fresh from your network' %}">
-      <a class="story story-new" href="{% url 'feed:reel_new' %}"><span class="story-ring plain">{% include "partials/avatar.html" with u=user size="lg" %}<i>{% include "partials/icon.html" with name="plus" %}</i></span><b>{% trans "Create" %}</b></a>
-      {% for p in stories %}<a class="story" href="{{ p.get_absolute_url }}"><span class="story-ring{% if p.story_reel %} reel{% endif %}">{% include "partials/avatar.html" with u=p size="lg" %}</span><b>{{ p.first_name|truncatechars:10 }}</b></a>
-      {% empty %}{% for p in suggested %}<a class="story" href="{{ p.get_absolute_url }}"><span class="story-ring plain">{% include "partials/avatar.html" with u=p size="lg" %}</span><b>{{ p.first_name|truncatechars:10 }}</b></a>{% endfor %}{% endfor %}
+    
+    <div class="card li-tabs tabs">
+      <a class="{% if scope == 'foryou' %}active{% endif %}" href="?scope=foryou">{% trans "For you" %}</a>
+      <a class="{% if scope == 'connections' %}active{% endif %}" href="?scope=connections">{% trans "My network" %}</a>
+      <a class="{% if scope == 'all' %}active{% endif %}" href="?scope=all">{% trans "Discover" %}</a>
     </div>
     <form class="card composer" method="post" action="{% url 'feed:post_create' %}" enctype="multipart/form-data">
       {% csrf_token %}
@@ -43,11 +52,7 @@
       </div>
     </form>
 
-    <div class="tabs">
-      <a class="{% if scope == 'foryou' %}active{% endif %}" href="?scope=foryou">{% trans "For you" %}</a>
-      <a class="{% if scope == 'connections' %}active{% endif %}" href="?scope=connections">{% trans "My network" %}</a>
-      <a class="{% if scope == 'all' %}active{% endif %}" href="?scope=all">{% trans "Discover" %}</a>
-    </div>
+    
 
     {% if scope == "foryou" and no_skills %}<div class="card section hint"><b>{% trans "Personalise your feed" %}</b><p class="muted small">{% trans "Add your skills and we will show posts about them first." %}</p><a class="btn btn-outline btn-sm" href="{% url 'accounts:profile' user.slug %}">{% trans "Add skills" %}</a></div>{% endif %}
     {% for post in posts %}{% include "partials/post.html" %}{% empty %}
@@ -68,16 +73,8 @@
   </section>
 
   <aside class="side-right">
-    {% include "feed/_trending.html" %}
-    <div class="card clock-card">
-      <div class="lbl">{% include "partials/icon.html" with name="clock" %} {% trans "Your local time" %}</div>
-      <div class="time" id="clock-time">--:--</div>
-      <div class="date" id="clock-date"></div>
-      <div class="zone">{{ user.timezone }} · <a href="{% url 'accounts:preferences' %}" style="color:#9db4ff">{% trans "Change" %}</a></div>
-    </div>
-    {% hire_home_card %}
-    <div class="card section">
-      <h3>{% trans "People you may know" %}</h3>
+    <div class="card section li-addfeed">
+      <h3>{% trans "Add to your feed" %}</h3>
       {% for p in suggested %}
       <div class="person compact">
         <a href="{{ p.get_absolute_url }}">{% include "partials/avatar.html" with u=p size="md" %}</a>
@@ -89,6 +86,14 @@
       </div>
       {% empty %}<p class="muted small">{% trans "No suggestions right now." %}</p>{% endfor %}
     </div>
-  </aside>
+    {% include "feed/_trending.html" %}
+    <div class="card clock-card">
+      <div class="lbl">{% include "partials/icon.html" with name="clock" %} {% trans "Your local time" %}</div>
+      <div class="time" id="clock-time">--:--</div>
+      <div class="date" id="clock-date"></div>
+      <div class="zone">{{ user.timezone }} · <a href="{% url 'accounts:preferences' %}" style="color:#9db4ff">{% trans "Change" %}</a></div>
+    </div>
+    {% hire_home_card %}
+    </aside>
 </div>
 {% endblock %}

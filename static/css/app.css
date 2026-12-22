@@ -1504,3 +1504,80 @@ html[data-theme=dark] .art-toc a{color:#c5cde0}
 html body.auth-body,html[data-theme=dark] body.auth-body{background:#060b1e!important;background-image:none!important;color:#e8ecff!important}
 body.auth-body .auth-main{background:transparent!important}
 body.auth-body .theme-toggle,body.auth-body .bottom-nav,body.auth-body .tabbar{display:none!important}
+
+/* ===== Phase 22: LinkedIn-style home layout (light theme) ===== */
+html:not([data-theme=dark]) body{background:#f4f2ee!important}
+html:not([data-theme=dark]) .card{border:1px solid #e0dfdc!important;border-radius:8px!important;box-shadow:none!important;background:#fff}
+html:not([data-theme=dark]) .topbar{background:#fff!important;backdrop-filter:none!important;border-bottom:1px solid #e0dfdc!important;box-shadow:none!important}
+html:not([data-theme=dark]) .topbar::after{display:none!important}
+html:not([data-theme=dark]) .topbar-inner{max-width:1128px;padding:4px 16px}
+html:not([data-theme=dark]) .topbar .searchbox input{background:#edf3f8!important;border:1px solid transparent!important;border-radius:4px!important;color:#191919}
+html:not([data-theme=dark]) .topbar .searchbox input:focus{background:#fff!important;border-color:#191919!important;box-shadow:none!important}
+html:not([data-theme=dark]) .topnav>a,html:not([data-theme=dark]) .topnav summary{color:#666!important;border-radius:0!important;padding:6px 14px;transform:none!important}
+html:not([data-theme=dark]) .topnav>a:hover,html:not([data-theme=dark]) .topnav summary:hover{background:transparent!important;color:#191919!important;transform:none!important}
+html:not([data-theme=dark]) .topnav>a.active{color:#191919!important}
+html:not([data-theme=dark]) .topnav>a.active::after{inset-inline:0!important;bottom:-5px!important;height:2px!important;border-radius:0!important;background:#191919!important}
+@media(min-width:1001px){
+  html:not([data-theme=dark]) .feed-layout{grid-template-columns:225px minmax(0,555px) 300px!important;justify-content:center;gap:24px!important}
+}
+html:not([data-theme=dark]) .main,html:not([data-theme=dark]) main{max-width:1128px}
+
+/* left column */
+.li-profile{padding:0!important;overflow:hidden;text-align:start}
+.li-profile .banner{height:56px!important;border-radius:0!important}
+.li-pbody{padding:0 12px 14px}
+.li-av{display:block;margin-top:-34px;width:max-content}
+.li-av .avatar{border:2px solid #fff;box-shadow:none}
+.li-name{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-weight:700;font-size:1.02rem;color:var(--ink,#191919)}
+.li-name:hover{text-decoration:underline}
+.li-ver{display:inline-flex;color:#666}.li-ver .ic{width:1em;height:1em}
+.li-head{font-size:.84rem;color:var(--ink,#191919);line-height:1.35;margin-top:2px}
+.li-loc{font-size:.75rem;color:#666;margin-top:4px}
+.li-org{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:.78rem;color:var(--ink,#191919)}
+.li-org img,.li-org .ic{width:22px;height:22px;border-radius:3px;object-fit:contain;flex:none}
+.li-dash,.li-manage{padding:0!important}
+.li-dash-h{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 6px;color:var(--ink,#191919);font-size:.95rem}
+.li-dash-h .ic{width:1em;height:1em;color:#666}
+.li-stat{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;font-size:.82rem;color:#666;font-weight:600}
+.li-stat b{color:#0a66c2;font-size:1.05rem}
+.li-stat:hover{background:#f3f2ef;text-decoration:none}
+.li-dash{padding-bottom:6px!important}
+.li-manage h4{margin:0;padding:12px 12px 4px;font-size:.95rem}
+.li-link{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:.86rem;font-weight:600;color:var(--ink,#191919)}
+.li-link .ic{width:1.15em;height:1.15em;color:#666;flex:none}
+.li-link .count-pill{margin-inline-start:auto}
+.li-link:hover{background:#f3f2ef;text-decoration:none}
+.li-manage{padding-bottom:6px!important}
+
+/* centre: tabs + composer */
+.li-tabs.tabs{display:flex;padding:0 6px!important;margin-bottom:8px;gap:0}
+.li-tabs.tabs a{flex:0 0 auto;padding:14px 18px;font-weight:600;font-size:.95rem;color:#666;border-bottom:2px solid transparent;border-radius:0}
+.li-tabs.tabs a.active{color:#191919;border-bottom-color:#0a66c2;background:transparent}
+.li-tabs.tabs a:hover{background:#f3f2ef}
+html:not([data-theme=dark]) .composer{padding:12px 14px 6px!important;border-radius:8px!important;background:#fff!important}
+html:not([data-theme=dark]) .composer::before{display:none!important}
+html:not([data-theme=dark]) .composer .rte{border-radius:999px!important;border:1px solid #bdbdbd!important;background:#fff!important}
+html:not([data-theme=dark]) .composer .rte:hover{background:#f3f2ef!important}
+html:not([data-theme=dark]) .composer .rte:focus-within{border-radius:12px!important;background:#fff!important;border-color:#0a66c2!important;box-shadow:none!important}
+.composer:not(:focus-within) .rte-bar,.composer:not(:focus-within) .rte-foot{display:none!important}
+.composer:not(:focus-within) .rte-area{min-height:0!important;padding:13px 18px;font-weight:600;color:#666;max-height:9em}
+.composer .rte-area.is-empty::before{padding:0;font-weight:600}
+.composer .rte-area.is-empty::before{color:#666}
+.composer-bar{justify-content:space-between!important;border-top:0!important;padding-top:4px!important;margin-top:6px!important}
+html:not([data-theme=dark]) .composer-bar .btn-ghost{border-radius:6px!important;color:#666!important;font-weight:600;padding-inline:12px}
+html:not([data-theme=dark]) .composer-bar .btn-ghost:hover{background:#f3f2ef!important}
+html:not([data-theme=dark]) .composer-bar .btn-primary{box-shadow:none!important;border-radius:999px;padding-inline:20px}
+
+/* posts */
+html:not([data-theme=dark]) .post{border-radius:8px!important}
+
+/* right column */
+.li-addfeed h3{font-size:1rem;margin:0 0 6px}
+.li-addfeed h3::before{display:none!important}
+.li-addfeed .person.compact{padding:8px 0}
+html:not([data-theme=dark]) .side-right .card{border-radius:8px!important}
+html:not([data-theme=dark]) .li-addfeed .btn-outline{border-radius:999px;border:1px solid #666;color:#444;font-weight:600;background:#fff}
+html:not([data-theme=dark]) .li-addfeed .btn-outline:hover{background:#f3f2ef;border-color:#191919;box-shadow:inset 0 0 0 1px #191919}
+html[data-theme=dark] .li-stat:hover,html[data-theme=dark] .li-link:hover,html[data-theme=dark] .li-tabs.tabs a:hover{background:rgba(255,255,255,.06)}
+html[data-theme=dark] .li-av .avatar{border-color:#1b1f23}
+html[data-theme=dark] .li-tabs.tabs a.active{color:#fff}

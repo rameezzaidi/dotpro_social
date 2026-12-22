@@ -2392,6 +2392,24 @@ msgstr "علّق على مقالك"
 msgid "Article"
 msgstr "مقال"
 
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+msgid "Profile viewers"
+msgstr "مشاهدو الملف"
+
+msgid "Post impressions"
+msgstr "مرات ظهور المنشور"
+
+msgid "Manage"
+msgstr "إدارة"
+
+msgid "Add to your feed"
+msgstr "أضف إلى خلاصتك"
+
+msgid "Start a post"
+msgstr "ابدأ منشوراً"
+
 msgid "Post analytics"
 msgstr "تحليلات المنشورات"
 

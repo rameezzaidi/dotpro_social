@@ -6,6 +6,9 @@ from django.urls import reverse
 
 # ID documents, selfies and videos are NEVER stored under MEDIA_ROOT (which is web-served).
 def private_storage():
+    if getattr(settings, "S3_ENABLED", False):
+        from storages.backends.s3 import S3Storage
+        return S3Storage(**settings.PRIVATE_S3_OPTIONS)
     return FileSystemStorage(location=str(settings.PRIVATE_MEDIA_ROOT), base_url=None)
 
 DOC_TYPES = [("cnic", "CNIC (national ID)"), ("passport", "Passport"), ("license", "Driving licence")]

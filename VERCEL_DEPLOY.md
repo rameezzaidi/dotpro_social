@@ -1,0 +1,44 @@
+# ProNet ko Vercel par deploy karna
+
+## Zaroori baat (Vercel ki limits)
+- Vercel serverless hai: **disk save nahi hoti** -> uploads (photos, article images, verification files) ke liye S3-compatible bucket zaroori hai (Cloudflare R2 free tier theek hai).
+- Ek request ki body max **4.5 MB** -> bari images/videos/reels upload nahi hongi. Chhoti images theek hain.
+- Background threads aur ffmpeg nahi -> video conversion nahi hogi (mp4/webm seedha chalti hain).
+- Database SQLite nahi chalegi -> Neon Postgres use karein.
+
+## 1) Neon database
+1. neon.tech -> project -> **Connection string** (Pooled connection) copy karein. Format: `postgresql://user:pass@ep-xxx-pooler.region.aws.neon.tech/neondb?sslmode=require`
+
+## 2) Bucket (Cloudflare R2)
+1. Cloudflare -> R2 -> bucket `pronet-files` banayen.
+2. Bucket Settings -> **Public access (r2.dev)** enable karein -> `S3_PUBLIC_URL` woh `https://pub-xxxx.r2.dev` hai.
+3. R2 -> Manage API Tokens -> Object Read & Write token -> Access Key ID / Secret.
+4. `S3_ENDPOINT_URL` = `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`
+   (Verification files `private/` folder me jati hain aur signed link se hi khulti hain.)
+
+## 3) Vercel project
+1. Vercel -> Add New -> Project -> GitHub repo `dotpro_social` import.
+2. Framework Preset: **Other**. Root Directory: repo ka root (jahan `manage.py` hai). Build/Output settings khali chhor dein.
+3. Environment Variables: `.env.vercel.example` ki list ke mutabiq daalein.
+4. Deploy.
+
+## 4) Tables banana (apne PC se, ek baar)
+```
+venv\Scripts\activate
+pip install -r requirements.txt
+set DATABASE_URL=postgresql://...neon...?sslmode=require
+python manage.py migrate
+python manage.py createsuperuser
+```
+Har naye migration ke baad yahi `migrate` dobara chalayen.
+
+## SECRET_KEY banane ka command
+```
+python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"
+```
+
+## Masail
+- 500 error: Vercel -> Deployments -> Logs dekhein. Test ke liye `DEBUG=1` kar ke redeploy.
+- "CSRF verification failed": `CSRF_TRUSTED_ORIGINS` me apna exact https domain daalein.
+- Images nahi dikh rahin: R2 public access aur `S3_PUBLIC_URL` check karein.
+- Daily jobs (`settle_results`, `settle_sessions`): Vercel Cron ya GitHub Actions se chalayen.

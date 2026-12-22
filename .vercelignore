@@ -1,0 +1,10 @@
+db.sqlite3
+media
+private_media
+staticfiles
+venv
+.venv
+__pycache__
+*.pyc
+.env
+.git

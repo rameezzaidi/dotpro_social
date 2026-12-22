@@ -78,6 +78,7 @@ def home(request):
             "no_skills": not request.user.skills.exists(),
             "my_pages": request.user.companies.all()[:3],
             "profile_views_7d": request.user.profile_views.filter(created__gte=timezone.now() - timedelta(days=7)).count(),
+            "post_impressions_7d": PostView.objects.filter(post__author=request.user, created__gte=timezone.now() - timedelta(days=7)).count(),
             "post_form": PostForm(),
             "comment_form": CommentForm(),
             "suggested": suggestions(request.user, 4),

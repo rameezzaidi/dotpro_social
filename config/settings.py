@@ -4,10 +4,20 @@ from urllib.parse import urlparse, unquote
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-insecure-change-me-in-production")
-DEBUG = os.environ.get("DEBUG", "1") == "1"
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "*").split(",") if h.strip()]
+# Local: DEBUG default 1. Vercel: DEBUG default 0 (set DEBUG=1 there only to see errors while testing).
+DEBUG = os.environ.get("DEBUG", "0" if ON_VERCEL else "1") == "1"
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", ".vercel.app" if ON_VERCEL else "*").split(",") if h.strip()]
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
+if ON_VERCEL:
+    # Vercel's own deployment URLs are trusted automatically (custom domains go in CSRF_TRUSTED_ORIGINS).
+    for _k in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        _h = os.environ.get(_k)
+        if _h and "https://" + _h not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append("https://" + _h)
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -40,6 +50,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -50,6 +61,11 @@ MIDDLEWARE = [
     "moderation.middleware.ModerationMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+try:  # WhiteNoise serves static files on Vercel; optional locally (pip install -r requirements.txt)
+    import whitenoise  # noqa: F401
+except ImportError:
+    MIDDLEWARE.remove("whitenoise.middleware.WhiteNoiseMiddleware")
 
 ROOT_URLCONF = "config.urls"
 
@@ -134,6 +150,47 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 # Private (never web-served) storage for identity verification files
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
+if ON_VERCEL:
+    # Vercel's disk is read-only except /tmp (and /tmp is wiped). Real uploads need S3_* below.
+    MEDIA_ROOT = Path("/tmp/media")
+    PRIVATE_MEDIA_ROOT = Path("/tmp/private_media")
+
+# WhiteNoise: static files straight from the app (no collectstatic step needed on Vercel).
+WHITENOISE_USE_FINDERS = True
+WHITENOISE_AUTOREFRESH = DEBUG
+
+# ---- S3-compatible file storage (Cloudflare R2, Supabase Storage, AWS S3, Backblaze B2...) ----
+# Needed on Vercel so avatars, post images, article images and verification files survive.
+S3_BUCKET = os.environ.get("S3_BUCKET", "")
+S3_ENABLED = bool(S3_BUCKET and os.environ.get("S3_ACCESS_KEY_ID") and os.environ.get("S3_SECRET_ACCESS_KEY"))
+S3_PUBLIC_URL = os.environ.get("S3_PUBLIC_URL", "").rstrip("/")   # public base URL of the bucket (r2.dev / custom domain)
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage" if "whitenoise.middleware.WhiteNoiseMiddleware" in MIDDLEWARE
+                    else "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+if S3_ENABLED:
+    _s3 = {
+        "bucket_name": S3_BUCKET,
+        "access_key": os.environ["S3_ACCESS_KEY_ID"],
+        "secret_key": os.environ["S3_SECRET_ACCESS_KEY"],
+        "endpoint_url": os.environ.get("S3_ENDPOINT_URL") or None,
+        "region_name": os.environ.get("S3_REGION", "auto"),
+        "signature_version": "s3v4",
+        "addressing_style": os.environ.get("S3_ADDRESSING_STYLE", "path"),   # Neon/R2/MinIO: path; AWS: virtual
+        "file_overwrite": False,
+        "querystring_auth": False,
+        "default_acl": None,
+    }
+    _pub = {**_s3, "location": "media"}
+    if S3_PUBLIC_URL:
+        _pub["custom_domain"] = S3_PUBLIC_URL.split("://", 1)[-1]   # public files are linked via the bucket's public URL
+        MEDIA_URL = S3_PUBLIC_URL + "/media/"
+    STORAGES["default"] = {"BACKEND": "storages.backends.s3.S3Storage", "OPTIONS": _pub}
+    # Private bucket prefix for identity files: signed, never public.
+    # Use a separate PRIVATE bucket (S3_PRIVATE_BUCKET); the public bucket must never hold ID documents.
+    PRIVATE_S3_OPTIONS = {**_s3, "bucket_name": os.environ.get("S3_PRIVATE_BUCKET") or S3_BUCKET,
+                          "location": "private", "querystring_auth": True}
 VERIFICATION_PURGE_FILES = os.environ.get("VERIFICATION_PURGE_FILES", "1") == "1"
 VERIFICATION_ID_PEPPER = os.environ.get("VERIFICATION_ID_PEPPER", SECRET_KEY)
 DATA_UPLOAD_MAX_MEMORY_SIZE = 40 * 1024 * 1024
@@ -192,5 +249,5 @@ MAX_POST_FILES = 8
 MAX_VIDEO_MB = 200
 MAX_REEL_MB = 100
 MAX_REEL_SECONDS = 90
-VIDEO_PROCESS_ASYNC = True   # convert/poster in a background thread (needs ffmpeg on the server)
+VIDEO_PROCESS_ASYNC = not ON_VERCEL   # convert/poster in a background thread (needs ffmpeg on the server)
 MAX_DOC_MB = 25

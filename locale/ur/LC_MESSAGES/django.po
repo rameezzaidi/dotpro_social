@@ -2419,6 +2419,24 @@ msgstr "نے آپ کے مضمون پر تبصرہ کیا"
 msgid "Article"
 msgstr "مضمون"
 
+msgid "Dashboard"
+msgstr "ڈیش بورڈ"
+
+msgid "Profile viewers"
+msgstr "پروفائل دیکھنے والے"
+
+msgid "Post impressions"
+msgstr "پوسٹ امپریشنز"
+
+msgid "Manage"
+msgstr "منظم کریں"
+
+msgid "Add to your feed"
+msgstr "اپنی فیڈ میں شامل کریں"
+
+msgid "Start a post"
+msgstr "پوسٹ شروع کریں"
+
 msgid "Post analytics"
 msgstr "پوسٹ اینالیٹکس"
 
