@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Go live or schedule" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card section live-form">
+  <h1>{% trans "Go live or schedule" %}</h1>
+  <p class="muted small">{% trans "Pick audio or video. Leave the time empty to start right now, or choose a time and everyone you invite gets a notification." %}</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for f in form %}
+    <div class="field{% if f.errors %} has-error{% endif %}">
+      <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+      {{ f }}
+      {% if f.help_text %}<div class="muted xs">{{ f.help_text }}</div>{% endif %}
+      {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Continue" %}</button><a class="btn btn-ghost" href="{% url 'live:home' %}">{% trans "Cancel" %}</a></div>
+  </form>
+</div>
+{% endblock %}

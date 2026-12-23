@@ -2506,6 +2506,165 @@ msgstr "सिर्फ़ कनेक्शन को दिखती है"
 msgid "Visible only in selected countries"
 msgstr "सिर्फ़ चुने हुए देशों में दिखती है"
 
+msgid "Live"
+msgstr "लाइव"
+
+msgid "Live now"
+msgstr "अभी लाइव"
+
+msgid "LIVE"
+msgstr "लाइव"
+
+msgid "Audio"
+msgstr "ऑडियो"
+
+msgid "Audio only"
+msgstr "सिर्फ़ ऑडियो"
+
+msgid "Go live or schedule"
+msgstr "लाइव जाएं या शेड्यूल करें"
+
+msgid ""
+"Go live with audio or video, or schedule a session so your group and "
+"connections can join."
+msgstr ""
+"ऑडियो या वीडियो के साथ लाइव जाएं, या सेशन शेड्यूल करें ताकि आपका ग्रुप और "
+"कनेक्शन जुड़ सकें।"
+
+msgid "Nobody is live right now."
+msgstr "अभी कोई लाइव नहीं है।"
+
+msgid "My sessions"
+msgstr "मेरे सेशन"
+
+msgid "Upcoming"
+msgstr "आने वाले"
+
+msgid "No sessions are scheduled yet."
+msgstr "अभी कोई सेशन शेड्यूल नहीं है।"
+
+msgid "Recently ended"
+msgstr "हाल ही में समाप्त"
+
+msgid ""
+"Pick audio or video. Leave the time empty to start right now, or choose a "
+"time and everyone you invite gets a notification."
+msgstr ""
+"ऑडियो या वीडियो चुनें। अभी शुरू करने के लिए समय खाली छोड़ें, या समय चुनें तो"
+" आमंत्रित सभी को नोटिफिकेशन मिलेगा।"
+
+msgid "Starts in"
+msgstr "शुरू होने में"
+
+msgid "Go live now"
+msgstr "अभी लाइव जाएं"
+
+msgid "Cancel session"
+msgstr "सेशन रद्द करें"
+
+msgid "Cancel this live session?"
+msgstr "क्या यह लाइव सेशन रद्द करें?"
+
+msgid "Reminder on"
+msgstr "रिमाइंडर चालू"
+
+msgid "Remind me"
+msgstr "मुझे याद दिलाएं"
+
+msgid "Join here"
+msgstr "यहीं जुड़ें"
+
+msgid "Open in a new window"
+msgstr "नई विंडो में खोलें"
+
+msgid "End live"
+msgstr "लाइव समाप्त करें"
+
+msgid "End this live session for everyone?"
+msgstr "क्या यह लाइव सेशन सबके लिए समाप्त करें?"
+
+msgid ""
+"Allow your camera and microphone when the browser asks. If the embedded room"
+" closes after a few minutes, use Open in a new window."
+msgstr ""
+"ब्राउज़र पूछे तो कैमरा और माइक की अनुमति दें। अगर यहाँ का रूम कुछ मिनट बाद "
+"बंद हो जाए तो नई विंडो में खोलें।"
+
+msgid "This live session has ended."
+msgstr "यह लाइव सेशन समाप्त हो चुका है।"
+
+msgid "This live session was cancelled."
+msgstr "यह लाइव सेशन रद्द कर दिया गया था।"
+
+msgid "All live sessions"
+msgstr "सभी लाइव सेशन"
+
+msgid "Group members only"
+msgstr "सिर्फ़ ग्रुप सदस्य"
+
+msgid "Live sessions"
+msgstr "लाइव सेशन"
+
+msgid "No live sessions yet. Group admins can schedule one."
+msgstr "अभी कोई लाइव सेशन नहीं। ग्रुप एडमिन शेड्यूल कर सकते हैं।"
+
+msgid "Scheduled"
+msgstr "शेड्यूल्ड"
+
+msgid "Ended"
+msgstr "समाप्त"
+
+msgid "Type"
+msgstr "प्रकार"
+
+msgid "Who can join"
+msgstr "कौन जुड़ सकता है"
+
+msgid "Anyone on ProNet"
+msgstr "ProNet पर कोई भी"
+
+msgid "My connections"
+msgstr "मेरे कनेक्शन"
+
+msgid "What is this live about?"
+msgstr "यह लाइव किस बारे में है?"
+
+msgid "Share with a group (optional)"
+msgstr "ग्रुप के साथ शेयर करें (वैकल्पिक)"
+
+msgid "No group"
+msgstr "कोई ग्रुप नहीं"
+
+msgid "Schedule for (leave empty to go live now)"
+msgstr "शेड्यूल का समय (अभी लाइव के लिए खाली छोड़ें)"
+
+msgid "A group session is only for the members of that group."
+msgstr "ग्रुप सेशन सिर्फ़ उसी ग्रुप के सदस्यों के लिए होता है।"
+
+msgid "Choose a time in the future."
+msgstr "भविष्य का समय चुनें।"
+
+msgid "Your live session is scheduled."
+msgstr "आपका लाइव सेशन शेड्यूल हो गया है।"
+
+msgid "You are live. Share the link or wait for people to join."
+msgstr "आप लाइव हैं। लिंक शेयर करें या लोगों के जुड़ने का इंतज़ार करें।"
+
+msgid "The live session has ended."
+msgstr "लाइव सेशन समाप्त हो गया है।"
+
+msgid "The live session was cancelled."
+msgstr "लाइव सेशन रद्द कर दिया गया।"
+
+msgid "scheduled a live session"
+msgstr "ने लाइव सेशन शेड्यूल किया"
+
+msgid "is live now"
+msgstr "अभी लाइव हैं"
+
+msgid "cancelled a live session"
+msgstr "ने लाइव सेशन रद्द किया"
+
 msgid "Post analytics"
 msgstr "पोस्ट एनालिटिक्स"
 

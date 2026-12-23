@@ -2506,6 +2506,165 @@ msgstr "صرف کنکشنز کو نظر آتی ہے"
 msgid "Visible only in selected countries"
 msgstr "صرف منتخب ممالک میں نظر آتی ہے"
 
+msgid "Live"
+msgstr "لائیو"
+
+msgid "Live now"
+msgstr "ابھی لائیو"
+
+msgid "LIVE"
+msgstr "لائیو"
+
+msgid "Audio"
+msgstr "آڈیو"
+
+msgid "Audio only"
+msgstr "صرف آڈیو"
+
+msgid "Go live or schedule"
+msgstr "لائیو جائیں یا شیڈول کریں"
+
+msgid ""
+"Go live with audio or video, or schedule a session so your group and "
+"connections can join."
+msgstr ""
+"آڈیو یا ویڈیو کے ساتھ لائیو جائیں، یا سیشن شیڈول کریں تاکہ آپ کا گروپ اور "
+"کنکشنز شامل ہو سکیں۔"
+
+msgid "Nobody is live right now."
+msgstr "ابھی کوئی لائیو نہیں ہے۔"
+
+msgid "My sessions"
+msgstr "میرے سیشنز"
+
+msgid "Upcoming"
+msgstr "آنے والے"
+
+msgid "No sessions are scheduled yet."
+msgstr "ابھی کوئی سیشن شیڈول نہیں ہے۔"
+
+msgid "Recently ended"
+msgstr "حال ہی میں ختم ہوئے"
+
+msgid ""
+"Pick audio or video. Leave the time empty to start right now, or choose a "
+"time and everyone you invite gets a notification."
+msgstr ""
+"آڈیو یا ویڈیو چنیں۔ ابھی شروع کرنے کے لیے وقت خالی چھوڑیں، یا وقت چنیں تو "
+"مدعو سب لوگوں کو نوٹیفکیشن ملے گا۔"
+
+msgid "Starts in"
+msgstr "شروع ہونے میں"
+
+msgid "Go live now"
+msgstr "ابھی لائیو جائیں"
+
+msgid "Cancel session"
+msgstr "سیشن منسوخ کریں"
+
+msgid "Cancel this live session?"
+msgstr "کیا یہ لائیو سیشن منسوخ کریں؟"
+
+msgid "Reminder on"
+msgstr "یاد دہانی آن"
+
+msgid "Remind me"
+msgstr "مجھے یاد دلائیں"
+
+msgid "Join here"
+msgstr "یہیں شامل ہوں"
+
+msgid "Open in a new window"
+msgstr "نئی ونڈو میں کھولیں"
+
+msgid "End live"
+msgstr "لائیو ختم کریں"
+
+msgid "End this live session for everyone?"
+msgstr "کیا یہ لائیو سیشن سب کے لیے ختم کریں؟"
+
+msgid ""
+"Allow your camera and microphone when the browser asks. If the embedded room"
+" closes after a few minutes, use Open in a new window."
+msgstr ""
+"جب براؤزر پوچھے تو کیمرہ اور مائیکروفون کی اجازت دیں۔ اگر یہاں کا روم چند "
+"منٹ بعد بند ہو جائے تو نئی ونڈو میں کھولیں۔"
+
+msgid "This live session has ended."
+msgstr "یہ لائیو سیشن ختم ہو چکا ہے۔"
+
+msgid "This live session was cancelled."
+msgstr "یہ لائیو سیشن منسوخ ہو گیا تھا۔"
+
+msgid "All live sessions"
+msgstr "تمام لائیو سیشنز"
+
+msgid "Group members only"
+msgstr "صرف گروپ ممبرز"
+
+msgid "Live sessions"
+msgstr "لائیو سیشنز"
+
+msgid "No live sessions yet. Group admins can schedule one."
+msgstr "ابھی کوئی لائیو سیشن نہیں۔ گروپ ایڈمنز شیڈول کر سکتے ہیں۔"
+
+msgid "Scheduled"
+msgstr "شیڈول شدہ"
+
+msgid "Ended"
+msgstr "ختم"
+
+msgid "Type"
+msgstr "قسم"
+
+msgid "Who can join"
+msgstr "کون شامل ہو سکتا ہے"
+
+msgid "Anyone on ProNet"
+msgstr "ProNet پر کوئی بھی"
+
+msgid "My connections"
+msgstr "میرے کنکشنز"
+
+msgid "What is this live about?"
+msgstr "یہ لائیو کس بارے میں ہے؟"
+
+msgid "Share with a group (optional)"
+msgstr "گروپ کے ساتھ شیئر کریں (اختیاری)"
+
+msgid "No group"
+msgstr "کوئی گروپ نہیں"
+
+msgid "Schedule for (leave empty to go live now)"
+msgstr "شیڈول کا وقت (ابھی لائیو کے لیے خالی چھوڑیں)"
+
+msgid "A group session is only for the members of that group."
+msgstr "گروپ سیشن صرف اسی گروپ کے ممبرز کے لیے ہوتا ہے۔"
+
+msgid "Choose a time in the future."
+msgstr "مستقبل کا وقت منتخب کریں۔"
+
+msgid "Your live session is scheduled."
+msgstr "آپ کا لائیو سیشن شیڈول ہو گیا ہے۔"
+
+msgid "You are live. Share the link or wait for people to join."
+msgstr "آپ لائیو ہیں۔ لنک شیئر کریں یا لوگوں کے شامل ہونے کا انتظار کریں۔"
+
+msgid "The live session has ended."
+msgstr "لائیو سیشن ختم ہو گیا ہے۔"
+
+msgid "The live session was cancelled."
+msgstr "لائیو سیشن منسوخ کر دیا گیا۔"
+
+msgid "scheduled a live session"
+msgstr "نے لائیو سیشن شیڈول کیا"
+
+msgid "is live now"
+msgstr "ابھی لائیو ہیں"
+
+msgid "cancelled a live session"
+msgstr "نے لائیو سیشن منسوخ کیا"
+
 msgid "Post analytics"
 msgstr "پوسٹ اینالیٹکس"
 

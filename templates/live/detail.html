@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ s.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card section live-detail">
+  <div class="lc-top">
+    <span class="lc-kind">{% if s.is_audio %}🎙 {% trans "Audio only" %}{% else %}🎥 {% trans "Video" %}{% endif %}</span>
+    {% if s.status == "live" %}<span class="live-dot">{% trans "LIVE" %}</span>{% else %}<span class="muted small">{{ s.get_status_display }}</span>{% endif %}
+  </div>
+  <h1>{{ s.title }}</h1>
+  <div class="lc-host"><a href="{{ s.host.get_absolute_url }}">{% include "partials/avatar.html" with u=s.host size="md" %}</a>
+    <div><b>{{ s.host.full_name }}</b>{% if s.group %} · <a href="{{ s.group.get_absolute_url }}">{{ s.group.name }}</a>{% endif %}
+    <div class="muted xs">{{ s.scheduled_at|date:"DATETIME_FORMAT" }}{% if not s.group %} · {{ s.get_audience_display }}{% else %} · {% trans "Group members only" %}{% endif %}</div></div></div>
+  {% if s.description %}<p>{{ s.description|linebreaksbr }}</p>{% endif %}
+
+  {% if s.status == "scheduled" %}
+    <div class="live-count"><div class="muted small">{% trans "Starts in" %}</div><div class="big" data-live-ts="{{ s.scheduled_at|date:'c' }}" data-live-big="1">…</div></div>
+    <div class="live-actions">
+      {% if is_host %}
+        <form method="post" action="{% url 'live:start' s.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% trans "Go live now" %}</button></form>
+        <form method="post" action="{% url 'live:cancel' s.pk %}" data-confirm="{% trans 'Cancel this live session?' %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "Cancel session" %}</button></form>
+      {% else %}
+        <form method="post" action="{% url 'live:rsvp' s.pk %}">{% csrf_token %}<button class="btn {% if rsvped %}btn-outline{% else %}btn-primary{% endif %}" type="submit">{% if rsvped %}✓ {% trans "Reminder on" %}{% else %}🔔 {% trans "Remind me" %}{% endif %}</button></form>
+      {% endif %}
+      <span class="muted small">{% blocktrans count n=rsvp_count %}{{ n }} person is interested{% plural %}{{ n }} people are interested{% endblocktrans %}</span>
+    </div>
+  {% elif s.status == "live" %}
+    <div class="live-actions">
+      <button class="btn btn-primary" type="button" data-live-embed="{{ embed_url }}">{% trans "Join here" %}</button>
+      <a class="btn btn-outline" href="{{ open_url }}" target="_blank" rel="noopener">{% trans "Open in a new window" %}</a>
+      {% if is_host %}<form method="post" action="{% url 'live:end' s.pk %}" data-confirm="{% trans 'End this live session for everyone?' %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "End live" %}</button></form>{% endif %}
+    </div>
+    <div id="live-frame" class="live-frame" hidden></div>
+    <p class="muted xs">{% trans "Allow your camera and microphone when the browser asks. If the embedded room closes after a few minutes, use Open in a new window." %}</p>
+  {% elif s.status == "ended" %}
+    <p class="muted">{% trans "This live session has ended." %}</p>
+  {% else %}
+    <p class="muted">{% trans "This live session was cancelled." %}</p>
+  {% endif %}
+  <p><a class="btn btn-ghost btn-sm" href="{% url 'live:home' %}">← {% trans "All live sessions" %}</a></p>
+</div>
+{% endblock %}

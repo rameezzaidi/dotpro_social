@@ -246,3 +246,6 @@ Run `python manage.py migrate`.
 - **Reading list** (`/articles/saved/`): save articles and posts for later (bookmark icon on every post).
 - Safety: article HTML is sanitized on the server (images only from our own upload folder, checked by type, size and magic bytes); drafts are private; blocked/suspended authors are hidden.
 - Migrations: `articles 0001`, `notifications 0015`.
+
+## Live audio / video (Phase 24)
+Go live now or schedule a session at `/live/`. A session can be audio only or video, open to everyone, to the host's connections, or to the members of a group (group admins only; the group page shows a Live strip). People get notifications when a session is scheduled and when it goes live, and can tap "Remind me". Rooms run on Jitsi Meet. Set `JITSI_DOMAIN` (default `meet.jit.si`) to your own Jitsi server or an 8x8 JaaS domain for production: the public meet.jit.si limits embedded rooms to about 5 minutes and asks the first person who opens a room to sign in. Room names are random and are shown only to people who are allowed to join.

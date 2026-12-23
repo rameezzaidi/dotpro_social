@@ -203,6 +203,7 @@ def group_detail(request, slug):
         "count": g.members.filter(status="active").count(), "pending_me": bool(me and me.status == "pending"),
     }
     if can_see:
+        ctx["live_sessions"] = list(g.live_sessions.filter(status__in=["live", "scheduled"]).select_related("host").order_by("status", "scheduled_at")[:5]) if member else []
         posts = attach_extras(list(feed_queryset().filter(group=g)[:20]), request.user)
         record_impressions(posts, request.user)
         ctx.update({

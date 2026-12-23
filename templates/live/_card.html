@@ -1,0 +1,10 @@
+{% load i18n %}
+<a class="card live-card{% if s.status == 'live' %} is-live{% endif %}" href="{{ s.get_absolute_url }}">
+  <div class="lc-top">
+    <span class="lc-kind">{% if s.is_audio %}🎙 {% trans "Audio" %}{% else %}🎥 {% trans "Video" %}{% endif %}</span>
+    {% if s.status == "live" %}<span class="live-dot">{% trans "LIVE" %}</span>{% elif s.status == "scheduled" %}<span class="lc-when" data-live-ts="{{ s.scheduled_at|date:'c' }}">{{ s.scheduled_at|date:"DATETIME_FORMAT" }}</span>{% else %}<span class="muted xs">{{ s.get_status_display }}</span>{% endif %}
+  </div>
+  <h3>{{ s.title }}</h3>
+  <div class="lc-host">{% include "partials/avatar.html" with u=s.host size="sm" %}<span class="small">{{ s.host.full_name }}{% if s.group %} · <b>{{ s.group.name }}</b>{% endif %}</span></div>
+  {% if s.status == "scheduled" %}<div class="muted xs">{{ s.scheduled_at|date:"DATETIME_FORMAT" }}</div>{% endif %}
+</a>

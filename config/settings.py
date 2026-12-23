@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "mentor",
     "blue",
     "articles",
+    "live",
     "core",
 ]
 
@@ -142,6 +143,9 @@ LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = os.environ.get("TIME_ZONE", "Asia/Karachi")
 USE_I18N = True
 USE_TZ = True
+
+# Live audio/video rooms use Jitsi. The public meet.jit.si limits embeds, so a JaaS or self-hosted domain is better in production.
+JITSI_DOMAIN = os.environ.get("JITSI_DOMAIN", "meet.jit.si")
 
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]

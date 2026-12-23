@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Live" %}{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<div class="art-head">
+  <div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="expand" %}</span><div><h1>{% trans "Live" %}</h1><p class="muted small">{% trans "Go live with audio or video, or schedule a session so your group and connections can join." %}</p></div></div>
+  <div class="art-head-actions"><a class="btn btn-primary btn-sm" href="{% url 'live:new' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Go live or schedule" %}</a></div>
+</div>
+
+<h2 class="section-title">{% trans "Live now" %}</h2>
+<div class="live-grid">{% for s in live_now %}{% include "live/_card.html" %}{% empty %}<div class="card section center" style="grid-column:1/-1"><p class="muted">{% trans "Nobody is live right now." %}</p></div>{% endfor %}</div>
+
+{% if mine %}<h2 class="section-title">{% trans "My sessions" %}</h2>
+<div class="live-grid">{% for s in mine %}{% include "live/_card.html" %}{% endfor %}</div>{% endif %}
+
+<h2 class="section-title">{% trans "Upcoming" %}</h2>
+<div class="live-grid">{% for s in upcoming %}{% include "live/_card.html" %}{% empty %}<div class="card section center" style="grid-column:1/-1"><p class="muted">{% trans "No sessions are scheduled yet." %}</p></div>{% endfor %}</div>
+
+{% if past %}<h2 class="section-title">{% trans "Recently ended" %}</h2>
+<div class="live-grid">{% for s in past %}{% include "live/_card.html" %}{% endfor %}</div>{% endif %}
+{% endblock %}

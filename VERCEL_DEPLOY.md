@@ -42,3 +42,10 @@ python -c "from django.core.management.utils import get_random_secret_key as g; 
 - "CSRF verification failed": `CSRF_TRUSTED_ORIGINS` me apna exact https domain daalein.
 - Images nahi dikh rahin: R2 public access aur `S3_PUBLIC_URL` check karein.
 - Daily jobs (`settle_results`, `settle_sessions`): Vercel Cron ya GitHub Actions se chalayen.
+
+## Live sessions (optional variable)
+| Name | Value |
+|---|---|
+| `JITSI_DOMAIN` | Optional. Your Jitsi server (for example `meet.yourdomain.com`). If you leave it out, `meet.jit.si` is used, which limits embedded rooms to about 5 minutes. |
+
+Run `NEON_UPDATE_live.sql` once in the Neon SQL Editor before the live pages are used.

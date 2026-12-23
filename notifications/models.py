@@ -75,6 +75,9 @@ class Notification(models.Model):
         ("result_released", _("The hire stayed. Success fee paid")),
         ("result_refunded", _("The success fee was refunded")),
         ("article_comment", _("commented on your article")),
+        ("live_scheduled", _("scheduled a live session")),
+        ("live_started", _("is live now")),
+        ("live_cancelled", _("cancelled a live session")),
         ("colleague_past", _("also added your company to their experience")),
     ]
 

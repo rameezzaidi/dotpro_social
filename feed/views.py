@@ -45,6 +45,12 @@ def story_users(user, limit=12):
     return out
 
 
+def _live_now(user):
+    from live.services import visible
+
+    return list(visible(user).filter(status="live").order_by("-started_at")[:3])
+
+
 @login_required
 def home(request):
     scope = request.GET.get("scope", "foryou")
@@ -76,6 +82,7 @@ def home(request):
             "posts": posts,
             "scope": scope,
             "no_skills": not request.user.skills.exists(),
+            "live_now": _live_now(request.user),
             "my_pages": request.user.companies.all()[:3],
             "profile_views_7d": request.user.profile_views.filter(created__gte=timezone.now() - timedelta(days=7)).count(),
             "post_impressions_7d": PostView.objects.filter(post__author=request.user, created__gte=timezone.now() - timedelta(days=7)).count(),

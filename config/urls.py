@@ -25,6 +25,7 @@ urlpatterns = [
     path("mentors/", include("mentor.urls")),
     path("work/", include("blue.urls")),
     path("articles/", include("articles.urls")),
+    path("live/", include("live.urls")),
 ]
 
 if settings.DEBUG:

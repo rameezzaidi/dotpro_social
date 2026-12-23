@@ -412,3 +412,28 @@
     document.querySelectorAll("details.drop[open], details.auth-lang[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
   });
 })();
+
+// Live sessions: countdown labels and the "Join here" embed (bound once, works after AJAX navigation)
+(function () {
+  if (window.__liveInit) return; window.__liveInit = true;
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function tick() {
+    document.querySelectorAll("[data-live-ts]").forEach(function (el) {
+      var t = Date.parse(el.getAttribute("data-live-ts")); if (isNaN(t)) return;
+      var d = Math.floor((t - Date.now()) / 1000);
+      var big = el.hasAttribute("data-live-big");
+      if (d <= 0) { if (big) el.textContent = "00:00:00"; return; }
+      var days = Math.floor(d / 86400), h = Math.floor((d % 86400) / 3600), m = Math.floor((d % 3600) / 60), sec = d % 60;
+      if (big) el.textContent = (days ? days + "d " : "") + pad(h) + ":" + pad(m) + ":" + pad(sec);
+    });
+  }
+  setInterval(tick, 1000); tick();
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-live-embed]"); if (!b) return;
+    var box = document.getElementById("live-frame"); if (!box) return;
+    box.innerHTML = ""; var f = document.createElement("iframe");
+    f.src = b.getAttribute("data-live-embed"); f.allow = "camera; microphone; display-capture; autoplay; fullscreen; clipboard-write";
+    f.setAttribute("allowfullscreen", ""); box.appendChild(f); box.hidden = false; b.hidden = true;
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+})();

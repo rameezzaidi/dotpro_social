@@ -2479,6 +2479,165 @@ msgstr "مرئي للاتصالات فقط"
 msgid "Visible only in selected countries"
 msgstr "مرئي فقط في دول محددة"
 
+msgid "Live"
+msgstr "بث مباشر"
+
+msgid "Live now"
+msgstr "مباشر الآن"
+
+msgid "LIVE"
+msgstr "مباشر"
+
+msgid "Audio"
+msgstr "صوت"
+
+msgid "Audio only"
+msgstr "صوت فقط"
+
+msgid "Go live or schedule"
+msgstr "ابدأ البث أو جدوِله"
+
+msgid ""
+"Go live with audio or video, or schedule a session so your group and "
+"connections can join."
+msgstr ""
+"ابدأ بثًا صوتيًا أو مرئيًا، أو جدوِل جلسة ليتمكن مجتمعك واتصالاتك من "
+"الانضمام."
+
+msgid "Nobody is live right now."
+msgstr "لا أحد مباشر الآن."
+
+msgid "My sessions"
+msgstr "جلساتي"
+
+msgid "Upcoming"
+msgstr "القادمة"
+
+msgid "No sessions are scheduled yet."
+msgstr "لا توجد جلسات مجدولة بعد."
+
+msgid "Recently ended"
+msgstr "انتهت مؤخرًا"
+
+msgid ""
+"Pick audio or video. Leave the time empty to start right now, or choose a "
+"time and everyone you invite gets a notification."
+msgstr ""
+"اختر صوتًا أو فيديو. اترك الوقت فارغًا للبدء الآن، أو اختر وقتًا ليصل إشعار "
+"لكل من تدعوه."
+
+msgid "Starts in"
+msgstr "يبدأ خلال"
+
+msgid "Go live now"
+msgstr "ابدأ البث الآن"
+
+msgid "Cancel session"
+msgstr "إلغاء الجلسة"
+
+msgid "Cancel this live session?"
+msgstr "هل تريد إلغاء هذه الجلسة؟"
+
+msgid "Reminder on"
+msgstr "التذكير مفعّل"
+
+msgid "Remind me"
+msgstr "ذكّرني"
+
+msgid "Join here"
+msgstr "انضم هنا"
+
+msgid "Open in a new window"
+msgstr "افتح في نافذة جديدة"
+
+msgid "End live"
+msgstr "إنهاء البث"
+
+msgid "End this live session for everyone?"
+msgstr "هل تريد إنهاء هذه الجلسة للجميع؟"
+
+msgid ""
+"Allow your camera and microphone when the browser asks. If the embedded room"
+" closes after a few minutes, use Open in a new window."
+msgstr ""
+"اسمح بالكاميرا والميكروفون عندما يطلب المتصفح. إذا أُغلقت الغرفة المضمّنة "
+"بعد دقائق فاستخدم الفتح في نافذة جديدة."
+
+msgid "This live session has ended."
+msgstr "انتهت هذه الجلسة المباشرة."
+
+msgid "This live session was cancelled."
+msgstr "تم إلغاء هذه الجلسة المباشرة."
+
+msgid "All live sessions"
+msgstr "كل الجلسات المباشرة"
+
+msgid "Group members only"
+msgstr "أعضاء المجموعة فقط"
+
+msgid "Live sessions"
+msgstr "الجلسات المباشرة"
+
+msgid "No live sessions yet. Group admins can schedule one."
+msgstr "لا توجد جلسات مباشرة بعد. يمكن لمشرفي المجموعة جدولة واحدة."
+
+msgid "Scheduled"
+msgstr "مجدولة"
+
+msgid "Ended"
+msgstr "انتهت"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Who can join"
+msgstr "من يمكنه الانضمام"
+
+msgid "Anyone on ProNet"
+msgstr "أي شخص على ProNet"
+
+msgid "My connections"
+msgstr "اتصالاتي"
+
+msgid "What is this live about?"
+msgstr "ما موضوع هذا البث؟"
+
+msgid "Share with a group (optional)"
+msgstr "شارك مع مجموعة (اختياري)"
+
+msgid "No group"
+msgstr "بدون مجموعة"
+
+msgid "Schedule for (leave empty to go live now)"
+msgstr "موعد الجلسة (اتركه فارغًا للبدء الآن)"
+
+msgid "A group session is only for the members of that group."
+msgstr "جلسة المجموعة مخصصة لأعضاء تلك المجموعة فقط."
+
+msgid "Choose a time in the future."
+msgstr "اختر وقتًا في المستقبل."
+
+msgid "Your live session is scheduled."
+msgstr "تمت جدولة جلستك المباشرة."
+
+msgid "You are live. Share the link or wait for people to join."
+msgstr "أنت مباشر الآن. شارك الرابط أو انتظر انضمام الناس."
+
+msgid "The live session has ended."
+msgstr "انتهت الجلسة المباشرة."
+
+msgid "The live session was cancelled."
+msgstr "تم إلغاء الجلسة المباشرة."
+
+msgid "scheduled a live session"
+msgstr "جدول جلسة مباشرة"
+
+msgid "is live now"
+msgstr "مباشر الآن"
+
+msgid "cancelled a live session"
+msgstr "ألغى جلسة مباشرة"
+
 msgid "Post analytics"
 msgstr "تحليلات المنشورات"
 

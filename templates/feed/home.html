@@ -25,6 +25,7 @@
       {% for pg in my_pages %}<a class="li-link" href="{{ pg.get_absolute_url }}">{% include "partials/icon.html" with name="building" %}<span>{{ pg.name }}</span></a>{% endfor %}
       <a class="li-link" href="{% url 'careers:company_new' %}">{% include "partials/icon.html" with name="plus" %}<span>{% trans "Create a company page" %}</span></a>
       <a class="li-link" href="{% url 'community:groups' %}">{% include "partials/icon.html" with name="users" %}<span>{% trans "Groups" %}</span></a>
+      <a class="li-link" href="{% url 'live:home' %}">{% include "partials/icon.html" with name="expand" %}<span>{% trans "Live" %}</span></a>
       <a class="li-link" href="{% url 'articles:saved' %}">{% include "partials/icon.html" with name="bookmark" %}<span>{% trans "Reading list" %}</span></a>
       <a class="li-link" href="{% url 'chat:inbox' %}">{% include "partials/icon.html" with name="message" %}<span>{% trans "Messages" %}</span>{% if unread_messages %}<b class="count-pill">{{ unread_messages }}</b>{% endif %}</a>
       <a class="li-link" href="{% url 'accounts:profile_edit' %}">{% include "partials/icon.html" with name="pencil" %}<span>{% trans "Edit profile" %}</span></a>
@@ -125,6 +126,9 @@
   </section>
 
   <aside class="side-right">
+    {% if live_now %}<div class="card section live-strip"><h3>{% trans "Live now" %}</h3>
+      {% for ls in live_now %}<a class="ls-row" href="{{ ls.get_absolute_url }}"><span class="small"><b>{{ ls.title|truncatechars:34 }}</b><br><span class="muted xs">{{ ls.host.full_name }}</span></span><span class="live-dot">{% trans "LIVE" %}</span></a>{% endfor %}
+    </div>{% endif %}
     <div class="card section li-addfeed">
       <h3>{% trans "Add to your feed" %}</h3>
       {% for p in suggested %}
