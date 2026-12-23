@@ -33,6 +33,12 @@ class EmailLoginView(LoginView):
     authentication_form = EmailLoginForm
     redirect_authenticated_user = True
 
+    def form_valid(self, form):
+        resp = super().form_valid(form)
+        if not self.request.POST.get("remember"):
+            self.request.session.set_expiry(0)  # "Keep me signed in" unchecked: session ends when the browser closes
+        return resp
+
 
 def register(request):
     if request.user.is_authenticated:

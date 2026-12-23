@@ -4,7 +4,7 @@
 {% block hero_title %}{% trans "Build your professional identity." %}{% endblock %}
 {% block hero_text %}{% trans "A free account takes one minute. Then your profile, connections and feed are ready." %}{% endblock %}
 {% block panel %}
-<form class="glass auth-form" method="post" novalidate>
+<form class="auth-form" method="post" novalidate>
   {% csrf_token %}
   <input type="hidden" name="tz" id="tz-field">
   <div class="card-head">
@@ -28,7 +28,6 @@
   <div class="field {% if form.email.errors %}has-error{% endif %}">
     <label for="{{ form.email.id_for_label }}">{% trans "Email address" %}</label>
     <div class="control">
-      <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
       {{ form.email }}
     </div>
     {% for e in form.email.errors %}<div class="err">{{ e }}</div>{% endfor %}
@@ -37,7 +36,6 @@
   <div class="field {% if form.password1.errors %}has-error{% endif %}">
     <label for="{{ form.password1.id_for_label }}">{% trans "Password" %}</label>
     <div class="control">
-      <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
       {{ form.password1 }}
       <button class="eye" type="button" data-toggle-pass="{{ form.password1.id_for_label }}" aria-label="{% trans 'Show password' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
@@ -48,7 +46,6 @@
   <div class="field {% if form.password2.errors %}has-error{% endif %}">
     <label for="{{ form.password2.id_for_label }}">{% trans "Confirm password" %}</label>
     <div class="control">
-      <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
       {{ form.password2 }}
     </div>
     {% for e in form.password2.errors %}<div class="err">{{ e }}</div>{% endfor %}
@@ -56,7 +53,6 @@
 
   <button class="cta" type="submit"><span>{% trans "Agree & Join" %}</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="spin"></i></button>
 
-  <div class="or"><span>{% trans "Already a member?" %}</span></div>
-  <a class="ghost-cta" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
 </form>
+<p class="below">{% trans "Already on ProNet?" %} <a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></p>
 {% endblock %}
