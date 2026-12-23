@@ -31,11 +31,11 @@ class DislikeTests(TestCase):
     def test_no_notification_and_count_only_for_author(self):
         self.client.post(reverse("feed:dislike", args=[self.post.pk]))
         self.assertFalse(Notification.objects.filter(recipient=self.a).exists())
-        page = self.client.get(reverse("feed:home") + "?scope=all")
+        page = self.client.get(self.post.get_absolute_url())  # a disliked post leaves the feed but its page still opens
         self.assertContains(page, "Disliked")
         self.assertNotContains(page, "dislikes")  # other people do not see the count
         self.client.force_login(self.a)
-        self.assertContains(self.client.get(reverse("feed:home") + "?scope=all"), "1 dislikes")
+        self.assertContains(self.client.get(self.post.get_absolute_url()), "1 dislikes")
 
     def test_cannot_dislike_hidden_post(self):
         hidden = Post.objects.create(author=self.a, body="Only mine", audience="connections")

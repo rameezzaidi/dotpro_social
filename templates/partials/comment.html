@@ -1,0 +1,21 @@
+{% load i18n %}
+    <div class="comment{% if is_reply %} reply{% endif %}" id="c{{ c.pk }}">
+  {% if c.as_page and post.company %}<a href="{{ post.company.get_absolute_url }}"><span class="job-logo sm xs"><span>{{ post.company.initials }}</span></span></a>
+  {% else %}<a href="{{ c.author.get_absolute_url }}">{% include "partials/avatar.html" with u=c.author size="sm" %}</a>{% endif %}
+  <div class="comment-bubble">
+    <div>{% if c.as_page and post.company %}<a class="person-name" href="{{ post.company.get_absolute_url }}">{{ post.company.name }}</a> <span class="chip page-chip">{% trans "Page" %}</span>{% else %}<a class="person-name" href="{{ c.author.get_absolute_url }}">{{ c.author.full_name }}</a>{% include "partials/vbadge.html" with u=c.author %}{% endif %} <span class="muted xs" title="{{ c.created|date:'DATETIME_FORMAT' }}">· {% blocktrans with t=c.created|timesince %}{{ t }} ago{% endblocktrans %}</span></div>
+    <div class="small muted-dark">{{ c.body|linebreaksbr }}</div>
+  </div>
+  {% if c.author_id != user.id %}<a class="icon-btn" href="{% url 'moderation:report' 'comment' c.pk %}?next={{ request.get_full_path|urlencode }}" title="{% trans 'Report this comment' %}">{% include "partials/icon.html" with name="flag" %}</a>{% endif %}
+  {% if c.author_id == user.id or post.can_delete %}
+  <form method="post" action="{% url 'feed:comment_delete' c.pk %}">{% csrf_token %}<button class="icon-btn" title="{% trans 'Delete' %}" type="submit">{% include "partials/icon.html" with name="x" %}</button></form>
+  {% endif %}
+</div>
+<div class="c-actions{% if is_reply %} reply{% endif %}">
+  <form method="post" action="{% url 'feed:comment_like' c.pk %}">{% csrf_token %}<button type="submit" class="c-like{% if c.liked_by_me %} on{% endif %}">{% trans "Like" %}{% if c.like_n %} · {{ c.like_n }}{% endif %}</button></form>
+  <button type="button" class="c-reply-btn" data-target="reply-{{ c.pk }}">{% trans "Reply" %}</button>
+</div>
+<form class="comment-form reply-form" id="reply-{{ c.pk }}" method="post" action="{% url 'feed:comment' post.pk %}" hidden>{% csrf_token %}<input type="hidden" name="parent" value="{{ c.pk }}">
+  <textarea name="body" rows="1" maxlength="1500" placeholder="{% trans 'Write a reply...' %}" required></textarea>
+  <button class="btn btn-primary btn-sm" type="submit">{% trans "Reply" %}</button>
+</form>

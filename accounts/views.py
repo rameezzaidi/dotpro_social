@@ -81,7 +81,7 @@ def profile_detail(request, slug):
         return render(request, "accounts/profile_limited.html", {"profile": profile, "status": status})
     if profile.id != request.user.id:
         record_profile_view(request.user, profile)
-    posts = mark_liked(visible_to(feed_queryset(), request.user).filter(author=profile, company__isnull=True)[:10], request.user)
+    posts = mark_liked(visible_to(feed_queryset(), request.user).filter(author=profile, company__isnull=True).order_by("-pinned", "-created", "-id")[:10], request.user)
     from django.db.models import Count
 
     from proof.models import Endorsement

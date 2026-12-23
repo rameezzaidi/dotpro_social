@@ -6,7 +6,7 @@ from django.db.models import Count, Prefetch, Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 
-from .models import REACTION_EMOJI, Comment, Dislike, Like, Post, PostView
+from .models import REACTION_EMOJI, Comment, CommentLike, Dislike, HiddenPost, Like, Post, PostView
 
 IMPRESSION_WINDOW = timedelta(minutes=30)
 
@@ -24,6 +24,7 @@ def feed_queryset(user=None):
     return (
         Post.objects.select_related("author", "company", "shared_from__author", "shared_from__company")
         .annotate(like_total=Count("likes", distinct=True), comment_total=Count("comments", distinct=True))
+        .filter(Q(scheduled_at__isnull=True) | Q(scheduled_at__lte=timezone.now()))
         .order_by("-created", "-id")
         .prefetch_related(Prefetch("comments", queryset=comments), "mentions__user", "mentions__company", "media", "poll__options")
     )
@@ -221,6 +222,9 @@ def for_you(user, limit=300):
     if boosted:  # boosted posts always get a chance, even if they are not among the newest
         have = {p.id for p in qs}
         qs += [p for p in base.filter(id__in=boosted) if p.id not in have]
+    hid = hidden_post_ids(user)
+    penalty = disliked_author_weight(user)
+    qs = [p for p in qs if p.id not in hid]
     ranked = []
     for p in qs:
         text = to_text(p.body)
@@ -243,7 +247,42 @@ def for_you(user, limit=300):
         score += min(2.0, 0.25 * p.like_total + 0.35 * p.comment_total)
         hours = max(0.0, (now - p.created).total_seconds() / 3600)
         score += 3.0 * math.exp(-hours / 48)
+        score -= 2.5 * min(penalty.get(p.author_id, 0), 3)  # authors you disliked / hid show up less
         p.matched_skills = matched
         ranked.append((score, p))
     ranked.sort(key=lambda t: (-t[0], -t[1].id))
     return [p for _s, p in ranked]
+
+
+def hidden_post_ids(user):
+    """Posts this person said "not interested" in or disliked: never shown in their feeds again."""
+    return set(HiddenPost.objects.filter(user=user).values_list("post_id", flat=True)) | set(
+        Dislike.objects.filter(user=user).values_list("post_id", flat=True)
+    )
+
+
+def disliked_author_weight(user):
+    """author_id -> how many of their posts this person disliked/hid (used to rank those authors lower)."""
+    from collections import Counter
+
+    c = Counter(Dislike.objects.filter(user=user).values_list("post__author_id", flat=True))
+    c.update(HiddenPost.objects.filter(user=user).values_list("post__author_id", flat=True))
+    return c
+
+
+def comment_threads(post, user):
+    """Top-level comments with their replies, plus like counts and "liked by me"."""
+    comments = list(post.comments.all())
+    ids = [c.id for c in comments]
+    counts = dict(CommentLike.objects.filter(comment_id__in=ids).order_by().values_list("comment_id").annotate(n=Count("id")))
+    mine = set(CommentLike.objects.filter(comment_id__in=ids, user=user).values_list("comment_id", flat=True))
+    for c in comments:
+        c.like_n, c.liked_by_me, c.reply_list = counts.get(c.id, 0), c.id in mine, []
+    by_id = {c.id: c for c in comments}
+    top = []
+    for c in comments:
+        if c.parent_id and c.parent_id in by_id:
+            by_id[c.parent_id].reply_list.append(c)
+        elif not c.parent_id:
+            top.append(c)
+    return top

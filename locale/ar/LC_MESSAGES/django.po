@@ -2653,6 +2653,97 @@ msgstr "أنت فقط من يرى هذا"
 msgid "dislikes"
 msgstr "عدم إعجاب"
 
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+msgid "Link copied"
+msgstr "تم نسخ الرابط"
+
+msgid "View analytics"
+msgstr "عرض التحليلات"
+
+msgid "Edit post"
+msgstr "تعديل المنشور"
+
+msgid "Pin to my profile"
+msgstr "تثبيت في ملفي"
+
+msgid "Unpin from profile"
+msgstr "إلغاء التثبيت"
+
+msgid "Not interested"
+msgstr "غير مهتم"
+
+msgid "Pinned"
+msgstr "مثبّت"
+
+msgid "Edited"
+msgstr "معدّل"
+
+msgid "More"
+msgstr "المزيد"
+
+msgid "Thanks. We will show you fewer posts like this."
+msgstr "شكرًا. سنعرض لك منشورات أقل من هذا النوع."
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "…see more"
+msgstr "…عرض المزيد"
+
+msgid "Reply"
+msgstr "رد"
+
+msgid "Write a reply..."
+msgstr "اكتب ردًا..."
+
+msgid "Schedule"
+msgstr "جدولة"
+
+msgid "Schedule post"
+msgstr "جدولة المنشور"
+
+msgid "Publish at"
+msgstr "وقت النشر"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Scheduled posts"
+msgstr "المنشورات المجدولة"
+
+msgid "Publish now"
+msgstr "انشر الآن"
+
+msgid "Post scheduled. You can see it under Scheduled posts."
+msgstr "تمت جدولة المنشور. يمكنك رؤيته ضمن المنشورات المجدولة."
+
+msgid "Post updated."
+msgstr "تم تحديث المنشور."
+
+msgid "Pinned to the top of your profile."
+msgstr "تم التثبيت في أعلى ملفك."
+
+msgid "Post unpinned."
+msgstr "تم إلغاء التثبيت."
+
+msgid "This post cannot be pinned."
+msgstr "لا يمكن تثبيت هذا المنشور."
+
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+msgid "These posts will be published automatically at the time you chose."
+msgstr "ستُنشر هذه المنشورات تلقائيًا في الوقت الذي اخترته."
+
+msgid "No scheduled posts."
+msgstr "لا توجد منشورات مجدولة."
+
+msgid ""
+"Photos, videos, polls and the audience cannot be changed after posting."
+msgstr "لا يمكن تغيير الصور والفيديو والاستطلاعات والجمهور بعد النشر."
+
 msgid "Post analytics"
 msgstr "تحليلات المنشورات"
 

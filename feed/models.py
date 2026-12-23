@@ -25,6 +25,9 @@ class Post(models.Model):
     AUDIENCES = [("public", "Anyone"), ("connections", "Connections only"), ("regions", "Selected countries")]
     audience = models.CharField(max_length=12, choices=AUDIENCES, default="public", db_index=True)
     regions = models.CharField(max_length=300, blank=True, default="")
+    pinned = models.BooleanField(default=False)  # shown first on the author's profile
+    scheduled_at = models.DateTimeField(null=True, blank=True, db_index=True)  # future time = not published yet
+    edited_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-created"]
@@ -95,8 +98,20 @@ class Dislike(models.Model):
         constraints = [models.UniqueConstraint(fields=["user", "post"], name="uniq_dislike")]
 
 
+class HiddenPost(models.Model):
+    """"Not interested": the post disappears from this person's feeds."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="hidden_posts")
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="hidden_by")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "post"], name="uniq_hidden_post")]
+
+
 class Comment(models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="comments")
+    parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.CASCADE, related_name="replies")
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="comments")
     body = models.TextField(max_length=1500)
     as_page = models.BooleanField(default=False)  # page admin ne page ki taraf se jawab diya
@@ -107,6 +122,15 @@ class Comment(models.Model):
 
     def __str__(self):
         return f"{self.author}: {self.body[:40]}"
+
+
+class CommentLike(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="comment_likes")
+    comment = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="likes")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "comment"], name="uniq_comment_like")]
 
 
 class PostView(models.Model):

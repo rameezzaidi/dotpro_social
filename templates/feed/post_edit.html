@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Edit post" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{{ post.get_absolute_url }}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to post" %}</span></a>
+<div class="card section">
+  <h2 class="h3">{% trans "Edit post" %}</h2>
+  <form method="post" class="stack-form">{% csrf_token %}
+    {% for e in form.non_field_errors %}<div class="form-alert">{{ e }}</div>{% endfor %}
+    {{ form.body }}
+    {% for e in form.body.errors %}<p class="err">{{ e }}</p>{% endfor %}
+    <p class="muted small">{% trans "Photos, videos, polls and the audience cannot be changed after posting." %}</p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save changes" %}</button> <a class="btn btn-ghost" href="{{ post.get_absolute_url }}">{% trans "Cancel" %}</a></div>
+  </form>
+</div>
+{% endblock %}

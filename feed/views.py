@@ -17,8 +17,8 @@ from network.services import attach_relations, connected_ids, suggestions
 from notifications.services import notify
 
 from .forms import CommentForm, PostForm
-from .models import Comment, Dislike, Like, Post, PostView
-from .services import attach_extras, can_view_post, daily_series, feed_queryset, for_you, visible_to, record_impressions, share_count
+from .models import Comment, CommentLike, Dislike, HiddenPost, Like, Post, PostView
+from .services import comment_threads, hidden_post_ids, attach_extras, can_view_post, daily_series, feed_queryset, for_you, visible_to, record_impressions, share_count
 
 
 def story_users(user, limit=12):
@@ -69,7 +69,7 @@ def home(request):
             )
         else:  # discover: group posts yahan nahi
             items = items.filter(group__isnull=True)
-        items = items.filter(is_reel=False)
+        items = items.filter(is_reel=False).exclude(id__in=hidden_post_ids(request.user))
     page = Paginator(items, 10).get_page(request.GET.get("page"))
     posts = attach_extras(page.object_list, request.user)
     record_impressions(posts, request.user)
@@ -96,6 +96,19 @@ def home(request):
     )
 
 
+def _parse_schedule(raw):
+    """datetime-local text (in the user's timezone) -> aware datetime in the future, or None."""
+    import datetime as dt
+
+    if not raw:
+        return None
+    try:
+        when = timezone.make_aware(dt.datetime.fromisoformat(raw.strip()), timezone.get_current_timezone())
+    except (ValueError, TypeError):
+        return None
+    return when if when > timezone.now() + timedelta(minutes=1) else None
+
+
 @login_required
 @require_POST
 def post_create(request):
@@ -104,8 +117,15 @@ def post_create(request):
         post = form.save(commit=False)
         post.author = request.user
         post.regions = form.region_value
+        when = _parse_schedule(request.POST.get("scheduled_at"))
+        if when:
+            post.scheduled_at = when
         post.save()
         form.save_media(post)
+        if when:
+            Post.objects.filter(pk=post.pk).update(created=when)
+            messages.success(request, _("Post scheduled. You can see it under Scheduled posts."))
+            return redirect("feed:scheduled")
         messages.success(request, _("Post published."))
     else:
         for errs in form.errors.values():
@@ -121,7 +141,7 @@ def post_detail(request, pk):
         raise Http404
     attach_extras([post], request.user)
     record_impressions([post], request.user)
-    return render(request, "feed/post_detail.html", {"post": post, "comment_form": CommentForm()})
+    return render(request, "feed/post_detail.html", {"post": post, "comment_form": CommentForm(), "threads": comment_threads(post, request.user)})
 
 
 @login_required
@@ -188,9 +208,16 @@ def comment_add(request, pk):
     if form.is_valid():
         c = form.save(commit=False)
         c.post, c.author = post, request.user
+        pid = request.POST.get("parent")
+        if pid and pid.isdigit():
+            parent = Comment.objects.filter(pk=int(pid), post=post).first()
+            if parent:
+                c.parent = parent.parent or parent  # replies stay one level deep
         c.as_page = bool(post.company_id and post.company.can_manage(request.user) and request.POST.get("as_page"))
         c.save()
         notify(post.author, request.user, "comment", post=post)
+        if c.parent_id and c.parent.author_id not in (post.author_id, request.user.id):
+            notify(c.parent.author, request.user, "comment", post=post)
     else:
         for errs in form.errors.values():
             for e in errs:
@@ -237,7 +264,14 @@ def repost(request, pk):
 @login_required
 def post_likes(request, pk):
     post = get_object_or_404(Post.objects.select_related("author"), pk=pk)
+    from .models import REACTIONS as _R
+
+    by_kind = dict(Like.objects.filter(post=post).order_by().values_list("kind").annotate(n=Count("id")))
+    tabs = [(k, e, by_kind[k]) for k, e in _R if by_kind.get(k)]
+    active = request.GET.get("kind") if request.GET.get("kind") in by_kind else ""
     likes = Like.objects.filter(post=post).select_related("user").order_by("-created", "-id")
+    if active:
+        likes = likes.filter(kind=active)
     page = Paginator(likes, 30).get_page(request.GET.get("page"))
     from .models import REACTION_EMOJI
 
@@ -245,7 +279,7 @@ def post_likes(request, pk):
     kinds = {l.user_id: l.kind for l in page.object_list}
     for u in people:
         u.react_emoji = REACTION_EMOJI.get(kinds.get(u.id), "👍")
-    return render(request, "feed/likes.html", {"post": post, "page": page, "people": people, "total": page.paginator.count})
+    return render(request, "feed/likes.html", {"post": post, "page": page, "people": people, "total": page.paginator.count, "tabs": tabs, "active": active, "all_total": sum(by_kind.values())})
 
 
 def _metrics(posts_qs, since=None):
@@ -424,3 +458,91 @@ def reel_create(request):
         for e in errors:
             messages.error(request, e)
     return render(request, "feed/reel_new.html", {"max_mb": settings.MAX_REEL_MB, "max_s": settings.MAX_REEL_SECONDS})
+
+
+# ---------- Phase 26: post menu, scheduling, pinning, hide, comment likes ----------
+def _own_post(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    if post.author_id != request.user.id:
+        raise Http404
+    return post
+
+
+@login_required
+def post_edit(request, pk):
+    from .forms import PostEditForm
+
+    post = _own_post(request, pk)
+    if post.is_repost and not post.body and not post.shared_from_id:
+        raise Http404
+    form = PostEditForm(request.POST or None, instance=post)
+    if request.method == "POST" and form.is_valid():
+        obj = form.save(commit=False)
+        obj.edited_at = timezone.now()
+        obj.save()
+        messages.success(request, _("Post updated."))
+        return redirect(obj.get_absolute_url() if not obj.scheduled_at or obj.scheduled_at <= timezone.now() else "feed:scheduled")
+    return render(request, "feed/post_edit.html", {"post": post, "form": form})
+
+
+@login_required
+@require_POST
+def post_pin(request, pk):
+    post = _own_post(request, pk)
+    if post.company_id or post.group_id or (post.scheduled_at and post.scheduled_at > timezone.now()):
+        messages.error(request, _("This post cannot be pinned."))
+        return safe_redirect(request, "feed:home")
+    if post.pinned:
+        post.pinned = False
+        post.save(update_fields=["pinned"])
+        messages.info(request, _("Post unpinned."))
+    else:
+        Post.objects.filter(author=request.user, pinned=True).update(pinned=False)
+        post.pinned = True
+        post.save(update_fields=["pinned"])
+        messages.success(request, _("Pinned to the top of your profile."))
+    return safe_redirect(request, "feed:home")
+
+
+@login_required
+@require_POST
+def post_hide(request, pk):
+    post = get_object_or_404(Post.objects.select_related("group"), pk=pk)
+    if not can_view_post(request.user, post):
+        raise Http404
+    h, created = HiddenPost.objects.get_or_create(user=request.user, post=post)
+    if not created:
+        h.delete()
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse({"hidden": created})
+    return safe_redirect(request, "feed:home")
+
+
+@login_required
+def scheduled(request):
+    posts = Post.objects.filter(author=request.user, scheduled_at__gt=timezone.now()).order_by("scheduled_at")
+    return render(request, "feed/scheduled.html", {"posts": posts})
+
+
+@login_required
+@require_POST
+def post_publish_now(request, pk):
+    post = _own_post(request, pk)
+    if post.scheduled_at and post.scheduled_at > timezone.now():
+        now = timezone.now()
+        Post.objects.filter(pk=post.pk).update(scheduled_at=None, created=now)
+        messages.success(request, _("Post published."))
+        return redirect(post.get_absolute_url())
+    return redirect("feed:scheduled")
+
+
+@login_required
+@require_POST
+def comment_like(request, pk):
+    c = get_object_or_404(Comment.objects.select_related("post__group"), pk=pk)
+    if not can_view_post(request.user, c.post):
+        raise Http404
+    like, created = CommentLike.objects.get_or_create(user=request.user, comment=c)
+    if not created:
+        like.delete()
+    return redirect(f"{c.post.get_absolute_url()}#c{c.pk}")

@@ -2680,6 +2680,97 @@ msgstr "केवल आप इसे देख सकते हैं"
 msgid "dislikes"
 msgstr "नापसंद"
 
+msgid "Copy link"
+msgstr "लिंक कॉपी करें"
+
+msgid "Link copied"
+msgstr "लिंक कॉपी हो गया"
+
+msgid "View analytics"
+msgstr "एनालिटिक्स देखें"
+
+msgid "Edit post"
+msgstr "पोस्ट एडिट करें"
+
+msgid "Pin to my profile"
+msgstr "प्रोफ़ाइल पर पिन करें"
+
+msgid "Unpin from profile"
+msgstr "पिन हटाएँ"
+
+msgid "Not interested"
+msgstr "रुचि नहीं"
+
+msgid "Pinned"
+msgstr "पिन किया हुआ"
+
+msgid "Edited"
+msgstr "संपादित"
+
+msgid "More"
+msgstr "और"
+
+msgid "Thanks. We will show you fewer posts like this."
+msgstr "धन्यवाद। हम ऐसी पोस्ट कम दिखाएँगे।"
+
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+msgid "…see more"
+msgstr "…और देखें"
+
+msgid "Reply"
+msgstr "जवाब दें"
+
+msgid "Write a reply..."
+msgstr "जवाब लिखें..."
+
+msgid "Schedule"
+msgstr "शेड्यूल"
+
+msgid "Schedule post"
+msgstr "पोस्ट शेड्यूल करें"
+
+msgid "Publish at"
+msgstr "प्रकाशन समय"
+
+msgid "Clear"
+msgstr "साफ़ करें"
+
+msgid "Scheduled posts"
+msgstr "शेड्यूल पोस्ट"
+
+msgid "Publish now"
+msgstr "अभी प्रकाशित करें"
+
+msgid "Post scheduled. You can see it under Scheduled posts."
+msgstr "पोस्ट शेड्यूल हो गई। आप इसे शेड्यूल पोस्ट में देख सकते हैं।"
+
+msgid "Post updated."
+msgstr "पोस्ट अपडेट हो गई।"
+
+msgid "Pinned to the top of your profile."
+msgstr "आपकी प्रोफ़ाइल के ऊपर पिन हो गई।"
+
+msgid "Post unpinned."
+msgstr "पिन हटा दिया गया।"
+
+msgid "This post cannot be pinned."
+msgstr "यह पोस्ट पिन नहीं हो सकती।"
+
+msgid "Save changes"
+msgstr "बदलाव सहेजें"
+
+msgid "These posts will be published automatically at the time you chose."
+msgstr "ये पोस्ट आपके चुने समय पर अपने आप प्रकाशित होंगी।"
+
+msgid "No scheduled posts."
+msgstr "कोई शेड्यूल पोस्ट नहीं।"
+
+msgid ""
+"Photos, videos, polls and the audience cannot be changed after posting."
+msgstr "पोस्ट के बाद फ़ोटो, वीडियो, पोल और ऑडियंस नहीं बदले जा सकते।"
+
 msgid "Post analytics"
 msgstr "पोस्ट एनालिटिक्स"
 

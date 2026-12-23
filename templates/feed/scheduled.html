@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n richtext %}
+{% block title %}{% trans "Scheduled posts" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'feed:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to feed" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="clock" %}</span><div><h1>{% trans "Scheduled posts" %}</h1><p class="muted small">{% trans "These posts will be published automatically at the time you chose." %}</p></div></div>
+{% for p in posts %}
+<div class="card section sched-card">
+  <div class="sched-when">{% include "partials/icon.html" with name="clock" %} <b>{{ p.scheduled_at|date:"D, d M Y · H:i" }}</b></div>
+  <div class="post-body rich full">{{ p|post_body }}</div>
+  <div class="sched-actions">
+    <form method="post" action="{% url 'feed:post_publish' p.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Publish now" %}</button></form>
+    <a class="btn btn-ghost btn-sm" href="{% url 'feed:post_edit' p.pk %}">{% trans "Edit" %}</a>
+    <form method="post" action="{% url 'feed:post_delete' p.pk %}" data-confirm="{% trans 'Delete this post?' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'feed:scheduled' %}"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete" %}</button></form>
+  </div>
+</div>
+{% empty %}<div class="card section"><p class="muted">{% trans "No scheduled posts." %}</p></div>{% endfor %}
+{% endblock %}

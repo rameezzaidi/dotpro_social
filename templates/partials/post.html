@@ -11,15 +11,28 @@
       <div class="muted xs">{% if post.group %}<a class="chip group-chip" href="{{ post.group.get_absolute_url }}">{% include "partials/icon.html" with name="users" %} {{ post.group.name }}</a> {% endif %}<a href="{{ post.get_absolute_url }}" title="{{ post.created|date:'DATETIME_FORMAT' }} ({{ user.timezone }})">{% blocktrans with t=post.created|timesince %}{{ t }} ago{% endblocktrans %}</a>{% if post.audience == "connections" %} · <span class="aud-tag" title="{% trans 'Visible to connections only' %}">{% include "partials/icon.html" with name="users" %} {% trans "Connections only" %}</span>{% elif post.audience == "regions" %} · <span class="aud-tag" title="{% trans 'Visible only in selected countries' %}">{% include "partials/icon.html" with name="globe" %} {{ post.audience_label }}</span>{% endif %}</div>
     </div>
     <form method="post" action="{% url 'articles:save_post' post.pk %}" class="save-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="icon-btn" title="{% trans 'Save for later' %}" type="submit">{% include "partials/icon.html" with name="bookmark" %}</button></form>
-    {% if post.author_id != user.id and not post.company %}<a class="icon-btn" href="{% url 'moderation:report' 'post' post.pk %}?next={{ request.get_full_path|urlencode }}" title="{% trans 'Report this post' %}">{% include "partials/icon.html" with name="flag" %}</a>{% endif %}
-    {% if post.can_delete %}
-    <form method="post" action="{% url 'feed:post_delete' post.pk %}" data-confirm="{% trans 'Delete this post?' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'feed:home' %}"><button class="icon-btn" title="{% trans 'Delete' %}" type="submit">{% include "partials/icon.html" with name="trash" %}</button></form>
-    {% endif %}
+    <details class="pm-menu">
+      <summary class="icon-btn" title="{% trans 'More' %}" aria-label="{% trans 'More' %}"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary>
+      <div class="pm-list" role="menu">
+        <button type="button" class="pm-item js-copy-link" data-link="{{ post.get_absolute_url }}" data-done="{% trans 'Link copied' %}">{% include "partials/icon.html" with name="copy" %}<span>{% trans "Copy link" %}</span></button>
+        {% if post.can_manage %}<a class="pm-item" href="{% url 'feed:post_analytics' post.pk %}">{% include "partials/icon.html" with name="eye" %}<span>{% trans "View analytics" %}</span></a>{% endif %}
+        {% if post.author_id == user.id and not post.company_id %}
+        <a class="pm-item" href="{% url 'feed:post_edit' post.pk %}">{% include "partials/icon.html" with name="edit" %}<span>{% trans "Edit post" %}</span></a>
+        {% if not post.group_id %}<form method="post" action="{% url 'feed:post_pin' post.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="pm-item" type="submit">{% include "partials/icon.html" with name="pin" %}<span>{% if post.pinned %}{% trans "Unpin from profile" %}{% else %}{% trans "Pin to my profile" %}{% endif %}</span></button></form>{% endif %}
+        {% endif %}
+        {% if post.author_id != user.id %}
+        <form method="post" action="{% url 'feed:post_hide' post.pk %}" class="hide-form">{% csrf_token %}<button class="pm-item" type="submit">{% include "partials/icon.html" with name="x" %}<span>{% trans "Not interested" %}</span></button></form>
+        {% if not post.company %}<a class="pm-item" href="{% url 'moderation:report' 'post' post.pk %}?next={{ request.get_full_path|urlencode }}">{% include "partials/icon.html" with name="flag" %}<span>{% trans "Report this post" %}</span></a>{% endif %}
+        {% endif %}
+        {% if post.can_delete %}<form method="post" action="{% url 'feed:post_delete' post.pk %}" data-confirm="{% trans 'Delete this post?' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'feed:home' %}"><button class="pm-item danger" type="submit">{% include "partials/icon.html" with name="x" %}<span>{% trans "Delete" %}</span></button></form>{% endif %}
+      </div>
+    </details>
   </header>
+  {% if post.pinned or post.edited_at %}<div class="post-flags muted xs">{% if post.pinned %}<span class="flag-pin">{% include "partials/icon.html" with name="pin" %} {% trans "Pinned" %}</span>{% endif %}{% if post.edited_at %}<span>{% trans "Edited" %}</span>{% endif %}</div>{% endif %}
   {% if post.mod_state == "review" %}<div class="mod-note warn">{% include "partials/icon.html" with name="flag" %} {% trans "This post is hidden from others while our team reviews reports about it." %}</div>
   {% elif post.mod_state == "removed" %}<div class="mod-note bad">{% include "partials/icon.html" with name="ban" %} {% trans "This post was removed because it broke our rules." %}</div>{% endif %}
   {% if post.matched_skills %}<div class="match-skills">{% include "partials/icon.html" with name="target" %} {% trans "Matches your skills" %}: {% for sk in post.matched_skills|slice:":3" %}<span class="sk hit">{{ sk }}</span>{% endfor %}</div>{% endif %}
-  {% if post.body %}<div class="post-body rich">{{ post|post_body }}</div>{% endif %}
+  {% if post.body %}<div class="post-body rich{% if detail %} full{% endif %}">{{ post|post_body }}</div>{% endif %}
   {% if post.is_repost %}{% include "partials/embedded_post.html" with p=post.shared_from %}{% endif %}
   {% if post.image %}<img class="post-img" src="{{ post.image.url }}" alt="" loading="lazy">{% endif %}
   {% include "partials/post_media.html" %}
@@ -74,19 +87,9 @@
       {% if post.page_manager %}<label class="as-page"><input type="checkbox" name="as_page" value="1" checked> {% blocktrans with n=post.company.name %}as {{ n }}{% endblocktrans %}</label>{% endif %}
       <button class="btn btn-primary btn-sm" type="submit">{% trans "Post" %}</button>
     </form>
-    {% for c in post.comments.all %}
-    <div class="comment">
-      {% if c.as_page and post.company %}<a href="{{ post.company.get_absolute_url }}"><span class="job-logo sm xs"><span>{{ post.company.initials }}</span></span></a>
-      {% else %}<a href="{{ c.author.get_absolute_url }}">{% include "partials/avatar.html" with u=c.author size="sm" %}</a>{% endif %}
-      <div class="comment-bubble">
-        <div>{% if c.as_page and post.company %}<a class="person-name" href="{{ post.company.get_absolute_url }}">{{ post.company.name }}</a> <span class="chip page-chip">{% trans "Page" %}</span>{% else %}<a class="person-name" href="{{ c.author.get_absolute_url }}">{{ c.author.full_name }}</a>{% include "partials/vbadge.html" with u=c.author %}{% endif %} <span class="muted xs" title="{{ c.created|date:'DATETIME_FORMAT' }}">· {% blocktrans with t=c.created|timesince %}{{ t }} ago{% endblocktrans %}</span></div>
-        <div class="small muted-dark">{{ c.body|linebreaksbr }}</div>
-      </div>
-      {% if c.author_id != user.id %}<a class="icon-btn" href="{% url 'moderation:report' 'comment' c.pk %}?next={{ request.get_full_path|urlencode }}" title="{% trans 'Report this comment' %}">{% include "partials/icon.html" with name="flag" %}</a>{% endif %}
-      {% if c.author_id == user.id or post.can_delete %}
-      <form method="post" action="{% url 'feed:comment_delete' c.pk %}">{% csrf_token %}<button class="icon-btn" title="{% trans 'Delete' %}" type="submit">{% include "partials/icon.html" with name="x" %}</button></form>
-      {% endif %}
-    </div>
+    {% for c in threads %}
+    {% include "partials/comment.html" with c=c %}
+    {% for r in c.reply_list %}{% include "partials/comment.html" with c=r is_reply=True %}{% endfor %}
     {% empty %}<p class="muted small">{% trans "No comments yet. Be the first!" %}</p>{% endfor %}
   </section>
   {% endif %}

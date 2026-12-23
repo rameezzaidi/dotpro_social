@@ -25,6 +25,7 @@
       {% for pg in my_pages %}<a class="li-link" href="{{ pg.get_absolute_url }}">{% include "partials/icon.html" with name="building" %}<span>{{ pg.name }}</span></a>{% endfor %}
       <a class="li-link" href="{% url 'careers:company_new' %}">{% include "partials/icon.html" with name="plus" %}<span>{% trans "Create a company page" %}</span></a>
       <a class="li-link" href="{% url 'community:groups' %}">{% include "partials/icon.html" with name="users" %}<span>{% trans "Groups" %}</span></a>
+      <a class="li-link" href="{% url 'feed:scheduled' %}">{% include "partials/icon.html" with name="clock" %}<span>{% trans "Scheduled posts" %}</span></a>
       <a class="li-link" href="{% url 'live:home' %}">{% include "partials/icon.html" with name="expand" %}<span>{% trans "Live" %}</span></a>
       <a class="li-link" href="{% url 'articles:saved' %}">{% include "partials/icon.html" with name="bookmark" %}<span>{% trans "Reading list" %}</span></a>
       <a class="li-link" href="{% url 'chat:inbox' %}">{% include "partials/icon.html" with name="message" %}<span>{% trans "Messages" %}</span>{% if unread_messages %}<b class="count-pill">{{ unread_messages }}</b>{% endif %}</a>
@@ -100,6 +101,9 @@
 
         <div class="composer-bar pd-bar">
           {% include "feed/_attach.html" %}{% include "feed/_poll_box.html" %}
+          <details class="sched-pop"><summary class="cf-act" title="{% trans 'Schedule post' %}">{% include "partials/icon.html" with name="clock" %}<span>{% trans "Schedule" %}</span></summary>
+            <div class="sched-box"><label class="small muted">{% trans "Publish at" %}</label><input type="datetime-local" name="scheduled_at"><button type="button" class="btn btn-ghost btn-sm js-sched-clear">{% trans "Clear" %}</button></div>
+          </details>
           <button class="btn btn-primary btn-sm" type="submit">{% trans "Post" %}</button>
         </div>
       </form>

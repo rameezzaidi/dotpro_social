@@ -89,3 +89,18 @@ class CommentForm(forms.ModelForm):
         if not body:
             raise forms.ValidationError(_("A comment cannot be empty."))
         return body
+
+
+class PostEditForm(RichFormMixin, forms.ModelForm):
+    rich_fields = ("body",)
+
+    class Meta:
+        model = Post
+        fields = ["body"]
+        widgets = {"body": forms.Textarea(attrs={"rows": 8})}
+
+    def clean_body(self):
+        body = (self.cleaned_data.get("body") or "").strip()
+        if not body and not (self.instance.media.exists() or self.instance.image or self.instance.is_repost):
+            raise forms.ValidationError(_("A post cannot be empty: add text or an attachment."))
+        return body

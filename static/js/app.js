@@ -124,6 +124,12 @@
             if (ic && def) ic.innerHTML = def.innerHTML; var lb = lf.querySelector(".r-label"); if (lb) lb.textContent = lf.closest("form").dataset.likeText;
           }
           var c = document.querySelector('[data-like-count="' + form.dataset.post + '"]'); if (c) c.textContent = d.count;
+          var art = form.closest("article.post");
+          if (d.disliked && art && !art.querySelector("#comments") && window.__pnCollapse) {
+            window.__pnCollapse(art, form.action, function () {
+              btn.classList.remove("on"); btn.setAttribute("aria-pressed", "false"); btn.querySelector(".dis-label").textContent = form.dataset.offText;
+            });
+          }
         })
         .catch(function () { form.submit(); });
     });
@@ -461,4 +467,69 @@
     f.setAttribute("allowfullscreen", ""); box.appendChild(f); box.hidden = false; b.hidden = true;
     box.scrollIntoView({ behavior: "smooth", block: "center" });
   });
+})();
+
+
+// ---- Phase 26: post menu, "see more", hide + undo, replies, schedule ----
+(function () {
+  if (window.__p26Init) return; window.__p26Init = true;
+  var csrf = (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
+  var L = window.PRO_TEXT || {};
+  function post(url) {
+    return fetch(url, { method: "POST", body: new URLSearchParams(), headers: { "X-CSRFToken": csrf, "X-Requested-With": "XMLHttpRequest" }, credentials: "same-origin" });
+  }
+  // collapse a post after Dislike / Not interested, with an Undo link
+  window.__pnCollapse = function (art, url, onUndo) {
+    if (art.classList.contains("collapsed")) return;
+    art.classList.add("collapsed");
+    var note = document.createElement("div");
+    note.className = "post-collapsed";
+    note.innerHTML = '<span></span><button type="button" class="btn btn-ghost btn-sm"></button>';
+    note.firstChild.textContent = document.body.dataset.hiddenText || "Thanks. We will show you fewer posts like this.";
+    note.lastChild.textContent = document.body.dataset.undoText || "Undo";
+    note.lastChild.addEventListener("click", function () {
+      post(url).then(function () { art.classList.remove("collapsed"); note.remove(); if (onUndo) onUndo(); });
+    });
+    art.appendChild(note);
+  };
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest && e.target.closest("form.hide-form");
+    if (!f) return;
+    e.preventDefault();
+    var art = f.closest("article.post");
+    post(f.action).then(function (r) { return r.json(); }).then(function (d) {
+      var m = f.closest("details"); if (m) m.open = false;
+      if (d.hidden && art && !art.querySelector("#comments")) window.__pnCollapse(art, f.action);
+      else if (d.hidden) location.href = "/";
+    }).catch(function () { f.submit(); });
+  });
+  document.addEventListener("click", function (e) {
+    var cp = e.target.closest(".js-copy-link");
+    if (cp) {
+      var url = location.origin + cp.dataset.link;
+      var done = function () { var sp = cp.querySelector("span"), t = sp.textContent; sp.textContent = cp.dataset.done; setTimeout(function () { sp.textContent = t; var m = cp.closest("details"); if (m) m.open = false; }, 900); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
+      return;
+    }
+    var rb = e.target.closest(".c-reply-btn");
+    if (rb) { var f = document.getElementById(rb.dataset.target); if (f) { f.hidden = !f.hidden; if (!f.hidden) { var t = f.querySelector("textarea"); if (t) t.focus(); } } return; }
+    var sm = e.target.closest(".see-more");
+    if (sm) { var b = sm.previousElementSibling; b.classList.remove("clamped"); sm.remove(); return; }
+    var sc = e.target.closest(".js-sched-clear");
+    if (sc) { var i = sc.parentNode.querySelector("input"); if (i) i.value = ""; return; }
+    document.querySelectorAll("details.pm-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  var seeMore = document.body.dataset.seeMore || "…see more";
+  function scan() {
+    document.querySelectorAll(".post-body:not(.full):not([data-sm])").forEach(function (b) {
+      b.dataset.sm = "1";
+      b.classList.add("clamped");
+      if (b.scrollHeight <= b.clientHeight + 4) { b.classList.remove("clamped"); return; }
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "see-more"; btn.textContent = seeMore;
+      b.parentNode.insertBefore(btn, b.nextSibling);
+    });
+  }
+  var tm; new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(scan, 80); }).observe(document.body, { childList: true, subtree: true });
+  scan(); window.addEventListener("load", scan);
 })();

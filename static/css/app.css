@@ -1721,3 +1721,43 @@ html[data-theme=dark] .post-body{color:#d3d9e6}
 html[data-theme=dark] .react-pop{background:#1f2633;border-color:#33405a}
 html[data-theme=dark] .dislike-form .act.dis.on{color:#ff8a80!important}
 @media (prefers-reduced-motion:reduce){.react-pop,.react-pop button,.post-actions .act .r-ic.pop,.post-stats b.bump,.dislike-form .act.dis.shake .ic{animation:none!important;transition:none!important}}
+
+/* ===== Phase 26: post menu, see more, hide, replies, schedule, reaction tabs ===== */
+.post-body.clamped{max-height:8.4em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.see-more{display:block;margin:0 20px 6px;padding:0;border:0;background:none;color:var(--muted);font:600 .84rem inherit;font-family:inherit;cursor:pointer}
+.see-more:hover{color:var(--li);text-decoration:underline}
+.post-flags{display:flex;gap:10px;margin:6px 20px 0;color:var(--muted)}
+.post-flags .flag-pin{display:inline-flex;align-items:center;gap:4px;color:#0a66c2;font-weight:600}
+.post-flags .ic{width:13px;height:13px}
+.pm-menu{position:relative}
+.pm-menu>summary{list-style:none}.pm-menu>summary::-webkit-details-marker{display:none}
+.pm-menu>summary:hover,.pm-menu[open]>summary{background:rgba(15,23,42,.07)}
+.pm-list{position:absolute;inset-inline-end:0;top:38px;z-index:70;min-width:216px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--border);box-shadow:0 18px 40px -12px rgba(15,35,70,.32);animation:pmIn .16s ease}
+@keyframes pmIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.pm-list form{margin:0;display:block}
+.pm-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:0;background:none;border-radius:9px;color:var(--ink);font:500 .86rem inherit;font-family:inherit;text-align:start;cursor:pointer;text-decoration:none}
+.pm-item:hover{background:rgba(10,102,194,.08);text-decoration:none}
+.pm-item .ic{width:17px;height:17px;color:var(--muted)}
+.pm-item.danger,.pm-item.danger .ic{color:#b42318}
+.post-head .icon-btn{flex:none}
+article.post.collapsed>*:not(.post-collapsed){display:none!important}
+.post-collapsed{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 20px 14px!important;padding:14px 16px;border-radius:12px;background:#f4f6fa;color:var(--muted);font-size:.88rem}
+html[data-theme=dark] .post-collapsed{background:#1b2233}
+.comment.reply{margin-inline-start:42px}
+.c-actions{display:flex;gap:14px;margin:-2px 0 6px 46px;font-size:.78rem}
+.c-actions.reply{margin-inline-start:88px}
+.c-actions form{margin:0;display:inline}
+.c-actions button{border:0;background:none;padding:0;color:var(--muted);font:600 .78rem inherit;font-family:inherit;cursor:pointer}
+.c-actions button:hover{color:var(--li)}.c-actions .c-like.on{color:var(--li)}
+.reply-form{margin:4px 0 8px 46px;display:flex;gap:8px;align-items:flex-end}.reply-form[hidden]{display:none}
+.reply-form textarea{flex:1;min-height:38px;border-radius:12px}
+.rx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.rx-tab{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;color:var(--muted);font-weight:600;font-size:.86rem;text-decoration:none;transition:background .15s,color .15s}
+.rx-tab:hover{background:rgba(10,102,194,.08);text-decoration:none}
+.rx-tab.on{background:#0a66c2;color:#fff}.rx-tab b{font-weight:700}
+.sched-pop{position:relative}.sched-pop>summary{list-style:none;cursor:pointer}.sched-pop>summary::-webkit-details-marker{display:none}
+.sched-box{position:absolute;bottom:calc(100% + 8px);inset-inline-start:0;z-index:80;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:0 16px 36px -12px rgba(15,35,70,.35);min-width:230px}
+.sched-card .sched-when{display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#0a66c2}
+.sched-card .sched-when .ic{width:16px;height:16px}
+.sched-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sched-actions form{margin:0}
+@media (prefers-reduced-motion:reduce){.pm-list{animation:none}}

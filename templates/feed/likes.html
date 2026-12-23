@@ -6,12 +6,16 @@
 <a class="muted small back-link" href="{{ post.get_absolute_url }}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to post" %}</span></a>
 <div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="like" %}</span><div><h1>{% trans "People who liked this" %}</h1><p class="muted small">{% blocktrans with n=total %}{{ n }} likes{% endblocktrans %} · {{ post.author.full_name }}</p></div></div>
 <div class="card section">
+  {% if tabs %}<div class="rx-tabs" role="tablist">
+    <a class="rx-tab{% if not active %} on{% endif %}" href="?">{% trans "All" %} <b>{{ all_total }}</b></a>
+    {% for k, e, n in tabs %}<a class="rx-tab{% if active == k %} on{% endif %}" href="?kind={{ k }}"><span>{{ e }}</span> <b>{{ n }}</b></a>{% endfor %}
+  </div>{% endif %}
   {% for p in people %}<div class="react-row"><span class="react-emoji">{{ p.react_emoji }}</span>{% include "partials/person_card.html" %}</div>{% empty %}<p class="muted">{% trans "No likes yet." %}</p>{% endfor %}
   {% if page.has_other_pages %}
   <div class="pager">
-    {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?page={{ page.previous_page_number }}">{% trans "Newer" %}</a>{% endif %}
+    {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{% if active %}kind={{ active }}&{% endif %}page={{ page.previous_page_number }}">{% trans "Newer" %}</a>{% endif %}
     <span class="muted small">{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
-    {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?page={{ page.next_page_number }}">{% trans "Older" %}</a>{% endif %}
+    {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{% if active %}kind={{ active }}&{% endif %}page={{ page.next_page_number }}">{% trans "Older" %}</a>{% endif %}
   </div>
   {% endif %}
 </div>
