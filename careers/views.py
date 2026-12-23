@@ -73,7 +73,12 @@ def job_form(request, pk=None):
     if request.method == "POST" and form.is_valid():
         obj = form.save(commit=False)
         obj.poster = request.user
+        is_new = obj.pk is None
         obj.save()
+        if is_new and obj.is_open:
+            from .services import notify_job_alerts
+
+            notify_job_alerts(obj)
         messages.success(request, _("Job saved."))
         return redirect(obj)
     return render(request, "careers/form.html", {"form": form, "title": _("Edit job") if job else _("Post a job or project"), "back": "careers:jobs", "icon": "briefcase"})
@@ -286,3 +291,36 @@ def request_status(request, pk):
         r.save(update_fields=["status"])
         notify(r.client, request.user, "service_reply", link="/careers/services/my-requests/")
     return redirect("careers:service_requests")
+
+
+@login_required
+def job_alerts(request):
+    from .forms import JobAlertForm
+    from .models import JobAlert
+
+    form = JobAlertForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        if JobAlert.objects.filter(user=request.user).count() >= 10:
+            messages.error(request, _("You can keep up to 10 job alerts."))
+        else:
+            a = form.save(commit=False)
+            a.user = request.user
+            a.save()
+            messages.success(request, _("Job alert created. We will notify you about matching jobs."))
+        return redirect("careers:alerts")
+    return render(request, "careers/alerts.html", {"form": form, "alerts": JobAlert.objects.filter(user=request.user)})
+
+
+@login_required
+@require_POST
+def job_alert_action(request, pk, action):
+    from .models import JobAlert
+
+    a = get_object_or_404(JobAlert, pk=pk, user=request.user)
+    if action == "delete":
+        a.delete()
+        messages.info(request, _("Job alert removed."))
+    else:
+        a.active = not a.active
+        a.save(update_fields=["active"])
+    return redirect("careers:alerts")

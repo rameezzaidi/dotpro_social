@@ -5,6 +5,8 @@ from . import views
 app_name = "careers"
 
 urlpatterns = [
+    path("alerts/", views.job_alerts, name="alerts"),
+    path("alerts/<int:pk>/<str:action>/", views.job_alert_action, name="alert_action"),
     path("jobs/", views.job_list, name="jobs"),
     path("jobs/new/", views.job_form, name="job_new"),
     path("jobs/mine/", views.my_jobs, name="my_jobs"),

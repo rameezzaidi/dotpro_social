@@ -51,6 +51,7 @@ class User(AbstractUser):
     profile_visibility = models.CharField(max_length=12, choices=VIS_CHOICES, default="everyone")
     searchable = models.BooleanField(default=True, help_text="Appear in search and people suggestions")
     show_read_receipts = models.BooleanField(default=True)
+    email_notifications = models.BooleanField("Email me about new notifications", default=True)
     auto_reply_enabled = models.BooleanField(default=False)
     auto_reply_text = models.CharField(max_length=300, blank=True)
     WA_VIS = [("connections", "My connections"), ("everyone", "Everyone"), ("hidden", "Nobody (hide the button)")]

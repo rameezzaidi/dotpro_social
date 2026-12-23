@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ads %}
+{% block extra_head %}{% adsense_script %}{% endblock %}
 {% block title %}{{ a.title|default:_("Untitled") }}{% endblock %}
 {% block main_class %}container art-page{% endblock %}
 {% block content %}
@@ -20,6 +21,7 @@
   </div>
   {% if toc %}<nav class="art-toc card"><b>{% trans "In this article" %}</b>{% for h in toc %}<a class="l{{ h.level }}" href="#{{ h.id }}">{{ h.text }}</a>{% endfor %}</nav>{% endif %}
   <div class="art-body rich">{{ body }}</div>
+  {% adsense_unit %}
   {% if a.tag_list %}<div class="chips art-tags">{% for t in a.tag_list %}<a class="chip" href="{% url 'articles:list' %}?tag={{ t }}">#{{ t }}</a>{% endfor %}</div>{% endif %}
   {% if a.is_published %}
   <div class="art-actions card">

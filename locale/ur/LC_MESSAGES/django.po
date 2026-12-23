@@ -2771,6 +2771,87 @@ msgid ""
 "Photos, videos, polls and the audience cannot be changed after posting."
 msgstr "پوسٹ کرنے کے بعد تصاویر، ویڈیوز، پولز اور آڈینس تبدیل نہیں ہو سکتے۔"
 
+msgid "Forgot password?"
+msgstr "پاسورڈ بھول گئے؟"
+
+msgid "Forgot your password?"
+msgstr "کیا آپ پاسورڈ بھول گئے؟"
+
+msgid "Send reset link"
+msgstr "ری سیٹ لنک بھیجیں"
+
+msgid "Check your email"
+msgstr "اپنا ای میل دیکھیں"
+
+msgid "Choose a new password"
+msgstr "نیا پاسورڈ منتخب کریں"
+
+msgid "Save new password"
+msgstr "نیا پاسورڈ محفوظ کریں"
+
+msgid "Password changed"
+msgstr "پاسورڈ تبدیل ہو گیا"
+
+msgid "Back to sign in"
+msgstr "سائن ان پر واپس"
+
+msgid "Continue with Google"
+msgstr "گوگل کے ساتھ جاری رکھیں"
+
+msgid "Your story"
+msgstr "آپ کی اسٹوری"
+
+msgid "Stories"
+msgstr "اسٹوریز"
+
+msgid "Add"
+msgstr "شامل کریں"
+
+msgid "Add to your story"
+msgstr "اپنی اسٹوری میں شامل کریں"
+
+msgid "Share to story"
+msgstr "اسٹوری میں شیئر کریں"
+
+msgid "Your story is live for 24 hours."
+msgstr "آپ کی اسٹوری 24 گھنٹے کے لیے لائیو ہے۔"
+
+msgid "Job alerts"
+msgstr "جاب الرٹس"
+
+msgid "Create alert"
+msgstr "الرٹ بنائیں"
+
+msgid "Your alerts"
+msgstr "آپ کے الرٹس"
+
+msgid "Paused"
+msgstr "موقوف"
+
+msgid "Pause"
+msgstr "روکیں"
+
+msgid "Resume"
+msgstr "دوبارہ شروع کریں"
+
+msgid "Hashtags"
+msgstr "ہیش ٹیگز"
+
+msgid "Following"
+msgstr "فالو کر رہے ہیں"
+
+msgid "Follow"
+msgstr "فالو کریں"
+
+msgid "Trending this week"
+msgstr "اس ہفتے ٹرینڈنگ"
+
+msgid "See all hashtags"
+msgstr "تمام ہیش ٹیگز دیکھیں"
+
+msgid "Email me about new notifications (when email is enabled)"
+msgstr "نئے نوٹیفکیشنز کے بارے میں مجھے ای میل کریں"
+
 msgid "Post analytics"
 msgstr "پوسٹ اینالیٹکس"
 

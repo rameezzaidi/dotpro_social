@@ -222,6 +222,14 @@ def for_you(user, limit=300):
     if boosted:  # boosted posts always get a chance, even if they are not among the newest
         have = {p.id for p in qs}
         qs += [p for p in base.filter(id__in=boosted) if p.id not in have]
+    from .models import HashtagFollow, PostTag
+
+    followed_tags = set(HashtagFollow.objects.filter(user=user).values_list("tag", flat=True))
+    tagged = set()
+    if followed_tags:  # posts with a hashtag you follow always get a chance too
+        have = {p.id for p in qs}
+        qs += [p for p in base.filter(tags__tag__in=followed_tags).distinct()[:60] if p.id not in have]
+        tagged = set(PostTag.objects.filter(tag__in=followed_tags, post__in=[p.id for p in qs]).values_list("post_id", flat=True))
     hid = hidden_post_ids(user)
     penalty = disliked_author_weight(user)
     qs = [p for p in qs if p.id not in hid]
@@ -242,6 +250,8 @@ def for_you(user, limit=300):
             score += 3
         if p.id in boosted:  # free boost: reaches beyond the author's network and skill matches
             score += 6.0
+        if p.id in tagged:  # a hashtag you follow
+            score += 4.0
         if not score:
             continue
         score += min(2.0, 0.25 * p.like_total + 0.35 * p.comment_total)

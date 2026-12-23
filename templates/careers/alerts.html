@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Job alerts" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="bell" %}</span><div><h1>{% trans "Job alerts" %}</h1><p class="muted small">{% trans "Get a notification when a new job matches what you are looking for." %}</p></div></div>
+{% include "careers/_tabs.html" with tab="alerts" %}
+<div class="card section">
+  <h3 class="h3">{% trans "New alert" %}</h3>
+  <form method="post" class="alert-form">{% csrf_token %}
+    <div class="alert-grid">
+      <div><label>{{ form.keywords.label }}</label>{{ form.keywords }}</div>
+      <div><label>{{ form.location.label }}</label>{{ form.location }}</div>
+      <div><label>{{ form.kind.label }}</label>{{ form.kind }}</div>
+      <div><label>{{ form.workplace.label }}</label>{{ form.workplace }}</div>
+    </div>
+    <button class="btn btn-primary" type="submit">{% trans "Create alert" %}</button>
+  </form>
+</div>
+<div class="card section">
+  <h3 class="h3">{% trans "Your alerts" %}</h3>
+  {% for a in alerts %}
+  <div class="alert-row">
+    <div><b>{{ a }}</b>{% if not a.active %} <span class="chip">{% trans "Paused" %}</span>{% endif %}</div>
+    <div class="alert-btns">
+      <form method="post" action="{% url 'careers:alert_action' a.pk 'toggle' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% if a.active %}{% trans "Pause" %}{% else %}{% trans "Resume" %}{% endif %}</button></form>
+      <form method="post" action="{% url 'careers:alert_action' a.pk 'delete' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete" %}</button></form>
+    </div>
+  </div>
+  {% empty %}<p class="muted">{% trans "No alerts yet." %}</p>{% endfor %}
+</div>
+{% endblock %}

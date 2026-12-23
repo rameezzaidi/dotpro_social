@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Hashtags" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="search" %}</span><div><h1>{% trans "Hashtags" %}</h1><p class="muted small">{% trans "Follow topics to see their posts in your feed." %}</p></div></div>
+{% if mine %}<div class="card section"><h3 class="h3">{% trans "Following" %}</h3><div class="tag-cloud">{% for t in mine %}<a class="chip" href="{% url 'feed:tag' t %}">#{{ t }}</a>{% endfor %}</div></div>{% endif %}
+<div class="card section"><h3 class="h3">{% trans "Trending this week" %}</h3>
+  {% for t in trending %}<a class="trend-row" href="{% url 'feed:tag' t.tag %}"><b>#{{ t.tag }}</b><span class="muted xs">{% blocktrans count n=t.n %}{{ n }} post{% plural %}{{ n }} posts{% endblocktrans %}</span></a>{% empty %}<p class="muted">{% trans "No trending hashtags yet." %}</p>{% endfor %}
+</div>
+{% endblock %}

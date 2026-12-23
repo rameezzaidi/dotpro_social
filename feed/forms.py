@@ -3,7 +3,7 @@ from django import forms
 from core.richtext import RichFormMixin
 from django.utils.translation import gettext_lazy as _
 
-from .models import Comment, Post
+from .models import Comment, Post, Story
 
 
 class PostForm(RichFormMixin, forms.ModelForm):
@@ -104,3 +104,10 @@ class PostEditForm(RichFormMixin, forms.ModelForm):
         if not body and not (self.instance.media.exists() or self.instance.image or self.instance.is_repost):
             raise forms.ValidationError(_("A post cannot be empty: add text or an attachment."))
         return body
+
+
+class StoryForm(forms.ModelForm):
+    class Meta:
+        model = Story
+        fields = ["image", "caption"]
+        widgets = {"caption": forms.TextInput(attrs={"placeholder": _("Add a caption (optional)"), "maxlength": 160})}

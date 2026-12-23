@@ -1,4 +1,5 @@
 {% load i18n %}
 {% if trending %}<div class="card section trending"><h3>{% trans "Trending hashtags" %}</h3>
   {% for t in trending %}<a class="trend-row" href="{% url 'feed:tag' t.tag %}"><b>#{{ t.tag }}</b><span class="muted xs">{% blocktrans count n=t.n %}{{ n }} post{% plural %}{{ n }} posts{% endblocktrans %}</span></a>{% endfor %}
+  <a class="muted xs" href="{% url 'feed:tags' %}">{% trans "See all hashtags" %}</a>
 </div>{% endif %}

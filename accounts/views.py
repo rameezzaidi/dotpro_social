@@ -33,6 +33,11 @@ class EmailLoginView(LoginView):
     authentication_form = EmailLoginForm
     redirect_authenticated_user = True
 
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["google_enabled"] = bool(settings.GOOGLE_CLIENT_ID and settings.GOOGLE_CLIENT_SECRET)
+        return ctx
+
     def form_valid(self, form):
         resp = super().form_valid(form)
         if not self.request.POST.get("remember"):

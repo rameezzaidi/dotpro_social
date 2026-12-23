@@ -40,6 +40,12 @@
       <a class="{% if scope == 'connections' %}active{% endif %}" href="?scope=connections">{% trans "My network" %}</a>
       <a class="{% if scope == 'all' %}active{% endif %}" href="?scope=all">{% trans "Discover" %}</a>
     </div>
+    <div class="stories" aria-label="{% trans 'Stories' %}">
+      <a class="story story-new" href="{% if has_own_story %}{% url 'feed:story_view' user.slug %}{% else %}{% url 'feed:story_new' %}{% endif %}">
+        <span class="story-ring {% if not has_own_story %}plain{% endif %}">{% include "partials/avatar.html" with u=user size="lg" %}{% if not has_own_story %}<i>{% include "partials/icon.html" with name="plus" %}</i>{% endif %}</span><b>{% trans "Your story" %}</b></a>
+      {% if has_own_story %}<a class="story" href="{% url 'feed:story_new' %}"><span class="story-ring plain story-new">{% include "partials/icon.html" with name="plus" %}</span><b>{% trans "Add" %}</b></a>{% endif %}
+      {% for u in stories %}{% if u.id != user.id %}<a class="story" href="{% url 'feed:story_view' u.slug %}"><span class="story-ring {% if not u.story_unseen %}plain{% endif %}">{% include "partials/avatar.html" with u=u size="lg" %}</span><b>{{ u.first_name|default:u.full_name }}</b></a>{% endif %}{% endfor %}
+    </div>
     <div class="card composer-fake">
       <div class="cf-row">
         {% include "partials/avatar.html" with u=user size="md" %}

@@ -78,6 +78,7 @@ class Notification(models.Model):
         ("live_scheduled", _("scheduled a live session")),
         ("live_started", _("is live now")),
         ("live_cancelled", _("cancelled a live session")),
+        ("job_alert", _("posted a job that matches your alert")),
         ("colleague_past", _("also added your company to their experience")),
     ]
 

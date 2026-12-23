@@ -3,7 +3,7 @@ from django import forms
 from core.richtext import RichFormMixin
 from django.utils.translation import gettext_lazy as _
 
-from .models import Application, Company, Job, Service, ServiceRequest
+from .models import JobAlert, Application, Company, Job, Service, ServiceRequest
 
 
 class CompanyForm(RichFormMixin, forms.ModelForm):
@@ -64,3 +64,9 @@ class ServiceRequestForm(RichFormMixin, forms.ModelForm):
         model = ServiceRequest
         fields = ["message", "budget"]
         widgets = {"message": forms.Textarea(attrs={"rows": 5})}
+
+
+class JobAlertForm(forms.ModelForm):
+    class Meta:
+        model = JobAlert
+        fields = ["keywords", "location", "kind", "workplace"]

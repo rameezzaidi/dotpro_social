@@ -3,7 +3,18 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from django.http import HttpResponse as _HttpResponse
+
+
+def _ads_txt(request):
+    from django.conf import settings as _s
+
+    pub = _s.ADSENSE_CLIENT.replace("ca-", "") if _s.ADSENSE_CLIENT else ""
+    return _HttpResponse(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n" if pub else "", content_type="text/plain")
+
+
 urlpatterns = [
+    path("ads.txt", _ads_txt),
     path("admin/", admin.site.urls),
     path("", include("core.urls")),
     path("", include("feed.urls")),

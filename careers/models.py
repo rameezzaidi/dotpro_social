@@ -177,3 +177,36 @@ class ServiceRequest(models.Model):
 
     class Meta:
         ordering = ["-created"]
+
+
+class JobAlert(models.Model):
+    """Saved search: the person is notified when a new job matches."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="job_alerts")
+    keywords = models.CharField(_("Keywords (title or skill)"), max_length=120, blank=True)
+    location = models.CharField(_("Location"), max_length=120, blank=True)
+    kind = models.CharField(_("Type"), max_length=12, choices=Job.KINDS, blank=True)
+    workplace = models.CharField(_("Workplace"), max_length=8, choices=Job.WORKPLACES, blank=True)
+    active = models.BooleanField(default=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created"]
+
+    def matches(self, job):
+        if self.kind and job.kind != self.kind:
+            return False
+        if self.workplace and job.workplace != self.workplace:
+            return False
+        if self.location and self.location.lower() not in (job.location or "").lower() and job.workplace != "remote":
+            return False
+        words = [w.lower() for w in self.keywords.replace(",", " ").split() if w.strip()]
+        if words:
+            hay = f"{job.title} {job.skills} {job.description}".lower()
+            if not any(w in hay for w in words):
+                return False
+        return True
+
+    def __str__(self):
+        bits = [self.keywords, self.location, self.get_kind_display() if self.kind else "", self.get_workplace_display() if self.workplace else ""]
+        return " · ".join(b for b in bits if b) or "Any job"

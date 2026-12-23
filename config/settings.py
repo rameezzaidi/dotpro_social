@@ -255,3 +255,24 @@ MAX_REEL_MB = 100
 MAX_REEL_SECONDS = 90
 VIDEO_PROCESS_ASYNC = not ON_VERCEL   # convert/poster in a background thread (needs ffmpeg on the server)
 MAX_DOC_MB = 25
+
+
+# ---- Phase 27: email, Google sign-in, AdSense (all optional, switched on by environment variables) ----
+SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")  # e.g. https://dotprosocial.vercel.app (used in emails)
+if os.environ.get("EMAIL_HOST"):
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = os.environ["EMAIL_HOST"]
+    EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+    EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+    EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+    EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") != "0"
+    EMAIL_TIMEOUT = 8
+    EMAIL_ENABLED = True
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # prints emails in the terminal (local development)
+    EMAIL_ENABLED = False
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "ProNet <no-reply@pronet.local>")
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
+GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
+ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-1234567890123456
+ADSENSE_SLOT = os.environ.get("ADSENSE_SLOT", "")

@@ -2744,6 +2744,87 @@ msgid ""
 "Photos, videos, polls and the audience cannot be changed after posting."
 msgstr "لا يمكن تغيير الصور والفيديو والاستطلاعات والجمهور بعد النشر."
 
+msgid "Forgot password?"
+msgstr "نسيت كلمة المرور؟"
+
+msgid "Forgot your password?"
+msgstr "هل نسيت كلمة المرور؟"
+
+msgid "Send reset link"
+msgstr "إرسال رابط الاستعادة"
+
+msgid "Check your email"
+msgstr "تحقق من بريدك الإلكتروني"
+
+msgid "Choose a new password"
+msgstr "اختر كلمة مرور جديدة"
+
+msgid "Save new password"
+msgstr "حفظ كلمة المرور الجديدة"
+
+msgid "Password changed"
+msgstr "تم تغيير كلمة المرور"
+
+msgid "Back to sign in"
+msgstr "العودة لتسجيل الدخول"
+
+msgid "Continue with Google"
+msgstr "المتابعة باستخدام Google"
+
+msgid "Your story"
+msgstr "قصتك"
+
+msgid "Stories"
+msgstr "القصص"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Add to your story"
+msgstr "أضف إلى قصتك"
+
+msgid "Share to story"
+msgstr "شارك في القصة"
+
+msgid "Your story is live for 24 hours."
+msgstr "قصتك متاحة لمدة 24 ساعة."
+
+msgid "Job alerts"
+msgstr "تنبيهات الوظائف"
+
+msgid "Create alert"
+msgstr "إنشاء تنبيه"
+
+msgid "Your alerts"
+msgstr "تنبيهاتك"
+
+msgid "Paused"
+msgstr "متوقف"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Resume"
+msgstr "استئناف"
+
+msgid "Hashtags"
+msgstr "الوسوم"
+
+msgid "Following"
+msgstr "تتابع"
+
+msgid "Follow"
+msgstr "تابع"
+
+msgid "Trending this week"
+msgstr "الأكثر تداولًا هذا الأسبوع"
+
+msgid "See all hashtags"
+msgstr "عرض كل الوسوم"
+
+msgid "Email me about new notifications (when email is enabled)"
+msgstr "أرسل لي بريدًا عن الإشعارات الجديدة"
+
 msgid "Post analytics"
 msgstr "تحليلات المنشورات"
 

@@ -26,6 +26,7 @@
       <div><label for="id_country">{% trans "Country" %}</label>{{ form.country }}{% for e in form.country.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
       <div><label for="id_timezone">{% trans "Time zone" %}</label>{{ form.timezone }}{% for e in form.timezone.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
     </div>
+    <label class="check-row"><input type="checkbox" name="email_notifications" {% if form.email_notifications.value %}checked{% endif %}> <span>{% trans "Email me about new notifications (when email is enabled)" %}</span></label>
     <div class="live-time">
       {% include "partials/icon.html" with name="clock" %}
       <div><b id="pref-time">--:--:--</b><small id="pref-date"></small></div>

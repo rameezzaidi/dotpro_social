@@ -2771,6 +2771,87 @@ msgid ""
 "Photos, videos, polls and the audience cannot be changed after posting."
 msgstr "पोस्ट के बाद फ़ोटो, वीडियो, पोल और ऑडियंस नहीं बदले जा सकते।"
 
+msgid "Forgot password?"
+msgstr "पासवर्ड भूल गए?"
+
+msgid "Forgot your password?"
+msgstr "क्या पासवर्ड भूल गए?"
+
+msgid "Send reset link"
+msgstr "रीसेट लिंक भेजें"
+
+msgid "Check your email"
+msgstr "अपना ईमेल देखें"
+
+msgid "Choose a new password"
+msgstr "नया पासवर्ड चुनें"
+
+msgid "Save new password"
+msgstr "नया पासवर्ड सहेजें"
+
+msgid "Password changed"
+msgstr "पासवर्ड बदल गया"
+
+msgid "Back to sign in"
+msgstr "साइन इन पर वापस"
+
+msgid "Continue with Google"
+msgstr "Google के साथ जारी रखें"
+
+msgid "Your story"
+msgstr "आपकी स्टोरी"
+
+msgid "Stories"
+msgstr "स्टोरीज़"
+
+msgid "Add"
+msgstr "जोड़ें"
+
+msgid "Add to your story"
+msgstr "अपनी स्टोरी में जोड़ें"
+
+msgid "Share to story"
+msgstr "स्टोरी में शेयर करें"
+
+msgid "Your story is live for 24 hours."
+msgstr "आपकी स्टोरी 24 घंटे के लिए लाइव है।"
+
+msgid "Job alerts"
+msgstr "जॉब अलर्ट"
+
+msgid "Create alert"
+msgstr "अलर्ट बनाएँ"
+
+msgid "Your alerts"
+msgstr "आपके अलर्ट"
+
+msgid "Paused"
+msgstr "रुका हुआ"
+
+msgid "Pause"
+msgstr "रोकें"
+
+msgid "Resume"
+msgstr "फिर शुरू करें"
+
+msgid "Hashtags"
+msgstr "हैशटैग"
+
+msgid "Following"
+msgstr "फ़ॉलो कर रहे हैं"
+
+msgid "Follow"
+msgstr "फ़ॉलो करें"
+
+msgid "Trending this week"
+msgstr "इस सप्ताह ट्रेंडिंग"
+
+msgid "See all hashtags"
+msgstr "सभी हैशटैग देखें"
+
+msgid "Email me about new notifications (when email is enabled)"
+msgstr "नई सूचनाओं के बारे में मुझे ईमेल करें"
+
 msgid "Post analytics"
 msgstr "पोस्ट एनालिटिक्स"
 

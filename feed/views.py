@@ -17,31 +17,28 @@ from network.services import attach_relations, connected_ids, suggestions
 from notifications.services import notify
 
 from .forms import CommentForm, PostForm
-from .models import Comment, CommentLike, Dislike, HiddenPost, Like, Post, PostView
+from .models import Comment, CommentLike, Dislike, HashtagFollow, HiddenPost, Like, Post, PostView, Story, StoryView
 from .services import comment_threads, hidden_post_ids, attach_extras, can_view_post, daily_series, feed_queryset, for_you, visible_to, record_impressions, share_count
 
 
-def story_users(user, limit=12):
-    """Instagram-style row: connections who posted in the last 36 hours (people with fresh activity first)."""
-    ids = connected_ids(user)
-    if not ids:
+def story_users(user, limit=14):
+    """People (you first, then connections) who have a photo story from the last 24 hours. Unseen ones come first."""
+    ids = connected_ids(user) | {user.id}
+    since = timezone.now() - timedelta(hours=24)
+    stories = list(Story.objects.filter(user_id__in=ids, created__gte=since).select_related("user").order_by("-created"))
+    if not stories:
         return []
-    since = timezone.now() - timedelta(hours=36)
-    rows = visible_to(feed_queryset(), user).filter(
-        author_id__in=ids, created__gte=since, company__isnull=True, group__isnull=True
-    ).order_by("-created").values_list("author_id", "is_reel")[:80]
-    order, reel = [], set()
-    for aid, is_reel in rows:
-        if aid not in order:
-            order.append(aid)
-        if is_reel:
-            reel.add(aid)
-    users = {u.id: u for u in user.__class__.objects.filter(id__in=order[:limit])}
+    seen = set(StoryView.objects.filter(viewer=user, story__in=stories).values_list("story_id", flat=True))
+    by_user = {}
+    for st in stories:
+        e = by_user.setdefault(st.user_id, {"user": st.user, "unseen": False, "latest": st.created})
+        if st.id not in seen and st.user_id != user.id:
+            e["unseen"] = True
+    rows = sorted(by_user.values(), key=lambda e: (e["user"].id != user.id, not e["unseen"], -e["latest"].timestamp()))
     out = []
-    for aid in order[:limit]:
-        if aid in users:
-            users[aid].story_reel = aid in reel
-            out.append(users[aid])
+    for e in rows[:limit]:
+        e["user"].story_unseen = e["unseen"]
+        out.append(e["user"])
     return out
 
 
@@ -78,6 +75,7 @@ def home(request):
         "feed/home.html",
         {
             "stories": story_users(request.user),
+            "has_own_story": Story.objects.filter(user=request.user, created__gte=timezone.now() - timedelta(hours=24)).exists(),
             "page": page,
             "posts": posts,
             "scope": scope,
@@ -339,7 +337,7 @@ def tag_detail(request, tag):
     record_impressions(posts, request.user)
     from .social import trending
 
-    return render(request, "feed/tag.html", {"tag": tag, "page": page, "posts": posts, "comment_form": CommentForm(), "trending": trending(7, 10)})
+    return render(request, "feed/tag.html", {"tag": tag, "page": page, "posts": posts, "comment_form": CommentForm(), "trending": trending(7, 10), "following": HashtagFollow.objects.filter(user=request.user, tag=tag).exists()})
 
 
 @login_required
@@ -546,3 +544,74 @@ def comment_like(request, pk):
     if not created:
         like.delete()
     return redirect(f"{c.post.get_absolute_url()}#c{c.pk}")
+
+
+# ---------- Phase 27: stories, hashtag follow ----------
+STORY_HOURS = 24
+
+
+@login_required
+def story_new(request):
+    from .forms import StoryForm
+
+    form = StoryForm(request.POST or None, request.FILES or None)
+    if request.method == "POST" and form.is_valid():
+        st = form.save(commit=False)
+        st.user = request.user
+        st.save()
+        messages.success(request, _("Your story is live for 24 hours."))
+        return redirect("feed:home")
+    return render(request, "feed/story_new.html", {"form": form})
+
+
+@login_required
+def story_view(request, slug):
+    from django.contrib.auth import get_user_model
+
+    owner = get_object_or_404(get_user_model(), slug=slug)
+    if owner.id != request.user.id:
+        from moderation.services import is_blocked_between
+
+        if owner.id not in connected_ids(request.user) or is_blocked_between(owner, request.user):
+            raise Http404
+    since = timezone.now() - timedelta(hours=STORY_HOURS)
+    items = list(Story.objects.filter(user=owner, created__gte=since))
+    if not items:
+        messages.info(request, _("No active stories."))
+        return redirect("feed:home")
+    if owner.id != request.user.id:
+        for st in items:
+            StoryView.objects.get_or_create(story=st, viewer=request.user)
+    viewers = {}
+    if owner.id == request.user.id:
+        for v in StoryView.objects.filter(story__in=items).select_related("viewer").order_by("-created"):
+            viewers.setdefault(v.story_id, []).append(v.viewer)
+    for st in items:
+        st.viewer_list = viewers.get(st.id, [])
+    return render(request, "feed/story_view.html", {"owner": owner, "stories": items, "mine": owner.id == request.user.id})
+
+
+@login_required
+@require_POST
+def story_delete(request, pk):
+    get_object_or_404(Story, pk=pk, user=request.user).delete()
+    messages.info(request, _("Story deleted."))
+    return redirect("feed:home")
+
+
+@login_required
+@require_POST
+def tag_follow(request, tag):
+    tag = tag.lower()[:40]
+    f, created = HashtagFollow.objects.get_or_create(user=request.user, tag=tag)
+    if not created:
+        f.delete()
+    return redirect("feed:tag", tag=tag)
+
+
+@login_required
+def tags_explore(request):
+    from .social import trending
+
+    mine = list(HashtagFollow.objects.filter(user=request.user).values_list("tag", flat=True))
+    return render(request, "feed/tags.html", {"trending": trending(7, 30), "mine": mine})

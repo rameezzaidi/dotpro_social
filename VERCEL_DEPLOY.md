@@ -49,3 +49,17 @@ python -c "from django.core.management.utils import get_random_secret_key as g; 
 | `JITSI_DOMAIN` | Optional. Your Jitsi server (for example `meet.yourdomain.com`). If you leave it out, `meet.jit.si` is used, which limits embedded rooms to about 5 minutes. |
 
 Run `NEON_UPDATE_live.sql` once in the Neon SQL Editor before the live pages are used.
+
+## Phase 27 — optional environment variables (Vercel → Settings → Environment Variables)
+
+| Variable | Purpose |
+|---|---|
+| `SITE_URL` | e.g. `https://dotprosocial.vercel.app` (links in emails) |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | SMTP for password reset + notification emails (e.g. Brevo/Gmail app password). Without them emails only print to the log. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | "Continue with Google". Redirect URI: `<SITE_URL>/auth/google/callback/` |
+| `ADSENSE_CLIENT` (`ca-pub-…`), `ADSENSE_SLOT` | Google AdSense on article pages; `/ads.txt` is served automatically |
+
+Before deploying run `NEON_UPDATE_phase27.sql` in the Neon SQL Editor (safe to re-run).
+
+Demo accounts: `python manage.py secure_demo_accounts` gives the public demo admin/moderator random passwords (printed once).
+Use `--all-demo` for every demo user, `--deactivate` to switch them off.

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Add to your story" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'feed:home' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Back to feed" %}</span></a>
+<div class="card section">
+  <h2 class="h3">{% trans "Add to your story" %}</h2>
+  <p class="muted small">{% trans "Your photo is visible to your connections for 24 hours." %}</p>
+  <form method="post" enctype="multipart/form-data" class="stack-form">{% csrf_token %}
+    {% for e in form.non_field_errors %}<div class="form-alert">{{ e }}</div>{% endfor %}
+    <div class="story-pick"><input type="file" name="image" accept="image/*" required id="story-file"><img id="story-prev" alt="" hidden></div>
+    {% for e in form.image.errors %}<p class="err">{{ e }}</p>{% endfor %}
+    {{ form.caption }}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Share to story" %}</button> <a class="btn btn-ghost" href="{% url 'feed:home' %}">{% trans "Cancel" %}</a></div>
+  </form>
+</div>
+<script>(function(){var f=document.getElementById("story-file"),p=document.getElementById("story-prev");if(f)f.addEventListener("change",function(){if(f.files[0]){p.src=URL.createObjectURL(f.files[0]);p.hidden=false;}});})();</script>
+{% endblock %}
