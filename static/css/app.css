@@ -1684,7 +1684,7 @@ html[data-theme=dark] .live-count{background:#16253a}html[data-theme=dark] .live
 .live-form .form-alert{padding:10px 12px;margin-bottom:12px;border-radius:10px;background:#fdf1f3;border:1px solid #f4c3cb;color:#a5142a}
 
 /* ===== Post text: small, calm, readable ===== */
-.post-body{margin:8px 0 6px!important;font-size:.92rem!important;line-height:1.58!important;color:var(--ink2,#2b3445);letter-spacing:.005em;font-weight:400}
+.post-body{margin-block:8px 6px!important;font-size:.92rem!important;line-height:1.58!important;color:var(--ink2,#2b3445);letter-spacing:.005em;font-weight:400}
 .post-body p{margin:.22em 0}
 .post-body strong,.post-body b{font-weight:650;color:var(--ink)}
 .post-body ul,.post-body ol{margin:.3em 0;padding-inline-start:1.3em}
