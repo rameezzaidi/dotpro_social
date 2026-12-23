@@ -18,7 +18,9 @@
       {% if stripe_on %}<button class="btn btn-primary btn-sm" name="gateway" value="stripe" type="submit">{% trans "Pay by card" %}</button>{% endif %}
       {% if demo_topup %}<button class="btn btn-outline btn-sm" type="submit">{% trans "Add" %}</button>{% endif %}</div></form>
     {% if manual_methods %}<details class="manual-pay"><summary>{% trans "Pay by EasyPaisa / JazzCash / Bank" %}</summary>
-      <ul class="small">{% for m in manual_methods %}<li>{{ m }}</li>{% endfor %}</ul>
+      <ol class="small manual-steps"><li>{% trans "Send the amount to one of these accounts:" %}</li></ol>
+      <ul class="small">{% for m in manual_methods %}<li><strong>{{ m }}</strong></li>{% endfor %}</ul>
+      <p class="muted xs">{% trans "Then enter the same amount, the transaction ID from your receipt and a screenshot. Each transaction ID can be used only once. We credit your wallet after checking (usually within a few hours)." %}</p>
       <form method="post" action="{% url 'creator:pay_manual' %}" enctype="multipart/form-data">{% csrf_token %}{% include "partials/form_fields.html" with form=manual_form %}<div class="form-actions"><button class="btn btn-primary btn-sm" type="submit">{% trans "Send payment proof" %}</button></div></form></details>{% endif %}
     {% if orders %}<div class="pay-orders">{% for o in orders %}<div class="person"><span>{{ o.amount }} {{ o.currency|upper }} · {{ o.get_provider_display|default:o.provider }}</span><span class="chip {% if o.status == 'paid' %}chip-ok{% endif %}">{{ o.get_status_display }}</span></div>{% endfor %}</div>{% endif %}
   </div>

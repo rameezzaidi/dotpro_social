@@ -91,3 +91,7 @@ Run `NEON_UPDATE_phase29_30_31.sql` in the Neon SQL Editor once. It creates the 
 
 ## PKR (rupees) mode
 Set `PAYMENT_CURRENCY=pkr` in Vercel and Redeploy. Donation presets become Rs 500 / 1000 / 2500 / 5000 and the minimum donation defaults to Rs 500 (override with `MIN_DONATION`). Keep `MANUAL_PAY_DETAILS` set so EasyPaisa/JazzCash top-ups work.
+
+## Phase 33 - EasyPaisa/JazzCash manual payments hardened
+See EASYPAISA_GUIDE.md. Neon SQL (one row, safe to run twice):
+`INSERT INTO django_migrations (app, name, applied) SELECT 'notifications','0018_payment_kinds',now() WHERE NOT EXISTS (SELECT 1 FROM django_migrations WHERE app='notifications' AND name='0018_payment_kinds');`

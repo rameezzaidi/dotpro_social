@@ -158,8 +158,12 @@ def pay_manual(request):
         return redirect("creator:hub")
     f = ManualPaymentForm(request.POST, request.FILES)
     if f.is_valid():
-        payments.submit_manual(request.user, f.cleaned_data["amount"], f.cleaned_data["method"], f.cleaned_data["reference"], f.cleaned_data["proof"])
-        messages.success(request, _("Payment proof received. We will credit your wallet after checking it."))
+        try:
+            payments.submit_manual(request.user, f.cleaned_data["amount"], f.cleaned_data["method"], f.cleaned_data["reference"], f.cleaned_data["proof"])
+        except (payments.ManualPaymentError, services.WalletError) as e:
+            messages.error(request, _(str(e)))
+        else:
+            messages.success(request, _("Payment proof received. We will credit your wallet after checking it."))
     else:
         messages.error(request, _("Please check the payment form (amount, reference and a screenshot under 4 MB)."))
     return redirect("creator:hub")

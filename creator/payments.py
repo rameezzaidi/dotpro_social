@@ -133,7 +133,31 @@ def handle_stripe_event(event):
     return changed
 
 
+class ManualPaymentError(Exception):
+    pass
+
+
+MAX_OPEN_PROOFS = 5
+
+
 def submit_manual(user, amount, method, reference, proof):
+    """Create a manual-payment order for staff review. The same transaction ID can never be claimed twice."""
+    from django.contrib.auth import get_user_model
+
+    from notifications.services import notify
+
     amount = clean_amount(amount)
-    return PaymentOrder.objects.create(user=user, provider=PaymentOrder.MANUAL, amount=amount, currency=settings.PAYMENT_CURRENCY,
+    reference = " ".join((reference or "").split())
+    if not reference:
+        raise ManualPaymentError("Enter the transaction ID from your EasyPaisa/JazzCash/bank receipt.")
+    live = PaymentOrder.objects.filter(provider=PaymentOrder.MANUAL).exclude(status__in=[PaymentOrder.REJECTED, PaymentOrder.FAILED])
+    if live.filter(reference__iexact=reference).exists():
+        raise ManualPaymentError("This transaction ID was already submitted. Each payment can be used only once.")
+    if live.filter(user=user, status=PaymentOrder.REVIEW).count() >= MAX_OPEN_PROOFS:
+        raise ManualPaymentError("You already have several proofs waiting for review. Please wait for them to be checked.")
+    order = PaymentOrder.objects.create(user=user, provider=PaymentOrder.MANUAL, amount=amount, currency=settings.PAYMENT_CURRENCY,
                                       status=PaymentOrder.REVIEW, method=method[:60], reference=reference[:120], proof=proof)
+    for staff in get_user_model().objects.filter(is_staff=True, is_active=True)[:10]:
+        if staff.pk != user.pk:
+            notify(staff, user, "payment_review", link="/admin/creator/paymentorder/?status__exact=review", note=f"{order.amount} {order.currency.upper()}")
+    return order

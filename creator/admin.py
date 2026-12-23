@@ -1,5 +1,7 @@
 from django.contrib import admin, messages
 
+from notifications.services import notify
+
 from . import payments
 from .models import PaymentOrder, PayoutRequest, Product, Purchase, Tip, Transaction, Wallet
 
@@ -23,11 +25,16 @@ class PaymentOrderAdmin(admin.ModelAdmin):
         for o in queryset.filter(provider=PaymentOrder.MANUAL, status__in=[PaymentOrder.REVIEW, PaymentOrder.PENDING]):
             _, changed = payments.mark_paid(o.pk, note=f"{o.method or 'Manual'} payment {o.reference}")
             n += int(changed)
+            if changed:
+                notify(o.user, request.user, "wallet_credited", link="/creator/", note=f"{o.amount} {o.currency.upper()}")
         self.message_user(request, f"{n} payment(s) approved and credited.", messages.SUCCESS)
 
     @admin.action(description="Reject selected manual payments")
     def reject(self, request, queryset):
-        n = queryset.filter(provider=PaymentOrder.MANUAL, status=PaymentOrder.REVIEW).update(status=PaymentOrder.REJECTED)
+        todo = list(queryset.filter(provider=PaymentOrder.MANUAL, status=PaymentOrder.REVIEW).select_related("user"))
+        n = queryset.filter(pk__in=[o.pk for o in todo]).update(status=PaymentOrder.REJECTED)
+        for o in todo:
+            notify(o.user, request.user, "payment_rejected", link="/creator/", note=f"{o.amount} {o.currency.upper()}")
         self.message_user(request, f"{n} payment(s) rejected.", messages.WARNING)
 
 

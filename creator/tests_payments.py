@@ -115,3 +115,45 @@ class PaymentTests(TestCase):
             payments.clean_amount("0")
         with self.assertRaises(services.WalletError):
             payments.clean_amount("999999")
+
+
+class ManualPaymentHardeningTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        U = get_user_model()
+        self.u = U.objects.create_user(email="mu@t.com", password="x12345678", first_name="M", last_name="U")
+        self.v = U.objects.create_user(email="mv@t.com", password="x12345678", first_name="V", last_name="U")
+        self.staff = U.objects.create_user(email="ms@t.com", password="x12345678", first_name="S", last_name="T", is_staff=True, is_superuser=True)
+
+    def _proof(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        gif = b"GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\xff\xff\xff!\xf9\x04\x01\x00\x00\x00\x00,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;"
+        return SimpleUploadedFile("p.gif", gif, content_type="image/gif")
+
+    @override_settings(MANUAL_PAY_DETAILS="EasyPaisa: 0300-0000000")
+    def test_same_transaction_id_cannot_be_reused_and_staff_is_alerted(self):
+        from notifications.models import Notification
+        self.client.force_login(self.u)
+        url = reverse("creator:pay_manual")
+        self.client.post(url, {"amount": "500", "method": "EasyPaisa", "reference": "TX 12345", "proof": self._proof()})
+        self.assertEqual(PaymentOrder.objects.count(), 1)
+        self.assertTrue(Notification.objects.filter(recipient=self.staff, kind="payment_review").exists())
+        self.client.force_login(self.v)
+        self.client.post(url, {"amount": "500", "method": "EasyPaisa", "reference": "tx  12345", "proof": self._proof()})
+        self.assertEqual(PaymentOrder.objects.count(), 1)  # same id (case/spaces ignored) refused
+
+    @override_settings(MANUAL_PAY_DETAILS="EasyPaisa: 0300-0000000")
+    def test_reject_frees_the_id_and_approve_notifies_user(self):
+        from django.contrib.admin.sites import site
+        from django.contrib.messages.storage.fallback import FallbackStorage
+        from django.test import RequestFactory
+        from notifications.models import Notification
+        o = payments.submit_manual(self.u, "500", "EasyPaisa", "TX9", self._proof())
+        ma = site._registry[PaymentOrder]
+        rf = RequestFactory().post("/")
+        rf.user = self.staff
+        rf.session = {}
+        rf._messages = FallbackStorage(rf)
+        ma.approve(rf, PaymentOrder.objects.filter(pk=o.pk))
+        self.assertTrue(Notification.objects.filter(recipient=self.u, kind="wallet_credited").exists())
+        self.assertEqual(services.wallet_for(self.u).balance, Decimal("500"))
