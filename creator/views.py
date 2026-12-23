@@ -30,7 +30,7 @@ def hub(request):
         "purchases": request.user.purchases.select_related("product", "product__seller")[:8],
         "payout_form": PayoutForm(), "topup_form": AmountForm(),
         "demo_topup": payments.demo_topup_allowed(), "stripe_on": payments.stripe_enabled(), "manual_methods": payments.manual_methods(),
-        "manual_form": ManualPaymentForm(), "orders": request.user.payment_orders.all()[:6],
+        "manual_form": ManualPaymentForm(), "art_donations": request.user.article_donations_received.filter(status="paid").select_related("article", "donor")[:8], "orders": request.user.payment_orders.all()[:6],
     }
     return render(request, "creator/hub.html", ctx)
 

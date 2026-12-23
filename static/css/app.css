@@ -1799,3 +1799,9 @@ html[data-theme=dark] .post-collapsed{background:#1b2233}
 .pay-orders{margin-top:12px}
 .story-pick input[type=file]{padding:8px;border:1px dashed var(--border);border-radius:10px;background:var(--surface)}
 .badge.bump{animation:cntBump .35s ease}.badge[hidden]{display:none!important}
+
+.donate{margin-top:18px}.donate .amt-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.donate .amt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.donate .amt span{display:inline-block;padding:8px 16px;border:1px solid var(--border);border-radius:999px;cursor:pointer;font-weight:600;transition:.15s}
+.donate .amt input:checked+span{background:var(--brand,#2563eb);border-color:var(--brand,#2563eb);color:#fff;box-shadow:0 6px 16px -8px var(--brand,#2563eb)}
+.donate .amt-custom{width:96px}.donate input[name=message]{width:100%;margin:6px 0}

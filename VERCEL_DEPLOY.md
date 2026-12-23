@@ -74,3 +74,11 @@ Use `--all-demo` for every demo user, `--deactivate` to switch them off.
 
 As soon as Stripe or manual payments are configured, the free demo top-up button disappears.
 Run `NEON_UPDATE_phase28.sql` (after the Phase 26 and 27 files).
+
+## Phase 29 — article donations
+
+Readers can donate (minimum `MIN_DONATION`, default 5) from the "Enjoyed this article?" box under every article, by card (Stripe) or from their wallet.
+The author gets the amount minus the platform fee in their wallet. Uses the same Stripe keys and webhook as wallet top-ups (Phase 28).
+Test it with Stripe TEST keys (`sk_test_...`, webhook secret of a test-mode endpoint) and card `4242 4242 4242 4242`, any future date, any CVC.
+Test accounts: `python manage.py setup_test_accounts --password "YourTestPass#1"` creates writer@test.pronet and reader@test.pronet (reader has test wallet money).
+Run `NEON_UPDATE_phase29.sql` after the Phase 26-28 files.

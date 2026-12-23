@@ -101,3 +101,30 @@ class Saved(models.Model):
             models.UniqueConstraint(fields=["user", "article"], condition=models.Q(article__isnull=False), name="uniq_saved_article"),
             models.UniqueConstraint(fields=["user", "post"], condition=models.Q(post__isnull=False), name="uniq_saved_post"),
         ]
+
+
+class ArticleDonation(models.Model):
+    """A reader supports an article's author (minimum amount in settings.MIN_DONATION). Paid by card (Stripe) or from the wallet."""
+
+    PENDING, PAID, FAILED = "pending", "paid", "failed"
+    STATUS = [(PENDING, "Pending"), (PAID, "Paid"), (FAILED, "Failed")]
+
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="donations")
+    donor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="article_donations_sent")
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="article_donations_received")
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    fee = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    currency = models.CharField(max_length=3, default="usd")
+    method = models.CharField(max_length=10, default="card")   # card | wallet
+    status = models.CharField(max_length=10, choices=STATUS, default=PENDING, db_index=True)
+    external_id = models.CharField(max_length=120, blank=True, db_index=True)
+    message = models.CharField(max_length=140, blank=True)
+    anonymous = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True)
+    paid_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created", "-id"]
+
+    def __str__(self):
+        return f"{self.donor} -> {self.article_id} {self.amount} {self.status}"

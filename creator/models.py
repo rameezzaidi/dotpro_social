@@ -16,7 +16,7 @@ class Wallet(models.Model):
 
 class Transaction(models.Model):
     KINDS = [
-        ("topup", _("Top-up (demo)")), ("topup_paid", _("Wallet top-up")), ("purchase", _("Purchase")), ("sale", _("Sale")),
+        ("topup", _("Top-up (demo)")), ("topup_paid", _("Wallet top-up")), ("art_donation", _("Article donation")), ("purchase", _("Purchase")), ("sale", _("Sale")),
         ("tip_sent", _("Tip sent")), ("tip_received", _("Tip received")),
         ("payout", _("Payout")), ("payout_refund", _("Payout refund")),
         ("escrow_fund", _("Escrow funded")), ("escrow_release", _("Escrow payment")), ("escrow_refund", _("Escrow refund")),

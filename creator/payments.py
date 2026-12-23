@@ -109,7 +109,16 @@ def handle_stripe_event(event):
     obj = event.get("data", {}).get("object", {})
     if obj.get("payment_status") != "paid":
         return False
-    oid = (obj.get("metadata") or {}).get("order_id") or obj.get("client_reference_id")
+    meta = obj.get("metadata") or {}
+    if str(meta.get("donation_id", "")).isdigit():
+        from articles.donations import mark_card_paid
+        from articles.models import ArticleDonation
+
+        try:
+            return mark_card_paid(int(meta["donation_id"]), obj)
+        except ArticleDonation.DoesNotExist:
+            return False
+    oid = meta.get("order_id") or obj.get("client_reference_id")
     if not oid or not str(oid).isdigit():
         return False
     try:

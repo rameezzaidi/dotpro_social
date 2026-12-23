@@ -78,6 +78,7 @@ def article_detail(request, slug):
         "a": article, "body": html, "toc": toc if len(toc) >= 3 else [], "comments": comments, "more": more, "related": related,
         "liked": ArticleLike.objects.filter(article=article, user=request.user).exists(), "like_total": article.likes.count(),
         "saved": Saved.objects.filter(article=article, user=request.user).exists(), "is_owner": mine,
+        **_donation_ctx(article, request.user, mine),
     })
 
 
@@ -261,3 +262,54 @@ def saved_list(request):
     if posts:
         attach_extras(posts, request.user)
     return render(request, "articles/saved.html", {"items": items, "tab": tab})
+
+
+@login_required
+@require_POST
+def article_donate(request, pk):
+    from django.urls import reverse
+
+    from creator import payments as pay
+
+    from . import donations
+
+    article = get_object_or_404(Article.objects.select_related("author"), pk=pk)
+    if not article.is_published:
+        raise Http404
+    method = request.POST.get("method", "card")
+    amount = request.POST.get("amount_custom") or request.POST.get("amount")
+    msg, anon = request.POST.get("message", ""), bool(request.POST.get("anonymous"))
+    try:
+        if method == "card":
+            if not pay.stripe_enabled():
+                raise donations.DonationError(_("Card payments are not enabled yet."))
+            base = request.build_absolute_uri("/")[:-1]
+            back = base + article.get_absolute_url()
+            return redirect(donations.start_card(article, request.user, amount, msg, anon, back + "?donated=1", back))
+        donations.pay_from_wallet(article, request.user, amount, msg, anon)
+        messages.success(request, _("Thank you! Your donation was sent to the author."))
+    except donations.DonationError as e:
+        messages.error(request, str(e))
+    return redirect(article)
+
+
+def _donation_ctx(article, user, mine):
+    from django.db.models import Sum
+
+    from creator import payments as pay
+    from creator import services as wallet
+
+    from . import donations
+    from .models import ArticleDonation
+
+    paid = article.donations.filter(status=ArticleDonation.PAID)
+    agg = paid.aggregate(t=Sum("amount"))
+    ctx = {
+        "don_min": donations.minimum(), "don_card": pay.stripe_enabled(), "don_total": agg["t"] or 0, "don_count": paid.count(),
+        "don_enabled": article.is_published and not mine,
+        "don_recent": [d for d in paid.select_related("donor")[:5]],
+    }
+    if user.is_authenticated:
+        ctx["don_balance"] = wallet.wallet_for(user).balance
+        ctx["don_fee"] = wallet.fee_percent()
+    return ctx

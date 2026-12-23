@@ -41,6 +41,28 @@
   {% endif %}
   {% if more or related %}<section class="art-more"><h3>{% if more %}{% blocktrans with n=a.author.first_name %}More from {{ n }}{% endblocktrans %}{% else %}{% trans "Related articles" %}{% endif %}</h3><div class="art-grid">{% for a in more %}{% include "articles/_card.html" %}{% endfor %}{% if not more %}{% for a in related %}{% include "articles/_card.html" %}{% endfor %}{% endif %}</div></section>{% endif %}
 </article>
+  <section class="card section donate" id="donate">
+    <h3>{% trans "Enjoyed this article?" %}</h3>
+    {% if don_count %}<p class="muted small">{% blocktrans with n=don_count t=don_total %}{{ n }} supporter(s) have donated {{ t }} to the author.{% endblocktrans %}</p>{% endif %}
+    {% if don_enabled %}
+    <form method="post" action="{% url 'articles:donate' a.pk %}" class="donate-form">{% csrf_token %}
+      <div class="amt-row">        <label class="amt"><input type="radio" name="amount" value="5" checked><span>$5</span></label>
+        <label class="amt"><input type="radio" name="amount" value="10"><span>$10</span></label>
+        <label class="amt"><input type="radio" name="amount" value="25"><span>$25</span></label>
+        <label class="amt"><input type="radio" name="amount" value="50"><span>$50</span></label>
+        <input class="amt-custom" type="number" name="amount_custom" min="{{ don_min }}" step="1" placeholder="{% trans 'Other' %}">
+      </div>
+      <input type="text" name="message" maxlength="140" placeholder="{% trans 'Say thanks (optional)' %}">
+      <label class="check-row"><input type="checkbox" name="anonymous"> <span>{% trans "Donate anonymously" %}</span></label>
+      <p class="muted xs">{% blocktrans with m=don_min f=don_fee %}Minimum {{ m }}. The author receives the amount minus the {{ f }}% platform fee.{% endblocktrans %}</p>
+      <div class="form-actions">
+        {% if don_card %}<button class="btn btn-primary" type="submit" name="method" value="card">{% trans "Donate by card" %}</button>{% endif %}
+        <button class="btn btn-outline" type="submit" name="method" value="wallet">{% trans "Pay from wallet" %} ({{ don_balance }})</button>
+      </div>
+    </form>
+    {% elif is_owner %}<p class="muted small">{% trans "Readers can support you from here (minimum 5)." %}</p>{% endif %}
+  </section>
+
 {% endblock %}
 {% block scripts %}<script>
 (function(){var bar=document.querySelector(".read-bar i"),art=document.querySelector(".art-body");if(!bar||!art)return;
