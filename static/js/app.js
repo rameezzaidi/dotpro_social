@@ -122,28 +122,112 @@
     });
   });
 
-  // Composer: attachments (photos, video, documents) with removable chips
+  // Composer: attachments (photos, video, documents) with thumbnails, drag and drop, paste and removable chips
   document.querySelectorAll("input.js-attach").forEach(function (inp) {
+    if (inp.dataset.attInit) return; inp.dataset.attInit = "1";
     var form = inp.closest("form"), box = form && form.querySelector(".att-list"); if (!box) return;
-    var max = parseInt(inp.dataset.max || "8", 10), files = [];
+    var max = parseInt(inp.dataset.max || "8", 10), files = [], urls = [];
     function fmt(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
-    function kind(f) { var e = f.name.split(".").pop().toLowerCase(); return /^(jpe?g|png|gif|webp)$/.test(e) ? "🖼" : /^(mp4|webm|mov|m4v)$/.test(e) ? "🎬" : "📄"; }
+    function ext(f) { return f.name.split(".").pop().toLowerCase(); }
+    function isImg(f) { return /^(jpe?g|png|gif|webp)$/.test(ext(f)); }
+    function kind(f) { return isImg(f) ? "🖼" : /^(mp4|webm|mov|m4v)$/.test(ext(f)) ? "🎬" : "📄"; }
     function sync() {
       var dt = new DataTransfer(); files.forEach(function (f) { dt.items.add(f); }); inp.files = dt.files;
+      urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = [];
       box.innerHTML = ""; box.hidden = !files.length;
       files.forEach(function (f, i) {
         var c = document.createElement("span"); c.className = "att-chip";
-        var t = document.createElement("span"); t.textContent = kind(f) + " " + f.name.slice(0, 28) + " · " + fmt(f.size);
+        if (isImg(f)) {
+          var u = URL.createObjectURL(f); urls.push(u); c.classList.add("has-thumb");
+          var im = document.createElement("img"); im.src = u; im.alt = ""; im.className = "att-thumb"; c.appendChild(im);
+        }
+        var t = document.createElement("span"); t.textContent = (isImg(f) ? "" : kind(f) + " ") + f.name.slice(0, 28) + " · " + fmt(f.size);
         var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Remove"); x.textContent = "×";
         x.addEventListener("click", function () { files.splice(i, 1); sync(); });
         c.appendChild(t); c.appendChild(x); box.appendChild(c);
       });
     }
-    inp.addEventListener("change", function () {
-      Array.prototype.forEach.call(inp.files, function (f) { if (files.length < max) files.push(f); });
+    function add(list) {
+      var n = 0; Array.prototype.forEach.call(list, function (f) { if (files.length < max) { files.push(f); n++; } });
+      if (list.length > n && window.ProUI) ProUI.toast((T.attMax || "You can attach up to") + " " + max, "info");
       sync();
+    }
+    inp.addEventListener("change", function () { add(inp.files); });
+    inp._addFiles = add;
+    // drag and drop anywhere on the composer (or the dashed drop zone)
+    var depth = 0, host = form.closest("dialog") || form;
+    function hasFiles(e) { var t = e.dataTransfer && e.dataTransfer.types; return t && Array.prototype.indexOf.call(t, "Files") >= 0; }
+    form.addEventListener("dragenter", function (e) { if (hasFiles(e)) { depth++; form.classList.add("drag-over"); } });
+    form.addEventListener("dragover", function (e) { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
+    form.addEventListener("dragleave", function (e) { if (hasFiles(e) && --depth <= 0) { depth = 0; form.classList.remove("drag-over"); } });
+    form.addEventListener("drop", function (e) {
+      if (!hasFiles(e)) return; e.preventDefault(); depth = 0; form.classList.remove("drag-over");
+      add(e.dataTransfer.files);
     });
+    form.addEventListener("paste", function (e) {
+      var items = (e.clipboardData && e.clipboardData.files) || []; var imgs = [];
+      Array.prototype.forEach.call(items, function (f) { if (/^image\//.test(f.type)) imgs.push(f.name ? f : new File([f], "pasted-" + Date.now() + ".png", { type: f.type })); });
+      if (imgs.length) { e.preventDefault(); add(imgs); }
+    });
+    var dz = form.querySelector(".pd-drop");
+    if (dz) {
+      dz.addEventListener("click", function () { inp.click(); });
+      dz.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+    }
   });
+
+  // "Start a post" popup (LinkedIn style): audience selector, country picker, drag and drop zone
+  (function () {
+    var dlg = document.getElementById("post-dialog"); if (!dlg || dlg.dataset.pdInit) return; dlg.dataset.pdInit = "1";
+    var f = dlg.querySelector("form"), aInput = f.querySelector(".pd-aud-input"), panel = f.querySelector(".pd-aud-panel"), main = f.querySelector(".pd-main"), bar = f.querySelector(".pd-bar");
+    var regBox = f.querySelector(".pd-regions"), regs = f.querySelectorAll('input[name=regions]'), label = f.querySelector(".pd-aud-label"), cnt = f.querySelector(".pd-reg-count");
+    function chosen() { return Array.prototype.filter.call(regs, function (c) { return c.checked; }); }
+    function refresh() {
+      var v = (f.querySelector("input[name=pd_aud]:checked") || {}).value || "public";
+      aInput.value = v; regBox.hidden = v !== "regions";
+      var n = chosen().length;
+      cnt.textContent = n ? n + " " + f.dataset.lRegions : "";
+      var ch = chosen(), nm = n === 1 ? (ch[0].parentNode.textContent || "").trim() : "";
+      label.textContent = v === "public" ? f.dataset.lPublic : v === "connections" ? f.dataset.lConnections : (nm || (n ? n + " " + f.dataset.lRegions : f.dataset.lRegions));
+    }
+    function togglePanel(show) { panel.hidden = !show; main.hidden = show; bar.hidden = show; }
+    f.querySelector(".pd-aud-btn").addEventListener("click", function () { togglePanel(panel.hidden); });
+    f.querySelector(".pd-aud-done").addEventListener("click", function () {
+      var v = aInput.value;
+      if (v === "regions" && !chosen().length) { if (window.ProUI) ProUI.toast(T.pickCountry || "Choose at least one country.", "error"); return; }
+      togglePanel(false);
+    });
+    f.querySelectorAll("input[name=pd_aud]").forEach(function (r) { r.addEventListener("change", refresh); });
+    regs.forEach(function (c) { c.addEventListener("change", refresh); });
+    var search = f.querySelector(".pd-reg-search");
+    if (search) search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase();
+      f.querySelectorAll(".pd-reg").forEach(function (l) { l.hidden = q && l.dataset.name.indexOf(q) < 0; });
+    });
+    var my = f.querySelector(".pd-my-country");
+    if (my) my.addEventListener("click", function () {
+      var code = f.dataset.myCountry; regs.forEach(function (c) { c.checked = c.value === code; }); refresh();
+    });
+    function close() { if (dlg.open) dlg.close(); }
+    f.querySelector(".pd-close").addEventListener("click", close);
+    dlg.addEventListener("mousedown", function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener("close", function () { togglePanel(false); });
+    f.addEventListener("submit", function (e) {
+      if (aInput.value === "regions" && !chosen().length) { e.preventDefault(); togglePanel(true); if (window.ProUI) ProUI.toast(T.pickCountry || "Choose at least one country.", "error"); }
+    });
+    document.querySelectorAll(".js-open-post").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!dlg.open) dlg.showModal();
+        var what = b.dataset.open;
+        setTimeout(function () {
+          if (what === "media") { var i = f.querySelector("input.js-attach"); if (i) i.click(); }
+          else if (what === "poll") { var p = f.querySelector(".js-poll-toggle"); if (p && !p.classList.contains("on")) p.click(); }
+          else { var ed = f.querySelector(".rte-area") || f.querySelector("textarea"); if (ed) ed.focus(); }
+        }, 30);
+      });
+    });
+    refresh();
+  })();
 
   // Composer: poll box (inputs are disabled while hidden so empty polls are never sent)
   document.querySelectorAll(".js-poll-toggle").forEach(function (b) {

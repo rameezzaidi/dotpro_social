@@ -2410,6 +2410,75 @@ msgstr "أضف إلى خلاصتك"
 msgid "Start a post"
 msgstr "ابدأ منشوراً"
 
+msgid "Media"
+msgstr "وسائط"
+
+msgid "Write article"
+msgstr "اكتب مقالاً"
+
+msgid "Anyone"
+msgstr "أي شخص"
+
+msgid "Connections only"
+msgstr "الاتصالات فقط"
+
+msgid "countries"
+msgstr "دول"
+
+msgid "Who can see your post?"
+msgstr "من يمكنه رؤية منشورك؟"
+
+msgid ""
+"Choose the audience for this post. Posts with a limited audience cannot be "
+"reposted."
+msgstr ""
+"اختر جمهور هذا المنشور. لا يمكن إعادة نشر المنشورات ذات الجمهور المحدود."
+
+msgid "Everyone on ProNet"
+msgstr "الجميع على ProNet"
+
+msgid "Only people you are connected with"
+msgstr "فقط الأشخاص المتصلون بك"
+
+msgid "Selected countries"
+msgstr "دول محددة"
+
+msgid "Only people whose profile country you select"
+msgstr "فقط الأشخاص الذين تحدد دولة ملفهم"
+
+msgid "Search countries"
+msgstr "ابحث عن دولة"
+
+msgid "My country"
+msgstr "بلدي"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Drag and drop photos or files here"
+msgstr "اسحب الصور أو الملفات وأفلتها هنا"
+
+msgid "or click to browse (photos, video, PDF, Office files)"
+msgstr "أو انقر للتصفح (صور، فيديو، PDF، ملفات Office)"
+
+msgid "Drop to attach"
+msgstr "أفلت للإرفاق"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Choose at least one country for this audience."
+msgstr "اختر دولة واحدة على الأقل لهذا الجمهور."
+
+msgid "This post has a limited audience and cannot be shared."
+msgstr "هذا المنشور له جمهور محدود ولا يمكن مشاركته."
+
+msgid "Visible to connections only"
+msgstr "مرئي للاتصالات فقط"
+
+msgid "Visible only in selected countries"
+msgstr "مرئي فقط في دول محددة"
+
 msgid "Post analytics"
 msgstr "تحليلات المنشورات"
 

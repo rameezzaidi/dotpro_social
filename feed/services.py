@@ -35,7 +35,29 @@ def visible_to(qs, user):
     from moderation.services import posts_for
 
     qs = posts_for(qs, user)
-    return qs.filter(Q(group__isnull=True) | Q(group__members__user=user, group__members__status="active"))
+    qs = qs.filter(Q(group__isnull=True) | Q(group__members__user=user, group__members__status="active"))
+    return audience_filter(qs, user)
+
+
+def audience_filter(qs, user):
+    """Honour the audience chosen by the author: public / connections only / selected countries."""
+    from network.services import connected_ids
+
+    cond = Q(audience="public") | Q(author=user) | Q(audience="connections", author_id__in=connected_ids(user))
+    country = (getattr(user, "country", "") or "").upper()
+    if country:
+        cond |= Q(audience="regions", regions__contains=f",{country},")
+    return qs.filter(cond)
+
+
+def can_see_audience(user, post):
+    if post.audience == "public" or post.author_id == user.id or user.is_staff:
+        return True
+    if post.audience == "connections":
+        from network.services import connected_ids
+
+        return post.author_id in connected_ids(user)
+    return bool(user.country) and user.country.upper() in post.region_codes
 
 
 def can_view_post(user, post):
@@ -44,6 +66,8 @@ def can_view_post(user, post):
     if post.author_id != user.id and not user.is_staff:
         if post.mod_state or post.author.restriction in ("suspend", "ban") or is_blocked_between(user, post.author):
             return False
+    if not can_see_audience(user, post):
+        return False
     if not post.group_id:
         return True
     g = post.group

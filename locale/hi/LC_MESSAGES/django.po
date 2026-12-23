@@ -2437,6 +2437,75 @@ msgstr "अपनी फ़ीड में जोड़ें"
 msgid "Start a post"
 msgstr "पोस्ट शुरू करें"
 
+msgid "Media"
+msgstr "मीडिया"
+
+msgid "Write article"
+msgstr "लेख लिखें"
+
+msgid "Anyone"
+msgstr "कोई भी"
+
+msgid "Connections only"
+msgstr "सिर्फ़ कनेक्शन"
+
+msgid "countries"
+msgstr "देश"
+
+msgid "Who can see your post?"
+msgstr "आपकी पोस्ट कौन देख सकता है?"
+
+msgid ""
+"Choose the audience for this post. Posts with a limited audience cannot be "
+"reposted."
+msgstr ""
+"इस पोस्ट के लिए ऑडियंस चुनें। सीमित ऑडियंस वाली पोस्ट रीपोस्ट नहीं हो सकती।"
+
+msgid "Everyone on ProNet"
+msgstr "ProNet पर हर कोई"
+
+msgid "Only people you are connected with"
+msgstr "सिर्फ़ वे लोग जिनसे आप जुड़े हैं"
+
+msgid "Selected countries"
+msgstr "चुने हुए देश"
+
+msgid "Only people whose profile country you select"
+msgstr "सिर्फ़ वे लोग जिनके प्रोफ़ाइल का देश आप चुनें"
+
+msgid "Search countries"
+msgstr "देश खोजें"
+
+msgid "My country"
+msgstr "मेरा देश"
+
+msgid "Done"
+msgstr "हो गया"
+
+msgid "Drag and drop photos or files here"
+msgstr "फ़ोटो या फ़ाइलें यहाँ खींचकर छोड़ें"
+
+msgid "or click to browse (photos, video, PDF, Office files)"
+msgstr "या ब्राउज़ करने के लिए क्लिक करें (फ़ोटो, वीडियो, PDF, ऑफ़िस फ़ाइलें)"
+
+msgid "Drop to attach"
+msgstr "जोड़ने के लिए छोड़ें"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Choose at least one country for this audience."
+msgstr "इस ऑडियंस के लिए कम से कम एक देश चुनें।"
+
+msgid "This post has a limited audience and cannot be shared."
+msgstr "इस पोस्ट की ऑडियंस सीमित है, इसे शेयर नहीं किया जा सकता।"
+
+msgid "Visible to connections only"
+msgstr "सिर्फ़ कनेक्शन को दिखती है"
+
+msgid "Visible only in selected countries"
+msgstr "सिर्फ़ चुने हुए देशों में दिखती है"
+
 msgid "Post analytics"
 msgstr "पोस्ट एनालिटिक्स"
 

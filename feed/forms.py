@@ -11,13 +11,14 @@ class PostForm(RichFormMixin, forms.ModelForm):
 
     class Meta:
         model = Post
-        fields = ["body"]
+        fields = ["body", "audience"]
         widgets = {"body": forms.Textarea(attrs={"rows": 3, "placeholder": _("Start a post")})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         from django.urls import reverse
 
+        self.fields["audience"].required = False
         self.fields["body"].widget.attrs["data-mentions"] = reverse("feed:mentions")
 
     def clean(self):
@@ -43,6 +44,18 @@ class PostForm(RichFormMixin, forms.ModelForm):
         if not body and not self.media_items and not errs and not opts:
             raise forms.ValidationError(_("A post cannot be empty: add text or an attachment."))
         data["body"] = body
+        aud = data.get("audience") or "public"
+        codes = []
+        if aud == "regions":
+            from core.tz import countries
+
+            valid = {c for c, _n in countries()}
+            raw = self.data.getlist("regions") if hasattr(self.data, "getlist") else []
+            codes = sorted({c.strip().upper() for c in raw if c.strip().upper() in valid})[:30]
+            if not codes:
+                self.add_error(None, _("Choose at least one country for this audience."))
+        data["audience"] = aud
+        self.region_value = ("," + ",".join(codes) + ",") if codes else ""
         return data
 
     def save_media(self, post):

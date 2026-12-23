@@ -80,6 +80,7 @@ def home(request):
             "profile_views_7d": request.user.profile_views.filter(created__gte=timezone.now() - timedelta(days=7)).count(),
             "post_impressions_7d": PostView.objects.filter(post__author=request.user, created__gte=timezone.now() - timedelta(days=7)).count(),
             "post_form": PostForm(),
+            "countries": __import__("core.tz", fromlist=["countries"]).countries(),
             "comment_form": CommentForm(),
             "suggested": suggestions(request.user, 4),
             "connection_count": len(connected_ids(request.user)),
@@ -95,6 +96,7 @@ def post_create(request):
     if form.is_valid():
         post = form.save(commit=False)
         post.author = request.user
+        post.regions = form.region_value
         post.save()
         form.save_media(post)
         messages.success(request, _("Post published."))
@@ -193,6 +195,8 @@ def repost(request, pk):
         src = src.shared_from
     if src is None:
         messages.error(request, _("This post is no longer available."))
+    elif src.audience != "public":
+        messages.error(request, _("This post has a limited audience and cannot be shared."))
     elif src.group_id and src.group.privacy == "private":
         messages.error(request, _("Posts from private groups cannot be shared."))
     elif src.author_id == request.user.id:

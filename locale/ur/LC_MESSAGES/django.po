@@ -2437,6 +2437,75 @@ msgstr "اپنی فیڈ میں شامل کریں"
 msgid "Start a post"
 msgstr "پوسٹ شروع کریں"
 
+msgid "Media"
+msgstr "میڈیا"
+
+msgid "Write article"
+msgstr "مضمون لکھیں"
+
+msgid "Anyone"
+msgstr "کوئی بھی"
+
+msgid "Connections only"
+msgstr "صرف کنکشنز"
+
+msgid "countries"
+msgstr "ممالک"
+
+msgid "Who can see your post?"
+msgstr "آپ کی پوسٹ کون دیکھ سکتا ہے؟"
+
+msgid ""
+"Choose the audience for this post. Posts with a limited audience cannot be "
+"reposted."
+msgstr ""
+"اس پوسٹ کے لیے ناظرین چنیں۔ محدود ناظرین والی پوسٹ دوبارہ شیئر نہیں ہو سکتی۔"
+
+msgid "Everyone on ProNet"
+msgstr "ProNet پر ہر کوئی"
+
+msgid "Only people you are connected with"
+msgstr "صرف وہ لوگ جن سے آپ جڑے ہیں"
+
+msgid "Selected countries"
+msgstr "منتخب ممالک"
+
+msgid "Only people whose profile country you select"
+msgstr "صرف وہ لوگ جن کے پروفائل کا ملک آپ چنیں"
+
+msgid "Search countries"
+msgstr "ممالک تلاش کریں"
+
+msgid "My country"
+msgstr "میرا ملک"
+
+msgid "Done"
+msgstr "ہو گیا"
+
+msgid "Drag and drop photos or files here"
+msgstr "تصاویر یا فائلیں یہاں گھسیٹ کر چھوڑیں"
+
+msgid "or click to browse (photos, video, PDF, Office files)"
+msgstr "یا براؤز کرنے کے لیے کلک کریں (تصاویر، ویڈیو، PDF، آفس فائلیں)"
+
+msgid "Drop to attach"
+msgstr "منسلک کرنے کے لیے چھوڑیں"
+
+msgid "Close"
+msgstr "بند کریں"
+
+msgid "Choose at least one country for this audience."
+msgstr "اس ناظرین کے لیے کم از کم ایک ملک چنیں۔"
+
+msgid "This post has a limited audience and cannot be shared."
+msgstr "اس پوسٹ کے ناظرین محدود ہیں، اسے شیئر نہیں کیا جا سکتا۔"
+
+msgid "Visible to connections only"
+msgstr "صرف کنکشنز کو نظر آتی ہے"
+
+msgid "Visible only in selected countries"
+msgstr "صرف منتخب ممالک میں نظر آتی ہے"
+
 msgid "Post analytics"
 msgstr "پوسٹ اینالیٹکس"
 

@@ -38,19 +38,71 @@
       <a class="{% if scope == 'connections' %}active{% endif %}" href="?scope=connections">{% trans "My network" %}</a>
       <a class="{% if scope == 'all' %}active{% endif %}" href="?scope=all">{% trans "Discover" %}</a>
     </div>
-    <form class="card composer" method="post" action="{% url 'feed:post_create' %}" enctype="multipart/form-data">
-      {% csrf_token %}
-      <div class="composer-row">
+    <div class="card composer-fake">
+      <div class="cf-row">
         {% include "partials/avatar.html" with u=user size="md" %}
-        {{ post_form.body }}
+        <button type="button" class="cf-pill js-open-post">{% trans "Start a post" %}</button>
       </div>
-      <div class="att-list" hidden></div>
-      <div class="composer-bar">
-        {% include "feed/_attach.html" %}{% include "feed/_poll_box.html" %}<a class="btn btn-ghost btn-sm" href="{% url 'feed:reel_new' %}">{% include "partials/icon.html" with name="image" %} {% trans "Reel" %}</a><a class="btn btn-ghost btn-sm" href="{% url 'articles:write' %}">{% include "partials/icon.html" with name="edit" %} {% trans "Article" %}</a>
-        
-        <button class="btn btn-primary btn-sm" type="submit">{% trans "Post" %}</button>
+      <div class="cf-actions">
+        <button type="button" class="cf-act js-open-post" data-open="media">{% include "partials/icon.html" with name="image" %}<span>{% trans "Media" %}</span></button>
+        <button type="button" class="cf-act js-open-post" data-open="poll">{% include "partials/icon.html" with name="chart" %}<span>{% trans "Poll" %}</span></button>
+        <a class="cf-act" href="{% url 'feed:reel_new' %}">{% include "partials/icon.html" with name="image" %}<span>{% trans "Reel" %}</span></a>
+        <a class="cf-act" href="{% url 'articles:write' %}">{% include "partials/icon.html" with name="pencil" %}<span>{% trans "Write article" %}</span></a>
       </div>
-    </form>
+    </div>
+
+    <dialog id="post-dialog" class="dlg post-dlg" aria-labelledby="pd-title">
+      <form class="pd-form" data-drop-text="{% trans "Drop to attach" %}" method="post" action="{% url 'feed:post_create' %}" enctype="multipart/form-data"
+            data-my-country="{{ user.country }}" data-l-public="{% trans 'Anyone' %}" data-l-connections="{% trans 'Connections only' %}" data-l-regions="{% trans 'countries' %}">
+        {% csrf_token %}
+        <input type="hidden" name="audience" value="public" class="pd-aud-input">
+        <div class="pd-head">
+          {% include "partials/avatar.html" with u=user size="md" %}
+          <div class="pd-who">
+            <b id="pd-title">{{ user.full_name }}</b>
+            <button type="button" class="pd-aud-btn" aria-haspopup="true">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+              <span class="pd-aud-label">{% trans "Anyone" %}</span>
+              <svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <button type="button" class="pd-close" aria-label="{% trans 'Close' %}">×</button>
+        </div>
+
+        <div class="pd-aud-panel" hidden>
+          <h4>{% trans "Who can see your post?" %}</h4>
+          <p class="muted small">{% trans "Choose the audience for this post. Posts with a limited audience cannot be reposted." %}</p>
+          <label class="pd-opt"><input type="radio" name="pd_aud" value="public" checked><span><b>{% trans "Anyone" %}</b><small>{% trans "Everyone on ProNet" %}</small></span></label>
+          <label class="pd-opt"><input type="radio" name="pd_aud" value="connections"><span><b>{% trans "Connections only" %}</b><small>{% trans "Only people you are connected with" %}</small></span></label>
+          <label class="pd-opt"><input type="radio" name="pd_aud" value="regions"><span><b>{% trans "Selected countries" %}</b><small>{% trans "Only people whose profile country you select" %}</small></span></label>
+          <div class="pd-regions" hidden>
+            <div class="pd-reg-tools">
+              <input type="search" class="pd-reg-search" placeholder="{% trans 'Search countries' %}" autocomplete="off">
+              {% if user.country %}<button type="button" class="btn btn-outline btn-sm pd-my-country">{% trans "My country" %}</button>{% endif %}
+            </div>
+            <div class="pd-reg-list">
+              {% for code, name in countries %}<label class="pd-reg" data-name="{{ name|lower }}"><input type="checkbox" name="regions" value="{{ code }}"><span>{{ name }}</span></label>{% endfor %}
+            </div>
+            <div class="muted xs pd-reg-count"></div>
+          </div>
+          <div class="pd-aud-actions"><button type="button" class="btn btn-primary btn-sm pd-aud-done">{% trans "Done" %}</button></div>
+        </div>
+
+        <div class="pd-main">
+          <div class="pd-body">{{ post_form.body }}</div>
+          <div class="pd-drop" tabindex="0">
+            {% include "partials/icon.html" with name="image" %}
+            <div><b>{% trans "Drag and drop photos or files here" %}</b><span class="muted small">{% trans "or click to browse (photos, video, PDF, Office files)" %}</span></div>
+          </div>
+          <div class="att-list" hidden></div>
+        </div>
+
+        <div class="composer-bar pd-bar">
+          {% include "feed/_attach.html" %}{% include "feed/_poll_box.html" %}
+          <button class="btn btn-primary btn-sm" type="submit">{% trans "Post" %}</button>
+        </div>
+      </form>
+    </dialog>
 
     
 

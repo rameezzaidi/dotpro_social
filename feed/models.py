@@ -20,6 +20,11 @@ class Post(models.Model):
     # plain-text copy of the body (lower-case, no tags) used for search; kept in sync by feed.social.sync_post
     plain = models.TextField(blank=True, editable=False, default="")
     is_reel = models.BooleanField(default=False, db_index=True)   # short vertical video shown in the Reels feed
+    # Audience: who may see this post. "public" = anyone, "connections" = my connections only,
+    # "regions" = people whose profile country is in `regions` (stored as ",PK,AE," so it can be matched in SQL)
+    AUDIENCES = [("public", "Anyone"), ("connections", "Connections only"), ("regions", "Selected countries")]
+    audience = models.CharField(max_length=12, choices=AUDIENCES, default="public", db_index=True)
+    regions = models.CharField(max_length=300, blank=True, default="")
 
     class Meta:
         ordering = ["-created"]
@@ -29,6 +34,21 @@ class Post(models.Model):
 
     def get_absolute_url(self):
         return reverse("feed:post_detail", args=[self.pk])
+
+    @property
+    def region_codes(self):
+        return [c for c in self.regions.split(",") if c]
+
+    @property
+    def audience_label(self):
+        from core.tz import country_name
+
+        if self.audience == "connections":
+            return "Connections only"
+        if self.audience == "regions":
+            names = [country_name(c) or c for c in self.region_codes]
+            return ", ".join(names[:3]) + (f" +{len(names) - 3}" if len(names) > 3 else "")
+        return ""
 
     def _media(self, kind):
         return [m for m in self.media.all() if m.kind == kind]
