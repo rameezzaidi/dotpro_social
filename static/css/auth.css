@@ -106,3 +106,58 @@ html[lang=ur] .card-head h2,html[lang=ar] .card-head h2{line-height:1.6}
   .auth-top{padding-top:16px}.auth-nav span{display:none}
   .auth-form{padding:26px 20px 24px;border-radius:16px}.card-head h2{font-size:1.65rem}.two{grid-template-columns:1fr}
 }
+
+/* ---- motion layer: transform/opacity only (no layout shifts) ---- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes slidein{from{opacity:0;transform:translateX(26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-22px,16px) scale(1.06)}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(15,138,85,.35)}100%{box-shadow:0 0 0 9px rgba(15,138,85,0)}}
+
+.auth-top{animation:fadein .6s ease both}
+.auth-form{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.auth-form .card-head,.auth-form .field,.auth-form .two,.auth-form .keep,.auth-form .cta,.auth-form .sep,.auth-form .ghost-cta,.auth-form .form-alert{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.auth-form .card-head{animation-delay:.12s}
+.auth-form .field:nth-of-type(1),.auth-form .two{animation-delay:.2s}
+.auth-form .field:nth-of-type(2){animation-delay:.27s}
+.auth-form .field:nth-of-type(3){animation-delay:.33s}
+.auth-form .field:nth-of-type(4){animation-delay:.39s}
+.auth-form .keep{animation-delay:.36s}
+.auth-form .cta{animation-delay:.44s}
+.auth-form .sep{animation-delay:.5s}
+.auth-form .ghost-cta{animation-delay:.55s}
+
+.showcase{animation:slidein .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.showcase .orb.a{animation:drift 14s ease-in-out infinite}
+.showcase .orb.b{animation:drift 18s ease-in-out -6s infinite reverse}
+.showcase .orb.c{animation:floaty 7s ease-in-out infinite}
+.showcase h1,.showcase .sc-sub{animation:rise .7s cubic-bezier(.2,.7,.2,1) .45s both}
+.showcase .sc-sub{animation-delay:.55s}
+.sc-card{animation:rise .7s cubic-bezier(.2,.7,.2,1) .7s both,floaty 6s ease-in-out 1.6s infinite}
+.sc-card.small{animation:rise .7s cubic-bezier(.2,.7,.2,1) .85s both,floaty 7s ease-in-out -2s infinite}
+.sc-badge svg{animation:pop .5s ease 1.3s both}
+.sc-badge{animation:pulse-ring 2.4s ease-out 1.6s infinite}
+.sc-points li{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.sc-points li:nth-child(1){animation-delay:1s}.sc-points li:nth-child(2){animation-delay:1.12s}.sc-points li:nth-child(3){animation-delay:1.24s}
+.sc-points li span{animation:pop .45s ease both}
+.sc-points li:nth-child(1) span{animation-delay:1.2s}.sc-points li:nth-child(2) span{animation-delay:1.32s}.sc-points li:nth-child(3) span{animation-delay:1.44s}
+
+/* button shimmer + lift */
+.cta{overflow:hidden;transition:transform .18s,filter .15s,box-shadow .15s}
+.cta::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-120%) skewX(-18deg);animation:shine 4.5s ease-in-out 1.4s infinite;pointer-events:none}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(0) scale(.99)}
+.ghost-cta{transition:background .15s,border-color .15s,transform .18s}.ghost-cta:hover{transform:translateY(-1px)}
+.btn-join{transition:background .15s,color .15s,transform .18s}.btn-join:hover{transform:translateY(-1px)}
+.logo-mark{transition:transform .3s}.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+.control .lead{transition:color .15s,transform .2s}.control:focus-within .lead{transform:translateY(-50%) scale(1.12)}
+.keep .box{transition:background .15s,border-color .15s,transform .15s}.keep:active .box{transform:scale(.9)}
+.keep input:checked+.box svg{animation:pop .3s ease both}
+.field.has-error{animation:shake .4s ease}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .auth-top,.auth-form,.auth-form *,.showcase,.showcase *,.sc-card,.sc-points li,.sc-points li span,.cta::after{animation:none!important}
+}
