@@ -133,20 +133,4 @@ html[lang=ur] .field label,html[lang=ar] .field label,html[lang=hi] .field label
 .auth-lang .menu button{display:flex;width:100%;gap:10px;align-items:center;padding:9px 12px;border:0;background:none;border-radius:9px;color:#344054;font:inherit;cursor:pointer;text-align:start}
 .auth-lang .menu button:hover{background:#f2f4fb}.auth-lang .menu button.cur{color:#4457e8;font-weight:700;background:#eceffe}.auth-lang .menu form{margin:0}
 .auth-lang .menu .ic{width:1em;height:1em}
-
-/* ---- digital typing look ---- */
-.tcur{display:inline-block;width:.55ch;height:1em;margin-inline-start:3px;vertical-align:-.12em;background:#7aa2ff;box-shadow:0 0 10px #7aa2ff,0 0 22px rgba(122,162,255,.6);animation:tblink .8s steps(1) infinite;-webkit-text-fill-color:initial}
-.hero h1 .tcur{background:#b9a8ff;box-shadow:0 0 12px #b9a8ff,0 0 26px rgba(185,168,255,.6);width:.4ch}
-@keyframes tblink{50%{opacity:0}}
-.features li.t-wait{opacity:0;transform:translateX(-10px)}
-.features li{transition:opacity .4s,transform .4s}
-.features li .f-ic{box-shadow:0 0 0 1px rgba(122,162,255,.25),0 0 18px rgba(76,102,255,.25)}
-.hero h1{text-shadow:0 0 34px rgba(122,162,255,.28)}
-.eyebrow,.hero-stats b,.card-head h2{font-variant-numeric:tabular-nums}
-.hero-stats b{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;color:#9fc0ff;text-shadow:0 0 14px rgba(122,162,255,.5)}
 .hero{position:relative}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;background:repeating-linear-gradient(0deg,rgba(150,180,255,.035) 0 1px,transparent 1px 3px);mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent)}
-.hero::before{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(122,162,255,.07),transparent);animation:scan 7s linear infinite}
-@keyframes scan{to{transform:translateY(140vh)}}
-.auth-form .card-head h2::before{content:"> ";color:#7aa2ff;font-family:ui-monospace,Consolas,monospace;font-weight:600}
-@media (prefers-reduced-motion:reduce){.hero::before{animation:none}.tcur{animation:none}}
