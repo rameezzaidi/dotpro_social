@@ -3,6 +3,7 @@
 {% block title %}{% trans "Join" %}{% endblock %}
 {% block hero_title %}{% trans "Build your professional identity." %}{% endblock %}
 {% block hero_text %}{% trans "A free account takes one minute. Then your profile, connections and feed are ready." %}{% endblock %}
+{% block topnav %}<span>{% trans "Already on ProNet?" %}</span><a class="btn-join" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>{% endblock %}
 {% block panel %}
 <form class="auth-form" method="post" novalidate>
   {% csrf_token %}
@@ -51,8 +52,9 @@
     {% for e in form.password2.errors %}<div class="err">{{ e }}</div>{% endfor %}
   </div>
 
-  <button class="cta" type="submit"><span>{% trans "Agree & Join" %}</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="spin"></i></button>
+  <button class="cta" type="submit"><span>{% trans "Agree & Join" %}</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="spin"></i></button>
 
+  <div class="sep"><span>{% trans "Already on ProNet?" %}</span></div>
+  <a class="ghost-cta" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
 </form>
-<p class="below">{% trans "Already on ProNet?" %} <a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></p>
 {% endblock %}

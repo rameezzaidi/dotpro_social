@@ -1501,8 +1501,7 @@ html[data-theme=dark] .rte-area,html[data-theme=dark] .rte-area h2,html[data-the
 html[data-theme=dark] .art-toc a{color:#c5cde0}
 
 /* Login / register keep their own dark digital theme (later global body rules had turned the page light) */
-html body.auth-body,html[data-theme=dark] body.auth-body{background:#fff!important;background-image:none!important;color:#000!important}
-body.auth-body .auth-main{background:transparent!important}
+html body.auth-body,html[data-theme=dark] body.auth-body{background:#f3f6fb!important;background-image:none!important;color:#0b1b33!important}
 body.auth-body .theme-toggle,body.auth-body .bottom-nav,body.auth-body .tabbar{display:none!important}
 
 /* ===== Phase 22: LinkedIn-style home layout (light theme) ===== */
@@ -1583,5 +1582,5 @@ html[data-theme=dark] .li-av .avatar{border-color:#1b1f23}
 html[data-theme=dark] .li-tabs.tabs a.active{color:#fff}
 
 /* Phase 22 fix: the app-wide LinkedIn rules must not alter the (white) sign in pages */
-html body.auth-body,html:not([data-theme=dark]) body.auth-body,html[data-theme=dark] body.auth-body{background:#fff!important;background-image:none!important;color:#000!important}
-html body.auth-body .auth-form{background:#fff!important;border:1px solid #e0e0e0!important}
+html body.auth-body,html:not([data-theme=dark]) body.auth-body,html[data-theme=dark] body.auth-body{background:#f3f6fb!important;background-image:none!important;color:#0b1b33!important}
+html body.auth-body .auth-form{background:#fff!important;border:1px solid #e4eaf3!important}
