@@ -291,4 +291,4 @@ WHATSAPP_TEMPLATE_LANG = os.environ.get("WHATSAPP_TEMPLATE_LANG", "en")
 WHATSAPP_ENABLED = bool(WHATSAPP_TOKEN and WHATSAPP_PHONE_ID)
 MAX_STORY_VIDEO_MB = 4  # Vercel request limit is 4.5 MB
 
-MIN_DONATION = int(os.environ.get("MIN_DONATION", "5"))  # smallest article donation (in PAYMENT_CURRENCY units)
+MIN_DONATION = int(os.environ.get("MIN_DONATION") or ("500" if PAYMENT_CURRENCY == "pkr" else "5"))  # smallest article donation (in PAYMENT_CURRENCY units)

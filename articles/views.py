@@ -417,14 +417,14 @@ def _donation_ctx(article, user, mine):
     from . import donations
     from .models import ArticleDonation
 
-    off = {"don_enabled": False, "don_preview": False, "don_count": 0, "don_total": 0, "don_min": donations.minimum(), "don_recent": []}
+    off = {"don_enabled": False, "don_preview": False, "don_count": 0, "don_total": 0, "don_min": donations.minimum(), "don_symbol": donations.symbol(), "don_presets": donations.presets(), "don_recent": []}
     if not article.is_published:
         return off  # drafts and previews have no donation box
     try:
         paid = article.donations.filter(status=ArticleDonation.PAID)
         agg = paid.aggregate(t=Sum("amount"))
         ctx = {
-            "don_min": donations.minimum(), "don_card": pay.stripe_enabled(), "don_total": agg["t"] or 0, "don_count": paid.count(),
+            "don_min": donations.minimum(), "don_symbol": donations.symbol(), "don_presets": donations.presets(), "don_card": pay.stripe_enabled(), "don_total": agg["t"] or 0, "don_count": paid.count(),
             "don_enabled": not mine, "don_preview": mine, "don_recent": [d for d in paid.select_related("donor")[:5]],
         }
         if user.is_authenticated:

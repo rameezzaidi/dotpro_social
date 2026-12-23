@@ -38,24 +38,21 @@
   {% if don_enabled or don_preview %}
   <section class="card section donate" id="donate">
     <h3>{% trans "Enjoyed this article?" %}</h3>
-    {% if don_count %}<p class="muted small">{% blocktrans with n=don_count t=don_total %}{{ n }} supporter(s) have donated {{ t }} to the author.{% endblocktrans %}</p>{% endif %}
+    {% if don_count %}<p class="muted small">{% blocktrans with n=don_count t=don_total s=don_symbol %}{{ n }} supporter(s) have donated {{ s }}{{ t }} to the author.{% endblocktrans %}</p>{% endif %}
     {% if don_enabled %}
     <form method="post" action="{% url 'articles:donate' a.pk %}" class="donate-form">{% csrf_token %}
-      <div class="amt-row">        <label class="amt"><input type="radio" name="amount" value="5" checked><span>$5</span></label>
-        <label class="amt"><input type="radio" name="amount" value="10"><span>$10</span></label>
-        <label class="amt"><input type="radio" name="amount" value="25"><span>$25</span></label>
-        <label class="amt"><input type="radio" name="amount" value="50"><span>$50</span></label>
-        <input class="amt-custom" type="number" name="amount_custom" min="{{ don_min }}" step="1" placeholder="{% trans 'Other' %}">
+      <div class="amt-row">        {% for v in don_presets %}<label class="amt"><input type="radio" name="amount" value="{{ v }}"{% if forloop.first %} checked{% endif %}><span>{{ don_symbol }}{{ v }}</span></label>
+        {% endfor %}<input class="amt-custom" type="number" name="amount_custom" min="{{ don_min }}" step="1" placeholder="{% trans 'Other' %}">
       </div>
       <input type="text" name="message" maxlength="140" placeholder="{% trans 'Say thanks (optional)' %}">
       <label class="check-row"><input type="checkbox" name="anonymous"> <span>{% trans "Donate anonymously" %}</span></label>
-      <p class="muted xs">{% blocktrans with m=don_min f=don_fee %}Minimum {{ m }}. The author receives the amount minus the {{ f }}% platform fee.{% endblocktrans %}</p>
+      <p class="muted xs">{% blocktrans with m=don_min f=don_fee s=don_symbol %}Minimum {{ s }}{{ m }}. The author receives the amount minus the {{ f }}% platform fee.{% endblocktrans %}</p>
       <div class="form-actions">
         {% if don_card %}<button class="btn btn-primary" type="submit" name="method" value="card">{% trans "Donate by card" %}</button>{% endif %}
         <button class="btn btn-outline" type="submit" name="method" value="wallet">{% trans "Pay from wallet" %} ({{ don_balance }})</button>
       </div>
     </form>
-    {% elif don_preview %}<p class="muted small">{% blocktrans with m=don_min %}Readers can donate here (minimum {{ m }}) by card or wallet. You cannot donate to your own article.{% endblocktrans %}</p>{% endif %}
+    {% elif don_preview %}<p class="muted small">{% blocktrans with m=don_min s=don_symbol %}Readers can donate here (minimum {{ s }}{{ m }}) by card or wallet. You cannot donate to your own article.{% endblocktrans %}</p>{% endif %}
   </section>
   {% endif %}
   {% endif %}

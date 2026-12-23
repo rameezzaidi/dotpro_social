@@ -132,3 +132,24 @@ class ArticlePageRobustnessTests(TestCase):
         with mock.patch("django.db.models.query.QuerySet.aggregate", side_effect=ProgrammingError("relation does not exist")):
             r = self.client.get(a.get_absolute_url())
         self.assertEqual(r.status_code, 200)
+
+
+class CurrencyDisplayTests(TestCase):
+    def setUp(self):
+        self.w = U.objects.create_user(email="cw@t.com", password="x12345678", first_name="W", last_name="T")
+        self.r = U.objects.create_user(email="cr@t.com", password="x12345678", first_name="R", last_name="T")
+        self.a = Article.objects.create(author=self.w, title="Cur", slug="cur", body="<p>x</p>", status="published", published_at=timezone.now())
+        self.client.force_login(self.r)
+
+    def test_usd_presets(self):
+        page = self.client.get(self.a.get_absolute_url())
+        for v in ("$5", "$10", "$25", "$50"):
+            self.assertContains(page, f"<span>{v}</span>")
+
+    def test_pkr_presets_and_minimum(self):
+        from django.test import override_settings
+        with override_settings(PAYMENT_CURRENCY="pkr", MIN_DONATION=500):
+            page = self.client.get(self.a.get_absolute_url())
+            for v in ("Rs 500", "Rs 1000", "Rs 2500", "Rs 5000"):
+                self.assertContains(page, f"<span>{v}</span>")
+            self.assertContains(page, "Minimum Rs 500")

@@ -88,3 +88,6 @@ Article Like / Dislike (private, only the author sees the total), Donate button 
 
 ## Phase 31 (article comments Facebook-style)
 Run `NEON_UPDATE_phase29_30_31.sql` in the Neon SQL Editor once. It creates the donation, dislike, comment-like and reply tables (safe to re-run). Until then the Donate/Dislike buttons and replies stay hidden and the author sees a "Setup needed" hint on the article page.
+
+## PKR (rupees) mode
+Set `PAYMENT_CURRENCY=pkr` in Vercel and Redeploy. Donation presets become Rs 500 / 1000 / 2500 / 5000 and the minimum donation defaults to Rs 500 (override with `MIN_DONATION`). Keep `MANUAL_PAY_DETAILS` set so EasyPaisa/JazzCash top-ups work.

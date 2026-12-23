@@ -13,6 +13,22 @@ from .models import ArticleDonation
 
 CENT = Decimal("0.01")
 MAX_DONATION = Decimal("10000")
+SYMBOLS = {"usd": "$", "pkr": "Rs ", "eur": "€", "gbp": "£", "aed": "AED "}
+
+
+def symbol():
+    cur = str(settings.PAYMENT_CURRENCY).lower()
+    return SYMBOLS.get(cur, cur.upper() + " ")
+
+
+def presets():
+    """Quick-pick amounts shown in the donation box: 1x, 2x, 5x, 10x of the minimum."""
+    m = int(minimum())
+    return [m, m * 2, m * 5, m * 10]
+
+
+def maximum():
+    return MAX_DONATION * (100 if str(settings.PAYMENT_CURRENCY).lower() == "pkr" else 1)
 
 
 class DonationError(Exception):
@@ -30,7 +46,7 @@ def clean_amount(value):
         raise DonationError("Enter a valid amount.")
     if amount < minimum():
         raise DonationError(f"The minimum donation is {minimum():.0f}.")
-    if amount > MAX_DONATION:
+    if amount > maximum():
         raise DonationError("That amount is too large.")
     return amount
 
