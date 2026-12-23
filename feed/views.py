@@ -17,7 +17,7 @@ from network.services import attach_relations, connected_ids, suggestions
 from notifications.services import notify
 
 from .forms import CommentForm, PostForm
-from .models import Comment, Like, Post, PostView
+from .models import Comment, Dislike, Like, Post, PostView
 from .services import attach_extras, can_view_post, daily_series, feed_queryset, for_you, visible_to, record_impressions, share_count
 
 
@@ -148,6 +148,7 @@ def like_toggle(request, pk):
         kind = "like"
     like, created = Like.objects.get_or_create(user=request.user, post=post, defaults={"kind": kind})
     liked, mine = True, kind
+    Dislike.objects.filter(user=request.user, post=post).delete()  # liking and disliking exclude each other
     if created:
         notify(post.author, request.user, "like", post=post)
     elif request.POST.get("kind") and like.kind != kind:  # reaction badal di (Facebook jesa)
@@ -157,7 +158,23 @@ def like_toggle(request, pk):
         like.delete()
         liked, mine = False, ""
     if request.headers.get("X-Requested-With") == "XMLHttpRequest":
-        return JsonResponse({"liked": liked, "kind": mine, "emoji": REACTION_EMOJI.get(mine, ""), "count": post.likes.count()})
+        return JsonResponse({"liked": liked, "kind": mine, "emoji": REACTION_EMOJI.get(mine, ""), "count": post.likes.count(), "disliked": False})
+    return safe_redirect(request, "feed:home")
+
+
+@login_required
+@require_POST
+def dislike_toggle(request, pk):
+    post = get_object_or_404(Post.objects.select_related("group"), pk=pk)
+    if not can_view_post(request.user, post):
+        raise Http404
+    d, created = Dislike.objects.get_or_create(user=request.user, post=post)
+    if created:
+        Like.objects.filter(user=request.user, post=post).delete()
+    else:
+        d.delete()
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse({"disliked": created, "liked": False, "count": post.likes.count()})
     return safe_redirect(request, "feed:home")
 
 

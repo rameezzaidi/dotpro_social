@@ -2665,6 +2665,21 @@ msgstr "ابھی لائیو ہیں"
 msgid "cancelled a live session"
 msgstr "نے لائیو سیشن منسوخ کیا"
 
+msgid "Dislike"
+msgstr "ناپسند"
+
+msgid "Disliked"
+msgstr "ناپسند کیا"
+
+msgid "Not for me"
+msgstr "میرے لیے نہیں"
+
+msgid "Only you can see this"
+msgstr "صرف آپ یہ دیکھ سکتے ہیں"
+
+msgid "dislikes"
+msgstr "ناپسندیدگیاں"
+
 msgid "Post analytics"
 msgstr "پوسٹ اینالیٹکس"
 

@@ -2638,6 +2638,21 @@ msgstr "مباشر الآن"
 msgid "cancelled a live session"
 msgstr "ألغى جلسة مباشرة"
 
+msgid "Dislike"
+msgstr "عدم إعجاب"
+
+msgid "Disliked"
+msgstr "تم عدم الإعجاب"
+
+msgid "Not for me"
+msgstr "ليس لي"
+
+msgid "Only you can see this"
+msgstr "أنت فقط من يرى هذا"
+
+msgid "dislikes"
+msgstr "عدم إعجاب"
+
 msgid "Post analytics"
 msgstr "تحليلات المنشورات"
 

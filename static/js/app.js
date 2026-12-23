@@ -78,7 +78,9 @@
           if (d.liked) { ic.textContent = d.emoji; lb.textContent = labelFor(d.kind); ic.classList.remove("pop"); void ic.offsetWidth; ic.classList.add("pop"); }
           else { if (defIc) ic.innerHTML = defIc.innerHTML; lb.textContent = form.dataset.likeText; }
           var c = document.querySelector('[data-like-count="' + form.dataset.post + '"]');
-          if (c) c.textContent = d.count;
+          if (c) { c.textContent = d.count; c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+          var dv = form.parentNode.querySelector(".dislike-form .act.dis");
+          if (dv && d.liked) { dv.classList.remove("on"); dv.setAttribute("aria-pressed", "false"); dv.querySelector(".dis-label").textContent = dv.closest("form").dataset.offText; }
         })
         .catch(function () { form.submit(); });
     }
@@ -102,6 +104,29 @@
       e.preventDefault(); held = false; send(b.dataset.kind);
     });
     document.addEventListener("click", function (e) { if (!form.contains(e.target)) closePop(); });
+  });
+
+  // Dislike: a private toggle. It removes the reaction you gave and never notifies the author.
+  document.querySelectorAll("form.dislike-form").forEach(function (form) {
+    if (form.dataset.pnInit) return; form.dataset.pnInit = "1";
+    var btn = form.querySelector(".act");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      fetch(form.action, { method: "POST", body: new URLSearchParams(), headers: { "X-CSRFToken": csrf, "X-Requested-With": "XMLHttpRequest" }, credentials: "same-origin" })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) {
+          btn.classList.toggle("on", d.disliked); btn.setAttribute("aria-pressed", d.disliked ? "true" : "false");
+          btn.querySelector(".dis-label").textContent = d.disliked ? form.dataset.onText : form.dataset.offText;
+          btn.classList.remove("shake"); void btn.offsetWidth; if (d.disliked) btn.classList.add("shake");
+          var lf = form.parentNode.querySelector("form.like-form .act");
+          if (lf && d.disliked) {
+            lf.className = "act"; var ic = lf.querySelector(".r-ic"), def = form.parentNode.querySelector("form.like-form .r-def");
+            if (ic && def) ic.innerHTML = def.innerHTML; var lb = lf.querySelector(".r-label"); if (lb) lb.textContent = lf.closest("form").dataset.likeText;
+          }
+          var c = document.querySelector('[data-like-count="' + form.dataset.post + '"]'); if (c) c.textContent = d.count;
+        })
+        .catch(function () { form.submit(); });
+    });
   });
 
   // Confirm dialogs (translated text data-confirm me aata hai)

@@ -2665,6 +2665,21 @@ msgstr "अभी लाइव हैं"
 msgid "cancelled a live session"
 msgstr "ने लाइव सेशन रद्द किया"
 
+msgid "Dislike"
+msgstr "नापसंद"
+
+msgid "Disliked"
+msgstr "नापसंद किया"
+
+msgid "Not for me"
+msgstr "मेरे लिए नहीं"
+
+msgid "Only you can see this"
+msgstr "केवल आप इसे देख सकते हैं"
+
+msgid "dislikes"
+msgstr "नापसंद"
+
 msgid "Post analytics"
 msgstr "पोस्ट एनालिटिक्स"
 

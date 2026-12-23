@@ -6,7 +6,7 @@ from django.db.models import Count, Prefetch, Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 
-from .models import REACTION_EMOJI, Comment, Like, Post, PostView
+from .models import REACTION_EMOJI, Comment, Dislike, Like, Post, PostView
 
 IMPRESSION_WINDOW = timedelta(minutes=30)
 
@@ -82,6 +82,9 @@ def mark_liked(posts, user):
             p.liked = p.id in liked
             p.my_kind = liked.get(p.id, "")
             p.my_emoji = REACTION_EMOJI.get(p.my_kind, "")
+        disliked = set(Dislike.objects.filter(user=user, post__in=posts).values_list("post_id", flat=True))
+        for p in posts:
+            p.disliked = p.id in disliked
     return posts
 
 
@@ -118,6 +121,9 @@ def attach_extras(posts, user):
         p.can_delete = p.can_manage or bool(p.group_id and p.group_id in gadmin)
         p.mod = p.page_manager or bool(p.group_id and p.group_id in gadmin)
     own = [p.id for p in posts if p.can_manage]
+    dis = dict(Dislike.objects.filter(post_id__in=own).order_by().values_list("post_id").annotate(c=Count("id"))) if own else {}
+    for p in posts:
+        p.dislike_total = dis.get(p.id, 0) if p.can_manage else 0
     insight = {}
     if own:
         for row in PostView.objects.filter(post_id__in=own).values("post_id").annotate(imp=Count("id"), reach=Count("viewer", distinct=True)).order_by():

@@ -30,6 +30,7 @@
       <span><b data-like-count="{{ post.pk }}">{{ post.like_total }}</b> {% trans "likes" %}</span>
     </a>
     <span class="stat-right">
+      {% if post.dislike_total %}<span title="{% trans 'Only you can see this' %}">{{ post.dislike_total }} {% trans "dislikes" %} ·</span>{% endif %}
       <a href="{{ post.get_absolute_url }}#comments">{{ post.comment_total }} {% trans "comments" %}</a>
       {% if post.share_total %}<span>· {{ post.share_total }} {% trans "shares" %}</span>{% endif %}
     </span>
@@ -47,8 +48,11 @@
       <button type="submit" class="act {% if post.liked %}on r-{{ post.my_kind }}{% endif %}"><span class="r-ic">{% if post.liked %}{{ post.my_emoji }}{% else %}{% include "partials/icon.html" with name="like" %}{% endif %}</span><span class="r-label">{% if post.liked %}{% if post.my_kind == "like" %}{% trans "Liked" %}{% elif post.my_kind == "love" %}{% trans "Love" %}{% elif post.my_kind == "haha" %}{% trans "Haha" %}{% elif post.my_kind == "wow" %}{% trans "Wow" %}{% elif post.my_kind == "sad" %}{% trans "Sad" %}{% else %}{% trans "Angry" %}{% endif %}{% else %}{% trans "Like" %}{% endif %}</span></button>
       <span class="r-def" hidden>{% include "partials/icon.html" with name="like" %}</span>
       <div class="react-pop" role="menu" aria-label="{% trans 'Reactions' %}">
-        <button type="button" data-kind="like" title="{% trans 'Like' %}">👍</button><button type="button" data-kind="love" title="{% trans 'Love' %}">❤️</button><button type="button" data-kind="haha" title="{% trans 'Haha' %}">😂</button><button type="button" data-kind="wow" title="{% trans 'Wow' %}">😮</button><button type="button" data-kind="sad" title="{% trans 'Sad' %}">😢</button><button type="button" data-kind="angry" title="{% trans 'Angry' %}">😡</button>
+        <button type="button" data-kind="like" data-label="{% trans 'Like' %}" aria-label="{% trans 'Like' %}">👍</button><button type="button" data-kind="love" data-label="{% trans 'Love' %}" aria-label="{% trans 'Love' %}">❤️</button><button type="button" data-kind="haha" data-label="{% trans 'Haha' %}" aria-label="{% trans 'Haha' %}">😂</button><button type="button" data-kind="wow" data-label="{% trans 'Wow' %}" aria-label="{% trans 'Wow' %}">😮</button><button type="button" data-kind="sad" data-label="{% trans 'Sad' %}" aria-label="{% trans 'Sad' %}">😢</button><button type="button" data-kind="angry" data-label="{% trans 'Angry' %}" aria-label="{% trans 'Angry' %}">😡</button>
       </div>
+    </form>
+    <form method="post" action="{% url 'feed:dislike' post.pk %}" class="dislike-form" data-post="{{ post.pk }}" data-on-text="{% trans 'Disliked' %}" data-off-text="{% trans 'Dislike' %}">{% csrf_token %}
+      <button type="submit" class="act dis{% if post.disliked %} on{% endif %}" aria-pressed="{% if post.disliked %}true{% else %}false{% endif %}" title="{% trans 'Not for me' %}">{% include "partials/icon.html" with name="dislike" %}<span class="dis-label">{% if post.disliked %}{% trans "Disliked" %}{% else %}{% trans "Dislike" %}{% endif %}</span></button>
     </form>
     <a class="act" href="{{ post.get_absolute_url }}#comments">{% include "partials/icon.html" with name="comment" %}<span>{% trans "Comment" %}</span></a>
     {% if post.can_boost and not post.boosted %}<form method="post" action="{% url 'growth:boost' post.pk %}" data-confirm="{% trans 'Boost this post for free? It will be shown to more people for 48 hours. You get a few free boosts every month.' %}" data-confirm-kind="accept" data-confirm-ok="{% trans 'Boost it' %}" data-confirm-title="{% trans 'Free boost' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="act">{% include "partials/icon.html" with name="sparkle" %}<span>{% trans "Boost" %}</span></button></form>{% endif %}

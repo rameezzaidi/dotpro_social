@@ -10,6 +10,7 @@ urlpatterns = [
     path("posts/<int:pk>/", views.post_detail, name="post_detail"),
     path("posts/<int:pk>/delete/", views.post_delete, name="post_delete"),
     path("posts/<int:pk>/like/", views.like_toggle, name="like"),
+    path("posts/<int:pk>/dislike/", views.dislike_toggle, name="dislike"),
     path("posts/<int:pk>/repost/", views.repost, name="repost"),
     path("posts/<int:pk>/vote/", views.poll_vote, name="poll_vote"),
     path("posts/<int:pk>/likes/", views.post_likes, name="likes"),

@@ -1682,3 +1682,42 @@ html[data-theme=dark] .live-count{background:#16253a}html[data-theme=dark] .live
 .live-form input[type=datetime-local]:focus{outline:none;border-color:#0a66c2;box-shadow:0 0 0 3px rgba(10,102,194,.15)}
 .live-form .err{margin-top:4px;color:#c1182f;font-size:.85rem}
 .live-form .form-alert{padding:10px 12px;margin-bottom:12px;border-radius:10px;background:#fdf1f3;border:1px solid #f4c3cb;color:#a5142a}
+
+/* ===== Post text: small, calm, readable ===== */
+.post-body{margin:8px 0 6px!important;font-size:.92rem!important;line-height:1.58!important;color:var(--ink2,#2b3445);letter-spacing:.005em;font-weight:400}
+.post-body p{margin:.22em 0}
+.post-body strong,.post-body b{font-weight:650;color:var(--ink)}
+.post-body ul,.post-body ol{margin:.3em 0;padding-inline-start:1.3em}
+.post-body h1,.post-body h2,.post-body h3{font-size:1rem;margin:.5em 0 .2em}
+.post-body blockquote{margin:.4em 0;padding:.1em .9em;border-inline-start:3px solid #cbd5e1;color:var(--muted)}
+.pd-body .rte-area{font-size:.96rem!important;line-height:1.55}
+html[data-theme=dark] .post-body{color:#d3d9e6}
+
+/* ===== Reactions: refined picker, soft motion ===== */
+.react-pop{padding:5px 8px;gap:1px;border-radius:999px;background:#fff;border:1px solid #e3e8f0;box-shadow:0 14px 34px -10px rgba(15,35,70,.34),0 2px 6px rgba(15,35,70,.08);transform:translateY(12px) scale(.9);transition:opacity .18s ease,transform .22s cubic-bezier(.2,1.2,.3,1),visibility .18s}
+.react-pop button{position:relative;font-size:26px;padding:3px 4px;transition:transform .2s cubic-bezier(.2,1.5,.35,1)}
+.react-pop button:hover,.react-pop button:focus-visible{transform:translateY(-7px) scale(1.32);outline:none}
+.react-pop button::after{content:attr(data-label);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px) scale(.9);padding:3px 9px;border-radius:999px;background:#0f1b33;color:#fff;font:600 11px/1.3 inherit;font-family:inherit;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.react-pop button:hover::after,.react-pop button:focus-visible::after{opacity:1;transform:translate(-50%,0) scale(1)}
+.react-pop.open button{animation:rIn .32s cubic-bezier(.2,1.3,.35,1) both}
+.post-actions .act .r-ic.pop{animation:rxBounce .5s cubic-bezier(.2,1.6,.3,1)}
+@keyframes rxBounce{0%{transform:scale(.4) rotate(-14deg)}55%{transform:scale(1.35) rotate(6deg)}100%{transform:none}}
+.post-stats b.bump{display:inline-block;animation:cntBump .35s ease}
+@keyframes cntBump{40%{transform:translateY(-3px) scale(1.25);color:var(--li)}100%{transform:none}}
+.r-top i{animation:rxFade .35s ease both}
+@keyframes rxFade{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.post-actions .act{transition:color .15s,background .15s,transform .15s}
+.post-actions .act:active{transform:scale(.95)}
+
+/* ===== Dislike button ===== */
+.dislike-form{margin:0;display:inline-flex}
+.dislike-form .act.dis{color:var(--muted)}
+.dislike-form .act.dis:hover{color:#475569;background:rgba(71,85,105,.1)!important}
+.dislike-form .act.dis.on{color:#b42318!important;background:rgba(180,35,24,.08)!important}
+.dislike-form .act.dis.on .ic{fill:currentColor;stroke:currentColor}
+.dislike-form .act.dis.shake .ic{animation:disDrop .45s cubic-bezier(.3,1.5,.4,1)}
+@keyframes disDrop{0%{transform:translateY(-6px) rotate(-12deg)}50%{transform:translateY(4px) rotate(8deg) scale(1.2)}100%{transform:none}}
+@media (max-width:520px){.dislike-form .dis-label{display:none}}
+html[data-theme=dark] .react-pop{background:#1f2633;border-color:#33405a}
+html[data-theme=dark] .dislike-form .act.dis.on{color:#ff8a80!important}
+@media (prefers-reduced-motion:reduce){.react-pop,.react-pop button,.post-actions .act .r-ic.pop,.post-stats b.bump,.dislike-form .act.dis.shake .ic{animation:none!important;transition:none!important}}

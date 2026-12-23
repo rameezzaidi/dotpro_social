@@ -84,6 +84,17 @@ class Like(models.Model):
         return REACTION_EMOJI.get(self.kind, "👍")
 
 
+class Dislike(models.Model):
+    """A private "not for me" signal. It never notifies the author and the count is shown only to people who manage the post."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="dislikes")
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="dislikes")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "post"], name="uniq_dislike")]
+
+
 class Comment(models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="comments")
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="comments")
