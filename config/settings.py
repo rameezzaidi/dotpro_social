@@ -281,7 +281,7 @@ ADSENSE_SLOT = os.environ.get("ADSENSE_SLOT", "")
 # ---- Phase 28: payments, WhatsApp alerts (all optional, switched on by environment variables) ----
 STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
-PAYMENT_CURRENCY = os.environ.get("PAYMENT_CURRENCY", "usd").lower()
+PAYMENT_CURRENCY = os.environ.get("PAYMENT_CURRENCY", "usd").strip().strip("\"'").strip().lower() or "usd"
 # Manual methods (EasyPaisa / JazzCash / bank): shown to the user, admin approves the proof. One line per method.
 MANUAL_PAY_DETAILS = os.environ.get("MANUAL_PAY_DETAILS", "")  # e.g. "EasyPaisa: 0331-2191682 (DotPro Innovation)|JazzCash: 03xx..."
 WHATSAPP_TOKEN = os.environ.get("WHATSAPP_TOKEN", "")          # Meta WhatsApp Cloud API permanent token
