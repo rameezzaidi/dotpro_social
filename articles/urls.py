@@ -20,5 +20,8 @@ urlpatterns = [
     path("<int:pk>/share/", views.article_share, name="share"),
     path("<int:pk>/comment/", views.comment_add, name="comment"),
     path("comments/<int:pk>/delete/", views.comment_delete, name="comment_delete"),
+    path("comments/<int:pk>/like/", views.comment_like, name="comment_like"),
+    path("comments/<int:pk>/reply/", views.reply_add, name="reply_add"),
+    path("replies/<int:pk>/delete/", views.reply_delete, name="reply_delete"),
     path("<slug:slug>/", views.article_detail, name="detail"),
 ]

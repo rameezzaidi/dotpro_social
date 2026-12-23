@@ -138,3 +138,24 @@ class ArticleDonation(models.Model):
 
     def __str__(self):
         return f"{self.donor} -> {self.article_id} {self.amount} {self.status}"
+
+
+class ArticleCommentLike(models.Model):
+    """A like on a comment (Facebook-style)."""
+    comment = models.ForeignKey(ArticleComment, on_delete=models.CASCADE, related_name="likes")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["comment", "user"], name="uniq_article_comment_like")]
+
+
+class ArticleReply(models.Model):
+    """A reply under a comment (one level, like Facebook)."""
+    comment = models.ForeignKey(ArticleComment, on_delete=models.CASCADE, related_name="replies")
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    body = models.CharField(max_length=1000)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created"]

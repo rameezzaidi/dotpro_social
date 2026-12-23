@@ -29,11 +29,13 @@
     {% if not is_owner and dislike_ok %}<form method="post" action="{% url 'articles:dislike' a.pk %}">{% csrf_token %}<button class="act dis {% if disliked %}on{% endif %}" type="submit" title="{% trans 'Dislike (private)' %}">{% include "partials/icon.html" with name="dislike" %} <span>{% if disliked %}{% trans "Disliked" %}{% else %}{% trans "Dislike" %}{% endif %}</span></button></form>
     {% elif dislike_ok and dislike_total is not None %}<span class="act static" title="{% trans 'Only you can see this' %}">{% include "partials/icon.html" with name="dislike" %} <b>{{ dislike_total }}</b> {% trans "dislikes (private)" %}</span>{% endif %}
     {% if a.allow_comments %}<a class="act" href="#comments">{% include "partials/icon.html" with name="message" %} <span>{% trans "Comment" %}</span> <b>{{ comments|length }}</b></a>{% endif %}
-    {% if don_enabled %}<a class="act donate-cta" href="#donate">{% include "partials/icon.html" with name="heart" %} <span>{% trans "Donate" %}</span></a>{% endif %}
+    {% if don_enabled or don_preview %}<a class="act donate-cta" href="#donate">{% include "partials/icon.html" with name="heart" %} <span>{% trans "Donate" %}</span></a>{% endif %}
     <form method="post" action="{% url 'articles:save' a.pk %}">{% csrf_token %}<button class="act {% if saved %}on{% endif %}" type="submit">{% include "partials/icon.html" with name="bookmark" %} <span>{% if saved %}{% trans "Saved" %}{% else %}{% trans "Save" %}{% endif %}</span></button></form>
     <form method="post" action="{% url 'articles:share' a.pk %}">{% csrf_token %}<button class="act" type="submit">{% include "partials/icon.html" with name="repeat" %} <span>{% trans "Share on my feed" %}</span></button></form>
     <button class="act" type="button" data-copy="{{ request.build_absolute_uri }}">{% include "partials/icon.html" with name="link" %} <span>{% trans "Copy link" %}</span></button>
   </div>
+  {% if setup_needed %}<div class="card section setup-hint"><b>{% trans "Setup needed" %}</b><p class="muted small">{% trans "Donate, Dislike and comment replies are hidden because their database tables are not created yet. Run NEON_UPDATE_phase29_30_31.sql in the Neon SQL Editor, then reload this page." %}</p></div>{% endif %}
+  {% if don_enabled or don_preview %}
   <section class="card section donate" id="donate">
     <h3>{% trans "Enjoyed this article?" %}</h3>
     {% if don_count %}<p class="muted small">{% blocktrans with n=don_count t=don_total %}{{ n }} supporter(s) have donated {{ t }} to the author.{% endblocktrans %}</p>{% endif %}
@@ -53,26 +55,45 @@
         <button class="btn btn-outline" type="submit" name="method" value="wallet">{% trans "Pay from wallet" %} ({{ don_balance }})</button>
       </div>
     </form>
-    {% elif is_owner %}<p class="muted small">{% trans "Readers can support you from here (minimum 5)." %}</p>{% endif %}
+    {% elif don_preview %}<p class="muted small">{% blocktrans with m=don_min %}Readers can donate here (minimum {{ m }}) by card or wallet. You cannot donate to your own article.{% endblocktrans %}</p>{% endif %}
   </section>
+  {% endif %}
   {% endif %}
   {% if a.is_published and a.allow_comments %}
   <section class="card section art-comments" id="comments">
-    <div class="ac-head"><h3>{% trans "Discussion" %}</h3><span class="chip">{{ comments|length }}</span></div>
+    <div class="ac-head"><h3>{% trans "Comments" %}</h3><span class="chip">{{ comment_total }}</span></div>
     <form method="post" action="{% url 'articles:comment' a.pk %}" class="ac-form" data-ac-form>{% csrf_token %}
-      {% include "partials/avatar.html" with u=user size="md" %}
-      <div class="ac-box">
-        <textarea name="body" maxlength="1000" rows="1" required placeholder="{% trans 'Share your thoughts on this article…' %}" data-ac-input></textarea>
-        <div class="ac-foot"><span class="muted xs"><span data-ac-count>0</span>/1000</span><button class="btn btn-primary btn-sm" type="submit">{% trans "Post comment" %}</button></div>
-      </div>
+      {% include "partials/avatar.html" with u=user size="sm" %}
+      <div class="ac-pill"><textarea name="body" maxlength="1000" rows="1" required placeholder="{% trans 'Write a comment…' %}" data-ac-input></textarea>
+        <button class="ac-send" type="submit" title="{% trans 'Post comment' %}" aria-label="{% trans 'Post comment' %}">{% include "partials/icon.html" with name="send" %}</button></div>
     </form>
     <div class="ac-list">
-    {% for c in comments %}<div class="ac-item">
+    {% for c in comments %}<div class="ac-item" id="c{{ c.pk }}">
       <a href="{{ c.author.get_absolute_url }}">{% include "partials/avatar.html" with u=c.author size="sm" %}</a>
-      <div class="ac-bubble"><div class="ac-top"><a class="person-name" href="{{ c.author.get_absolute_url }}">{{ c.author.full_name }}</a>{% if c.author_id == a.author_id %}<span class="chip chip-ok ac-author">{% trans "Author" %}</span>{% endif %}<span class="muted xs">{{ c.created|timesince }} {% trans "ago" %}</span>
-        {% if c.author_id == user.id or is_owner %}<form method="post" action="{% url 'articles:comment_delete' c.pk %}" data-confirm="{% trans 'Delete this comment?' %}" class="ac-del">{% csrf_token %}<button class="icon-btn" type="submit" title="{% trans 'Delete' %}">{% include "partials/icon.html" with name="trash" %}</button></form>{% endif %}</div>
-        <p>{{ c.body }}</p></div></div>
-    {% empty %}<p class="muted small ac-empty">{% trans "No comments yet. Start the conversation." %}</p>{% endfor %}
+      <div class="ac-main">
+        <div class="ac-bubble"><a class="person-name" href="{{ c.author.get_absolute_url }}">{{ c.author.full_name }}</a>{% if c.author_id == a.author_id %}<span class="ac-author">{% trans "Author" %}</span>{% endif %}
+          <p>{{ c.body }}</p>
+          {% if c.like_n %}<span class="ac-likes" title="{% trans 'Likes' %}">{% include "partials/icon.html" with name="like" %} {{ c.like_n }}</span>{% endif %}</div>
+        <div class="ac-meta">
+          {% if social_ok %}<form method="post" action="{% url 'articles:comment_like' c.pk %}">{% csrf_token %}<button type="submit" class="{% if c.liked %}on{% endif %}">{% if c.liked %}{% trans "Liked" %}{% else %}{% trans "Like" %}{% endif %}</button></form>
+          <button type="button" data-ac-reply="{{ c.pk }}">{% trans "Reply" %}</button>{% endif %}
+          <span class="muted">{{ c.created|timesince }} {% trans "ago" %}</span>
+          {% if c.author_id == user.id or is_owner %}<form method="post" action="{% url 'articles:comment_delete' c.pk %}" data-confirm="{% trans 'Delete this comment?' %}">{% csrf_token %}<button type="submit" class="del">{% trans "Delete" %}</button></form>{% endif %}
+        </div>
+        {% if social_ok %}<div class="ac-replies">
+          {% for r in c.reply_list %}<div class="ac-item ac-reply" id="r{{ r.pk }}">
+            <a href="{{ r.author.get_absolute_url }}">{% include "partials/avatar.html" with u=r.author size="xs" %}</a>
+            <div class="ac-main"><div class="ac-bubble"><a class="person-name" href="{{ r.author.get_absolute_url }}">{{ r.author.full_name }}</a>{% if r.author_id == a.author_id %}<span class="ac-author">{% trans "Author" %}</span>{% endif %}<p>{{ r.body }}</p></div>
+              <div class="ac-meta"><span class="muted">{{ r.created|timesince }} {% trans "ago" %}</span>
+              {% if r.author_id == user.id or is_owner %}<form method="post" action="{% url 'articles:reply_delete' r.pk %}" data-confirm="{% trans 'Delete this reply?' %}">{% csrf_token %}<button type="submit" class="del">{% trans "Delete" %}</button></form>{% endif %}</div></div></div>{% endfor %}
+          <form method="post" action="{% url 'articles:reply_add' c.pk %}" class="ac-form ac-replyform" data-ac-form data-ac-replyform="{{ c.pk }}" hidden>{% csrf_token %}
+            {% include "partials/avatar.html" with u=user size="xs" %}
+            <div class="ac-pill"><textarea name="body" maxlength="1000" rows="1" required placeholder="{% trans 'Write a reply…' %}" data-ac-input></textarea>
+              <button class="ac-send" type="submit" aria-label="{% trans 'Reply' %}">{% include "partials/icon.html" with name="send" %}</button></div>
+          </form>
+        </div>{% endif %}
+      </div></div>
+    {% empty %}<p class="muted small ac-empty">{% trans "No comments yet. Be the first to comment." %}</p>{% endfor %}
     </div>
   </section>
   {% endif %}
@@ -80,9 +101,15 @@
 </article>
 
 <script>
-(function(){document.querySelectorAll("[data-ac-form]").forEach(function(f){if(f.dataset.on)return;f.dataset.on=1;var t=f.querySelector("[data-ac-input]"),c=f.querySelector("[data-ac-count]");
-function fit(){t.style.height="auto";t.style.height=Math.min(220,t.scrollHeight)+"px";if(c)c.textContent=t.value.length;}
-t.addEventListener("input",fit);t.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();f.requestSubmit();}});fit();});})();
+(function(){
+function bind(f){if(f.dataset.on)return;f.dataset.on=1;var t=f.querySelector("[data-ac-input]");if(!t)return;
+function fit(){t.style.height="auto";t.style.height=Math.min(180,t.scrollHeight)+"px";}
+t.addEventListener("input",fit);
+t.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(t.value.trim())f.requestSubmit();}});fit();}
+document.querySelectorAll("[data-ac-form]").forEach(bind);
+if(!window.__acReply){window.__acReply=1;document.addEventListener("click",function(e){var b=e.target.closest("[data-ac-reply]");if(!b)return;
+var f=document.querySelector('[data-ac-replyform="'+b.getAttribute("data-ac-reply")+'"]');if(!f)return;f.hidden=!f.hidden;if(!f.hidden){var t=f.querySelector("textarea");if(t)t.focus();}});}
+})();
 </script>
 {% endblock %}
 {% block scripts %}<script>

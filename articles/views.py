@@ -14,7 +14,7 @@ from network.services import connected_ids
 from notifications.services import notify
 
 from . import services
-from .models import Article, ArticleComment, ArticleDislike, ArticleLike, Saved
+from .models import Article, ArticleComment, ArticleCommentLike, ArticleDislike, ArticleLike, ArticleReply, Saved
 
 PAGE = 12
 
@@ -67,6 +67,7 @@ def article_detail(request, slug):
     services.record_view(article, request.user)
     html, toc = services.render_body(article)
     comments = list(article.comments.select_related("author")) if article.allow_comments else []
+    social_ok = _decorate_comments(comments, request.user)
     more = _visible(request.user).filter(author=article.author).exclude(pk=article.pk)[:3]
     related = []
     if article.tag_list:
@@ -80,6 +81,8 @@ def article_detail(request, slug):
         **_dislike_ctx(article, request.user, mine),
         "saved": Saved.objects.filter(article=article, user=request.user).exists(), "is_owner": mine,
         **_donation_ctx(article, request.user, mine),
+        "social_ok": social_ok, "comment_total": sum(1 + len(getattr(c, "reply_list", [])) for c in comments),
+        "setup_needed": (mine or request.user.is_staff) and article.is_published and not _tables_ready(article),
     })
 
 
@@ -217,6 +220,95 @@ def comment_add(request, pk):
     return redirect(a.get_absolute_url() + "#comments")
 
 
+def _decorate_comments(comments, user):
+    """Attach like counts and replies to each comment. Returns False (and shows plain comments) if the tables are not migrated yet."""
+    from django.db import DatabaseError, transaction
+
+    for c in comments:
+        c.reply_list, c.like_n, c.liked = [], 0, False
+    if not comments:
+        return True
+    try:
+        with transaction.atomic():
+            by_id = {c.pk: c for c in comments}
+            for r in ArticleReply.objects.filter(comment_id__in=by_id).select_related("author"):
+                by_id[r.comment_id].reply_list.append(r)
+            for cid, uid in ArticleCommentLike.objects.filter(comment_id__in=by_id).values_list("comment_id", "user_id"):
+                by_id[cid].like_n += 1
+                by_id[cid].liked = by_id[cid].liked or uid == user.id
+        return True
+    except DatabaseError:
+        return False
+
+
+def _tables_ready(article):
+    """True when the donation and dislike tables exist (used to show a setup hint to the author/admin)."""
+    from django.db import DatabaseError, transaction
+
+    from .models import ArticleDonation
+
+    try:
+        with transaction.atomic():
+            ArticleDonation.objects.filter(article=article).exists()
+            ArticleDislike.objects.filter(article=article).exists()
+            ArticleReply.objects.filter(comment__article=article).exists()
+        return True
+    except DatabaseError:
+        return False
+
+
+@login_required
+@require_POST
+def comment_like(request, pk):
+    from django.db import DatabaseError
+
+    c = get_object_or_404(ArticleComment.objects.select_related("article", "author"), pk=pk)
+    a = get_object_or_404(_visible(request.user), pk=c.article_id)
+    try:
+        obj = ArticleCommentLike.objects.filter(comment=c, user=request.user).first()
+        if obj:
+            obj.delete()
+        else:
+            ArticleCommentLike.objects.create(comment=c, user=request.user)
+    except DatabaseError:
+        messages.error(request, _("Comment likes are not ready yet. Please try again later."))
+    return redirect(f"{a.get_absolute_url()}#c{c.pk}")
+
+
+@login_required
+@require_POST
+def reply_add(request, pk):
+    from django.db import DatabaseError
+
+    c = get_object_or_404(ArticleComment.objects.select_related("article", "author"), pk=pk)
+    a = get_object_or_404(_visible(request.user), pk=c.article_id, allow_comments=True)
+    body = (request.POST.get("body") or "").strip()[:1000]
+    if body:
+        try:
+            ArticleReply.objects.create(comment=c, author=request.user, body=body)
+        except DatabaseError:
+            messages.error(request, _("Replies are not ready yet. Please try again later."))
+        else:
+            link = f"{a.get_absolute_url()}#c{c.pk}"
+            if c.author_id != request.user.id:
+                notify(c.author, request.user, "article_comment", link=link, note=a.title[:60])
+            if a.author_id not in (request.user.id, c.author_id):
+                notify(a.author, request.user, "article_comment", link=link, note=a.title[:60])
+    return redirect(f"{a.get_absolute_url()}#c{c.pk}")
+
+
+@login_required
+@require_POST
+def reply_delete(request, pk):
+    r = get_object_or_404(ArticleReply.objects.select_related("comment__article"), pk=pk)
+    art = r.comment.article
+    if request.user.id not in (r.author_id, art.author_id) and not request.user.is_staff:
+        raise Http404
+    url = f"{art.get_absolute_url()}#c{r.comment_id}"
+    r.delete()
+    return redirect(url)
+
+
 @login_required
 @require_POST
 def comment_delete(request, pk):
@@ -325,7 +417,7 @@ def _donation_ctx(article, user, mine):
     from . import donations
     from .models import ArticleDonation
 
-    off = {"don_enabled": False, "don_count": 0, "don_total": 0, "don_min": donations.minimum(), "don_recent": []}
+    off = {"don_enabled": False, "don_preview": False, "don_count": 0, "don_total": 0, "don_min": donations.minimum(), "don_recent": []}
     if not article.is_published:
         return off  # drafts and previews have no donation box
     try:
@@ -333,7 +425,7 @@ def _donation_ctx(article, user, mine):
         agg = paid.aggregate(t=Sum("amount"))
         ctx = {
             "don_min": donations.minimum(), "don_card": pay.stripe_enabled(), "don_total": agg["t"] or 0, "don_count": paid.count(),
-            "don_enabled": not mine, "don_recent": [d for d in paid.select_related("donor")[:5]],
+            "don_enabled": not mine, "don_preview": mine, "don_recent": [d for d in paid.select_related("donor")[:5]],
         }
         if user.is_authenticated:
             ctx["don_balance"] = wallet.wallet_for(user).balance

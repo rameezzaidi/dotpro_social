@@ -85,3 +85,6 @@ Run `NEON_UPDATE_phase29.sql` after the Phase 26-28 files.
 
 ## Phase 30 — article reactions
 Article Like / Dislike (private, only the author sees the total), Donate button and a new comment box. Run `NEON_UPDATE_phase30.sql` after the Phase 26-29 files (the page keeps working without it, but Dislike stays hidden).
+
+## Phase 31 (article comments Facebook-style)
+Run `NEON_UPDATE_phase29_30_31.sql` in the Neon SQL Editor once. It creates the donation, dislike, comment-like and reply tables (safe to re-run). Until then the Donate/Dislike buttons and replies stay hidden and the author sees a "Setup needed" hint on the article page.
