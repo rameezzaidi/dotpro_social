@@ -108,3 +108,27 @@ class DonationTests(TestCase):
         self.assertTrue(Article.objects.filter(slug="test-article-for-donations", status="published").exists())
         call_command("setup_test_accounts", password="Other#Pass2026")  # idempotent
         self.assertEqual(Article.objects.filter(slug="test-article-for-donations").count(), 1)
+
+
+class ArticlePageRobustnessTests(TestCase):
+    def setUp(self):
+        self.w = U.objects.create_user(email="rw@t.com", password="x12345678", first_name="W", last_name="T")
+        self.client.force_login(self.w)
+
+    def test_untitled_draft_page_opens_for_owner(self):
+        a = Article.objects.create(author=self.w, title="", slug="draft", body="", status="draft")
+        r = self.client.get(a.get_absolute_url())
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(r, "Pay from wallet")
+
+    def test_page_survives_missing_donation_table(self):
+        from django.db import ProgrammingError
+
+        a = Article.objects.create(author=self.w, title="T", slug="t", body="<p>x</p>", status="published", published_at=timezone.now())
+        r2 = U.objects.create_user(email="rr@t.com", password="x12345678", first_name="R", last_name="T")
+        self.client.force_login(r2)
+        with mock.patch("articles.models.ArticleDonation.objects.filter", side_effect=ProgrammingError("relation does not exist")):
+            pass
+        with mock.patch("django.db.models.query.QuerySet.aggregate", side_effect=ProgrammingError("relation does not exist")):
+            r = self.client.get(a.get_absolute_url())
+        self.assertEqual(r.status_code, 200)

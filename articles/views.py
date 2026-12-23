@@ -294,6 +294,8 @@ def article_donate(request, pk):
 
 
 def _donation_ctx(article, user, mine):
+    """Donation box data. Never lets a donation problem (e.g. table not migrated yet) break the article page."""
+    from django.db import DatabaseError
     from django.db.models import Sum
 
     from creator import payments as pay
@@ -302,14 +304,19 @@ def _donation_ctx(article, user, mine):
     from . import donations
     from .models import ArticleDonation
 
-    paid = article.donations.filter(status=ArticleDonation.PAID)
-    agg = paid.aggregate(t=Sum("amount"))
-    ctx = {
-        "don_min": donations.minimum(), "don_card": pay.stripe_enabled(), "don_total": agg["t"] or 0, "don_count": paid.count(),
-        "don_enabled": article.is_published and not mine,
-        "don_recent": [d for d in paid.select_related("donor")[:5]],
-    }
-    if user.is_authenticated:
-        ctx["don_balance"] = wallet.wallet_for(user).balance
-        ctx["don_fee"] = wallet.fee_percent()
-    return ctx
+    off = {"don_enabled": False, "don_count": 0, "don_total": 0, "don_min": donations.minimum(), "don_recent": []}
+    if not article.is_published:
+        return off  # drafts and previews have no donation box
+    try:
+        paid = article.donations.filter(status=ArticleDonation.PAID)
+        agg = paid.aggregate(t=Sum("amount"))
+        ctx = {
+            "don_min": donations.minimum(), "don_card": pay.stripe_enabled(), "don_total": agg["t"] or 0, "don_count": paid.count(),
+            "don_enabled": not mine, "don_recent": [d for d in paid.select_related("donor")[:5]],
+        }
+        if user.is_authenticated:
+            ctx["don_balance"] = wallet.wallet_for(user).balance
+            ctx["don_fee"] = wallet.fee_percent()
+        return ctx
+    except DatabaseError:
+        return off
