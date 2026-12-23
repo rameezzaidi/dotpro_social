@@ -25,22 +25,15 @@
   {% if a.tag_list %}<div class="chips art-tags">{% for t in a.tag_list %}<a class="chip" href="{% url 'articles:list' %}?tag={{ t }}">#{{ t }}</a>{% endfor %}</div>{% endif %}
   {% if a.is_published %}
   <div class="art-actions card">
-    <form method="post" action="{% url 'articles:like' a.pk %}">{% csrf_token %}<button class="act {% if liked %}on{% endif %}" type="submit">{% include "partials/icon.html" with name="like" %} {% if liked %}{% trans "Liked" %}{% else %}{% trans "Like" %}{% endif %} · {{ like_total }}</button></form>
-    <form method="post" action="{% url 'articles:save' a.pk %}">{% csrf_token %}<button class="act {% if saved %}on{% endif %}" type="submit">{% include "partials/icon.html" with name="bookmark" %} {% if saved %}{% trans "Saved" %}{% else %}{% trans "Save" %}{% endif %}</button></form>
-    <form method="post" action="{% url 'articles:share' a.pk %}">{% csrf_token %}<button class="act" type="submit">{% include "partials/icon.html" with name="repeat" %} {% trans "Share on my feed" %}</button></form>
-    <button class="act" type="button" data-copy="{{ request.build_absolute_uri }}">{% include "partials/icon.html" with name="link" %} {% trans "Copy link" %}</button>
+    <form method="post" action="{% url 'articles:like' a.pk %}">{% csrf_token %}<button class="act {% if liked %}on{% endif %}" type="submit" title="{% trans 'Like' %}">{% include "partials/icon.html" with name="like" %} <span>{% if liked %}{% trans "Liked" %}{% else %}{% trans "Like" %}{% endif %}</span> <b>{{ like_total }}</b></button></form>
+    {% if not is_owner and dislike_ok %}<form method="post" action="{% url 'articles:dislike' a.pk %}">{% csrf_token %}<button class="act dis {% if disliked %}on{% endif %}" type="submit" title="{% trans 'Dislike (private)' %}">{% include "partials/icon.html" with name="dislike" %} <span>{% if disliked %}{% trans "Disliked" %}{% else %}{% trans "Dislike" %}{% endif %}</span></button></form>
+    {% elif dislike_ok and dislike_total is not None %}<span class="act static" title="{% trans 'Only you can see this' %}">{% include "partials/icon.html" with name="dislike" %} <b>{{ dislike_total }}</b> {% trans "dislikes (private)" %}</span>{% endif %}
+    {% if a.allow_comments %}<a class="act" href="#comments">{% include "partials/icon.html" with name="message" %} <span>{% trans "Comment" %}</span> <b>{{ comments|length }}</b></a>{% endif %}
+    {% if don_enabled %}<a class="act donate-cta" href="#donate">{% include "partials/icon.html" with name="heart" %} <span>{% trans "Donate" %}</span></a>{% endif %}
+    <form method="post" action="{% url 'articles:save' a.pk %}">{% csrf_token %}<button class="act {% if saved %}on{% endif %}" type="submit">{% include "partials/icon.html" with name="bookmark" %} <span>{% if saved %}{% trans "Saved" %}{% else %}{% trans "Save" %}{% endif %}</span></button></form>
+    <form method="post" action="{% url 'articles:share' a.pk %}">{% csrf_token %}<button class="act" type="submit">{% include "partials/icon.html" with name="repeat" %} <span>{% trans "Share on my feed" %}</span></button></form>
+    <button class="act" type="button" data-copy="{{ request.build_absolute_uri }}">{% include "partials/icon.html" with name="link" %} <span>{% trans "Copy link" %}</span></button>
   </div>
-  {% endif %}
-  {% if a.is_published and a.allow_comments %}
-  <section class="card section" id="comments"><h3>{% blocktrans with n=comments|length %}Comments ({{ n }}){% endblocktrans %}</h3>
-    <form method="post" action="{% url 'articles:comment' a.pk %}" class="art-comment-form">{% csrf_token %}<input name="body" maxlength="1000" required placeholder="{% trans 'Add a thoughtful comment' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Post" %}</button></form>
-    {% for c in comments %}<div class="art-comment">{% include "partials/avatar.html" with u=c.author size="sm" %}<div><a class="person-name" href="{{ c.author.get_absolute_url }}">{{ c.author.full_name }}</a> <span class="muted xs">{{ c.created|timesince }}</span><p>{{ c.body }}</p></div>
-      {% if c.author_id == user.id or is_owner %}<form method="post" action="{% url 'articles:comment_delete' c.pk %}" data-confirm="{% trans 'Delete this comment?' %}">{% csrf_token %}<button class="icon-btn" type="submit" title="{% trans 'Delete' %}">{% include "partials/icon.html" with name="trash" %}</button></form>{% endif %}</div>
-    {% empty %}<p class="muted small">{% trans "No comments yet." %}</p>{% endfor %}
-  </section>
-  {% endif %}
-  {% if more or related %}<section class="art-more"><h3>{% if more %}{% blocktrans with n=a.author.first_name %}More from {{ n }}{% endblocktrans %}{% else %}{% trans "Related articles" %}{% endif %}</h3><div class="art-grid">{% for a in more %}{% include "articles/_card.html" %}{% endfor %}{% if not more %}{% for a in related %}{% include "articles/_card.html" %}{% endfor %}{% endif %}</div></section>{% endif %}
-</article>
   <section class="card section donate" id="donate">
     <h3>{% trans "Enjoyed this article?" %}</h3>
     {% if don_count %}<p class="muted small">{% blocktrans with n=don_count t=don_total %}{{ n }} supporter(s) have donated {{ t }} to the author.{% endblocktrans %}</p>{% endif %}
@@ -62,7 +55,35 @@
     </form>
     {% elif is_owner %}<p class="muted small">{% trans "Readers can support you from here (minimum 5)." %}</p>{% endif %}
   </section>
+  {% endif %}
+  {% if a.is_published and a.allow_comments %}
+  <section class="card section art-comments" id="comments">
+    <div class="ac-head"><h3>{% trans "Discussion" %}</h3><span class="chip">{{ comments|length }}</span></div>
+    <form method="post" action="{% url 'articles:comment' a.pk %}" class="ac-form" data-ac-form>{% csrf_token %}
+      {% include "partials/avatar.html" with u=user size="md" %}
+      <div class="ac-box">
+        <textarea name="body" maxlength="1000" rows="1" required placeholder="{% trans 'Share your thoughts on this article…' %}" data-ac-input></textarea>
+        <div class="ac-foot"><span class="muted xs"><span data-ac-count>0</span>/1000</span><button class="btn btn-primary btn-sm" type="submit">{% trans "Post comment" %}</button></div>
+      </div>
+    </form>
+    <div class="ac-list">
+    {% for c in comments %}<div class="ac-item">
+      <a href="{{ c.author.get_absolute_url }}">{% include "partials/avatar.html" with u=c.author size="sm" %}</a>
+      <div class="ac-bubble"><div class="ac-top"><a class="person-name" href="{{ c.author.get_absolute_url }}">{{ c.author.full_name }}</a>{% if c.author_id == a.author_id %}<span class="chip chip-ok ac-author">{% trans "Author" %}</span>{% endif %}<span class="muted xs">{{ c.created|timesince }} {% trans "ago" %}</span>
+        {% if c.author_id == user.id or is_owner %}<form method="post" action="{% url 'articles:comment_delete' c.pk %}" data-confirm="{% trans 'Delete this comment?' %}" class="ac-del">{% csrf_token %}<button class="icon-btn" type="submit" title="{% trans 'Delete' %}">{% include "partials/icon.html" with name="trash" %}</button></form>{% endif %}</div>
+        <p>{{ c.body }}</p></div></div>
+    {% empty %}<p class="muted small ac-empty">{% trans "No comments yet. Start the conversation." %}</p>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if more or related %}<section class="art-more"><h3>{% if more %}{% blocktrans with n=a.author.first_name %}More from {{ n }}{% endblocktrans %}{% else %}{% trans "Related articles" %}{% endif %}</h3><div class="art-grid">{% for a in more %}{% include "articles/_card.html" %}{% endfor %}{% if not more %}{% for a in related %}{% include "articles/_card.html" %}{% endfor %}{% endif %}</div></section>{% endif %}
+</article>
 
+<script>
+(function(){document.querySelectorAll("[data-ac-form]").forEach(function(f){if(f.dataset.on)return;f.dataset.on=1;var t=f.querySelector("[data-ac-input]"),c=f.querySelector("[data-ac-count]");
+function fit(){t.style.height="auto";t.style.height=Math.min(220,t.scrollHeight)+"px";if(c)c.textContent=t.value.length;}
+t.addEventListener("input",fit);t.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();f.requestSubmit();}});fit();});})();
+</script>
 {% endblock %}
 {% block scripts %}<script>
 (function(){var bar=document.querySelector(".read-bar i"),art=document.querySelector(".art-body");if(!bar||!art)return;

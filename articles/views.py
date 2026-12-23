@@ -14,7 +14,7 @@ from network.services import connected_ids
 from notifications.services import notify
 
 from . import services
-from .models import Article, ArticleComment, ArticleLike, Saved
+from .models import Article, ArticleComment, ArticleDislike, ArticleLike, Saved
 
 PAGE = 12
 
@@ -77,6 +77,7 @@ def article_detail(request, slug):
     return render(request, "articles/detail.html", {
         "a": article, "body": html, "toc": toc if len(toc) >= 3 else [], "comments": comments, "more": more, "related": related,
         "liked": ArticleLike.objects.filter(article=article, user=request.user).exists(), "like_total": article.likes.count(),
+        **_dislike_ctx(article, request.user, mine),
         "saved": Saved.objects.filter(article=article, user=request.user).exists(), "is_owner": mine,
         **_donation_ctx(article, request.user, mine),
     })
@@ -178,9 +179,29 @@ def article_like(request, pk):
         liked = False
     else:
         ArticleLike.objects.create(article=a, user=request.user)
+        _safe_clear_dislike(a, request.user)  # like and dislike exclude each other
         liked = True
     if request.headers.get("x-requested-with") == "XMLHttpRequest" or "json" in request.headers.get("accept", ""):
         return JsonResponse({"liked": liked, "count": a.likes.count()})
+    return safe_redirect(request, a.get_absolute_url())
+
+
+@login_required
+@require_POST
+def article_dislike(request, pk):
+    a = get_object_or_404(_visible(request.user), pk=pk)
+    if a.author_id == request.user.id:
+        return safe_redirect(request, a.get_absolute_url())
+    obj = ArticleDislike.objects.filter(article=a, user=request.user).first()
+    if obj:
+        obj.delete()
+        disliked = False
+    else:
+        ArticleDislike.objects.create(article=a, user=request.user)
+        ArticleLike.objects.filter(article=a, user=request.user).delete()
+        disliked = True
+    if request.headers.get("x-requested-with") == "XMLHttpRequest" or "json" in request.headers.get("accept", ""):
+        return JsonResponse({"disliked": disliked, "liked": False, "count": a.likes.count()})
     return safe_redirect(request, a.get_absolute_url())
 
 
@@ -320,3 +341,22 @@ def _donation_ctx(article, user, mine):
         return ctx
     except DatabaseError:
         return off
+
+
+def _dislike_ctx(article, user, mine):
+    from django.db import DatabaseError
+
+    try:
+        return {"disliked": ArticleDislike.objects.filter(article=article, user=user).exists(),
+                "dislike_total": article.dislikes.count() if mine else None, "dislike_ok": True}
+    except DatabaseError:  # table not migrated yet: hide the button instead of failing the page
+        return {"disliked": False, "dislike_total": None, "dislike_ok": False}
+
+
+def _safe_clear_dislike(article, user):
+    from django.db import DatabaseError
+
+    try:
+        ArticleDislike.objects.filter(article=article, user=user).delete()
+    except DatabaseError:
+        pass

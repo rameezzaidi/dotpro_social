@@ -14,6 +14,7 @@ urlpatterns = [
     path("<int:pk>/edit/", views.article_write, name="edit"),
     path("<int:pk>/delete/", views.article_delete, name="delete"),
     path("<int:pk>/like/", views.article_like, name="like"),
+    path("<int:pk>/dislike/", views.article_dislike, name="dislike"),
     path("<int:pk>/save/", views.article_save, name="save"),
     path("<int:pk>/donate/", views.article_donate, name="donate"),
     path("<int:pk>/share/", views.article_share, name="share"),

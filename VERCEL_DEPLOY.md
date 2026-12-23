@@ -82,3 +82,6 @@ The author gets the amount minus the platform fee in their wallet. Uses the same
 Test it with Stripe TEST keys (`sk_test_...`, webhook secret of a test-mode endpoint) and card `4242 4242 4242 4242`, any future date, any CVC.
 Test accounts: `python manage.py setup_test_accounts --password "YourTestPass#1"` creates writer@test.pronet and reader@test.pronet (reader has test wallet money).
 Run `NEON_UPDATE_phase29.sql` after the Phase 26-28 files.
+
+## Phase 30 — article reactions
+Article Like / Dislike (private, only the author sees the total), Donate button and a new comment box. Run `NEON_UPDATE_phase30.sql` after the Phase 26-29 files (the page keeps working without it, but Dislike stays hidden).

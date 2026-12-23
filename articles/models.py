@@ -78,6 +78,16 @@ class ArticleLike(models.Model):
         constraints = [models.UniqueConstraint(fields=["article", "user"], name="uniq_article_like")]
 
 
+class ArticleDislike(models.Model):
+    """Private thumbs-down: excludes a Like from the same user; only the author sees the total."""
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="dislikes")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["article", "user"], name="uniq_article_dislike")]
+
+
 class ArticleComment(models.Model):
     article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="comments")
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
