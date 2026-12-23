@@ -17,6 +17,7 @@ def notify(recipient, actor, kind, post=None, link="", note=""):
         return obj
     n = Notification.objects.create(recipient=recipient, actor=actor, kind=kind, post=post, link=link, note=note[:120])
     email_notification(n)
+    whatsapp_notification(n)
     return n
 
 
@@ -46,5 +47,39 @@ def email_notification(n):
                 recipient_list=[user.email],
                 fail_silently=True,
             )
+    except Exception:
+        pass
+
+
+WA_KINDS = {"connection_request", "connection_accepted", "message", "job_alert", "comment", "mention", "reply"}
+
+
+def clean_phone(raw):
+    digits = "".join(c for c in (raw or "") if c.isdigit())
+    return digits if 8 <= len(digits) <= 15 else ""
+
+
+def whatsapp_notification(n):
+    """Optional: WhatsApp Cloud API message for important alerts (opt-in, only when WHATSAPP_TOKEN/PHONE_ID are set)."""
+    from django.conf import settings
+
+    if not getattr(settings, "WHATSAPP_ENABLED", False) or n.kind not in WA_KINDS:
+        return
+    user = n.recipient
+    phone = clean_phone(user.whatsapp)
+    if not phone or not user.is_active or not getattr(user, "whatsapp_alerts", False):
+        return
+    text = f"{n.actor.full_name} {n.text}"[:300]
+    if settings.WHATSAPP_TEMPLATE:
+        payload = {"messaging_product": "whatsapp", "to": phone, "type": "template", "template": {
+            "name": settings.WHATSAPP_TEMPLATE, "language": {"code": settings.WHATSAPP_TEMPLATE_LANG},
+            "components": [{"type": "body", "parameters": [{"type": "text", "text": text}]}]}}
+    else:
+        payload = {"messaging_product": "whatsapp", "to": phone, "type": "text", "text": {"body": f"ProNet: {text}\n{(settings.SITE_URL or '') + n.url}"}}
+    try:
+        import requests
+
+        requests.post(f"https://graph.facebook.com/v20.0/{settings.WHATSAPP_PHONE_ID}/messages", json=payload,
+                      headers={"Authorization": f"Bearer {settings.WHATSAPP_TOKEN}"}, timeout=4)
     except Exception:
         pass

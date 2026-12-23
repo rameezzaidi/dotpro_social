@@ -260,16 +260,31 @@ class PollVote(models.Model):
         constraints = [models.UniqueConstraint(fields=["poll", "user"], name="uniq_poll_vote")]
 
 
+def validate_story_video(f):
+    from django.conf import settings
+    from django.core.exceptions import ValidationError
+
+    if not f.name.lower().endswith((".mp4", ".webm", ".mov")):
+        raise ValidationError("Use an MP4, WebM or MOV clip.")
+    if f.size > settings.MAX_STORY_VIDEO_MB * 1024 * 1024:
+        raise ValidationError(f"Story video must be under {settings.MAX_STORY_VIDEO_MB} MB (about 15 seconds).")
+
+
 class Story(models.Model):
     """A photo that disappears after 24 hours."""
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="stories")
-    image = models.ImageField(upload_to="stories/%Y/%m/", validators=[validate_image_size])
+    image = models.ImageField(upload_to="stories/%Y/%m/", validators=[validate_image_size], blank=True)
+    video = models.FileField(upload_to="stories/%Y/%m/", blank=True, validators=[validate_story_video])
     caption = models.CharField(max_length=160, blank=True)
     created = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
         ordering = ["created", "id"]
+
+    @property
+    def is_video(self):
+        return bool(self.video)
 
     @property
     def expires_at(self):

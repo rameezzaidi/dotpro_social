@@ -109,5 +109,13 @@ class PostEditForm(RichFormMixin, forms.ModelForm):
 class StoryForm(forms.ModelForm):
     class Meta:
         model = Story
-        fields = ["image", "caption"]
+        fields = ["image", "video", "caption"]
         widgets = {"caption": forms.TextInput(attrs={"placeholder": _("Add a caption (optional)"), "maxlength": 160})}
+
+    def clean(self):
+        d = super().clean()
+        if not d.get("image") and not d.get("video"):
+            raise forms.ValidationError(_("Choose a photo or a short video."))
+        if d.get("image") and d.get("video"):
+            raise forms.ValidationError(_("Choose either a photo or a video, not both."))
+        return d

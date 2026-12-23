@@ -276,3 +276,17 @@ GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
 GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-1234567890123456
 ADSENSE_SLOT = os.environ.get("ADSENSE_SLOT", "")
+
+
+# ---- Phase 28: payments, WhatsApp alerts (all optional, switched on by environment variables) ----
+STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
+STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
+PAYMENT_CURRENCY = os.environ.get("PAYMENT_CURRENCY", "usd").lower()
+# Manual methods (EasyPaisa / JazzCash / bank): shown to the user, admin approves the proof. One line per method.
+MANUAL_PAY_DETAILS = os.environ.get("MANUAL_PAY_DETAILS", "")  # e.g. "EasyPaisa: 0331-2191682 (DotPro Innovation)|JazzCash: 03xx..."
+WHATSAPP_TOKEN = os.environ.get("WHATSAPP_TOKEN", "")          # Meta WhatsApp Cloud API permanent token
+WHATSAPP_PHONE_ID = os.environ.get("WHATSAPP_PHONE_ID", "")
+WHATSAPP_TEMPLATE = os.environ.get("WHATSAPP_TEMPLATE", "")    # approved template with one {{1}} body variable (needed to message people first)
+WHATSAPP_TEMPLATE_LANG = os.environ.get("WHATSAPP_TEMPLATE_LANG", "en")
+WHATSAPP_ENABLED = bool(WHATSAPP_TOKEN and WHATSAPP_PHONE_ID)
+MAX_STORY_VIDEO_MB = 4  # Vercel request limit is 4.5 MB

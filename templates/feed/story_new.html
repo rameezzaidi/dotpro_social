@@ -9,8 +9,8 @@
   <p class="muted small">{% trans "Your photo is visible to your connections for 24 hours." %}</p>
   <form method="post" enctype="multipart/form-data" class="stack-form">{% csrf_token %}
     {% for e in form.non_field_errors %}<div class="form-alert">{{ e }}</div>{% endfor %}
-    <div class="story-pick"><input type="file" name="image" accept="image/*" required id="story-file"><img id="story-prev" alt="" hidden></div>
-    {% for e in form.image.errors %}<p class="err">{{ e }}</p>{% endfor %}
+    <div class="story-pick"><label class="muted small">{% trans "Photo" %}</label><input type="file" name="image" accept="image/*" id="story-file"><label class="muted small">{% trans "or a short video (max 4 MB, about 15 seconds)" %}</label><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime" id="story-video"><img id="story-prev" alt="" hidden></div>
+    {% for e in form.image.errors %}<p class="err">{{ e }}</p>{% endfor %}{% for e in form.video.errors %}<p class="err">{{ e }}</p>{% endfor %}
     {{ form.caption }}
     <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Share to story" %}</button> <a class="btn btn-ghost" href="{% url 'feed:home' %}">{% trans "Cancel" %}</a></div>
   </form>

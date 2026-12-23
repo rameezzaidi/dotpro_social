@@ -97,7 +97,7 @@ class PreferencesForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ["language", "country", "timezone", "email_notifications"]
+        fields = ["language", "country", "timezone", "email_notifications", "whatsapp_alerts"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

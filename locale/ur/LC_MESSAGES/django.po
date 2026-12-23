@@ -2852,6 +2852,33 @@ msgstr "تمام ہیش ٹیگز دیکھیں"
 msgid "Email me about new notifications (when email is enabled)"
 msgstr "نئے نوٹیفکیشنز کے بارے میں مجھے ای میل کریں"
 
+msgid "Add money"
+msgstr "پیسے شامل کریں"
+
+msgid "Pay by card"
+msgstr "کارڈ سے ادائیگی"
+
+msgid "Pay by EasyPaisa / JazzCash / Bank"
+msgstr "ایزی پیسہ / جاز کیش / بینک سے ادائیگی"
+
+msgid "Send payment proof"
+msgstr "ادائیگی کا ثبوت بھیجیں"
+
+msgid "Wallet top-ups are real payments."
+msgstr "والٹ ٹاپ اپ حقیقی ادائیگیاں ہیں۔"
+
+msgid "Payment cancelled. You were not charged."
+msgstr "ادائیگی منسوخ۔ آپ سے کوئی رقم نہیں کٹی۔"
+
+msgid "Payment proof received. We will credit your wallet after checking it."
+msgstr "ثبوت موصول ہوا۔ جانچ کے بعد والٹ میں رقم شامل ہو گی۔"
+
+msgid "or a short video (max 4 MB, about 15 seconds)"
+msgstr "یا مختصر ویڈیو (زیادہ سے زیادہ 4 MB، تقریباً 15 سیکنڈ)"
+
+msgid "Photo"
+msgstr "تصویر"
+
 msgid "Post analytics"
 msgstr "پوسٹ اینالیٹکس"
 

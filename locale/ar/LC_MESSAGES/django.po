@@ -2825,6 +2825,33 @@ msgstr "عرض كل الوسوم"
 msgid "Email me about new notifications (when email is enabled)"
 msgstr "أرسل لي بريدًا عن الإشعارات الجديدة"
 
+msgid "Add money"
+msgstr "إضافة رصيد"
+
+msgid "Pay by card"
+msgstr "الدفع بالبطاقة"
+
+msgid "Pay by EasyPaisa / JazzCash / Bank"
+msgstr "الدفع عبر إيزي بيسا / جاز كاش / البنك"
+
+msgid "Send payment proof"
+msgstr "إرسال إثبات الدفع"
+
+msgid "Wallet top-ups are real payments."
+msgstr "عمليات شحن المحفظة مدفوعات حقيقية."
+
+msgid "Payment cancelled. You were not charged."
+msgstr "تم إلغاء الدفع. لم يتم خصم أي مبلغ."
+
+msgid "Payment proof received. We will credit your wallet after checking it."
+msgstr "تم استلام الإثبات. سنضيف الرصيد بعد المراجعة."
+
+msgid "or a short video (max 4 MB, about 15 seconds)"
+msgstr "أو فيديو قصير (حتى 4 ميغابايت، حوالي 15 ثانية)"
+
+msgid "Photo"
+msgstr "صورة"
+
 msgid "Post analytics"
 msgstr "تحليلات المنشورات"
 

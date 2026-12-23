@@ -12,7 +12,7 @@
   </div>
   {% for st in stories %}
   <figure class="story-slide" data-created="{{ st.created|date:'c' }}" hidden>
-    <img src="{{ st.image.url }}" alt="">
+    {% if st.video %}<video src="{{ st.video.url }}" playsinline muted preload="auto"></video>{% else %}<img src="{{ st.image.url }}" alt="">{% endif %}
     {% if st.caption %}<figcaption>{{ st.caption }}</figcaption>{% endif %}
     {% if mine %}<div class="story-own"><span>{% blocktrans count n=st.viewer_list|length %}{{ n }} view{% plural %}{{ n }} views{% endblocktrans %}</span>
       <form method="post" action="{% url 'feed:story_delete' st.pk %}" data-confirm="{% trans 'Delete this story?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete" %}</button></form></div>{% endif %}
@@ -27,11 +27,14 @@
   var slides=[].slice.call(st.querySelectorAll(".story-slide")), bars=[].slice.call(st.querySelectorAll(".story-bars b")), i=0, t=null, home=st.querySelector(".story-x").href;
   function show(n){
     if(n<0)n=0; if(n>=slides.length){location.href=home;return;}
-    i=n; slides.forEach(function(s,k){s.hidden=k!==i;}); bars.forEach(function(b,k){b.style.transition="none";b.style.width=k<i?"100%":"0%";});
+    i=n; slides.forEach(function(s,k){s.hidden=k!==i;var v=s.querySelector("video");if(v){if(k===i){v.currentTime=0;v.play().catch(function(){});}else v.pause();}}); bars.forEach(function(b,k){b.style.transition="none";b.style.width=k<i?"100%":"0%";});
     var d=new Date(slides[i].dataset.created), m=Math.max(1,Math.round((Date.now()-d)/60000));
     st.querySelector("[data-story-age]").textContent=m<60?m+"m":Math.round(m/60)+"h";
-    clearTimeout(t); void bars[i].offsetWidth; bars[i].style.transition="width 5s linear"; bars[i].style.width="100%";
-    t=setTimeout(function(){show(i+1);},5000);
+    clearTimeout(t); void bars[i].offsetWidth;
+    var vid=slides[i].querySelector("video"), ms=5000;
+    if(vid){ if(vid.duration&&isFinite(vid.duration)) ms=Math.min(15000,vid.duration*1000); else ms=10000; vid.onloadedmetadata=function(){ if(vid.duration&&isFinite(vid.duration)&&i===slides.indexOf(vid.parentNode)){ clearTimeout(t); var m=Math.min(15000,vid.duration*1000); bars[i].style.transition="width "+m+"ms linear"; t=setTimeout(function(){show(i+1);},m);} }; }
+    bars[i].style.transition="width "+ms+"ms linear"; bars[i].style.width="100%";
+    t=setTimeout(function(){show(i+1);},ms);
   }
   st.querySelector(".next").onclick=function(){show(i+1);}; st.querySelector(".prev").onclick=function(){show(i-1);};
   document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(i+1);if(e.key==="ArrowLeft")show(i-1);});

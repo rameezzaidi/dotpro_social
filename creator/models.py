@@ -16,7 +16,7 @@ class Wallet(models.Model):
 
 class Transaction(models.Model):
     KINDS = [
-        ("topup", _("Top-up (demo)")), ("purchase", _("Purchase")), ("sale", _("Sale")),
+        ("topup", _("Top-up (demo)")), ("topup_paid", _("Wallet top-up")), ("purchase", _("Purchase")), ("sale", _("Sale")),
         ("tip_sent", _("Tip sent")), ("tip_received", _("Tip received")),
         ("payout", _("Payout")), ("payout_refund", _("Payout refund")),
         ("escrow_fund", _("Escrow funded")), ("escrow_release", _("Escrow payment")), ("escrow_refund", _("Escrow refund")),
@@ -84,3 +84,30 @@ class PayoutRequest(models.Model):
 
     class Meta:
         ordering = ["-created"]
+
+
+class PaymentOrder(models.Model):
+    """A real-money wallet top-up (Stripe checkout or a manual EasyPaisa/JazzCash/bank transfer approved by staff)."""
+
+    STRIPE, MANUAL = "stripe", "manual"
+    PENDING, PAID, REVIEW, REJECTED, FAILED = "pending", "paid", "review", "rejected", "failed"
+    STATUS = [(PENDING, _("Pending")), (PAID, _("Paid")), (REVIEW, _("Under review")), (REJECTED, _("Rejected")), (FAILED, _("Failed"))]
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="payment_orders")
+    provider = models.CharField(max_length=10, default=STRIPE)
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    currency = models.CharField(max_length=3, default="usd")
+    status = models.CharField(max_length=10, choices=STATUS, default=PENDING, db_index=True)
+    external_id = models.CharField(max_length=120, blank=True, db_index=True)   # Stripe session id
+    reference = models.CharField(max_length=120, blank=True)                    # user's transfer reference
+    method = models.CharField(max_length=60, blank=True)
+    proof = models.ImageField(upload_to="payment_proofs/%Y/%m/", blank=True)
+    note = models.CharField(max_length=200, blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+    paid_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created", "-id"]
+
+    def __str__(self):
+        return f"{self.user} {self.amount} {self.provider} {self.status}"

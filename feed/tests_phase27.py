@@ -187,3 +187,24 @@ class Phase27Tests(TestCase):
         adm.refresh_from_db()
         self.assertFalse(adm.check_password("Admin@12345"))
         self.assertIn("new password", out.getvalue())
+
+
+class StoryVideoTests(TestCase):
+    def setUp(self):
+        self.a = mk("sv@t.com", "Sv")
+        self.client.force_login(self.a)
+
+    def test_video_story_ok_and_validation(self):
+        v = SimpleUploadedFile("c.mp4", b"\x00" * 2048, content_type="video/mp4")
+        r = self.client.post(reverse("feed:story_new"), {"video": v, "caption": "clip"})
+        self.assertRedirects(r, reverse("feed:home"))
+        self.assertTrue(Story.objects.get().is_video)
+        self.assertContains(self.client.get(reverse("feed:story_view", args=[self.a.slug])), "<video")
+        big = SimpleUploadedFile("b.mp4", b"\x00" * (5 * 1024 * 1024), content_type="video/mp4")
+        self.client.post(reverse("feed:story_new"), {"video": big})
+        self.assertEqual(Story.objects.count(), 1)
+        bad = SimpleUploadedFile("x.exe", b"MZ", content_type="video/mp4")
+        self.client.post(reverse("feed:story_new"), {"video": bad})
+        self.assertEqual(Story.objects.count(), 1)
+        self.client.post(reverse("feed:story_new"), {"caption": "nothing"})
+        self.assertEqual(Story.objects.count(), 1)

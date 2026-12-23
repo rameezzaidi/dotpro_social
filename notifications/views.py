@@ -24,3 +24,16 @@ def notification_list(request):
 def mark_all_read(request):
     Notification.objects.filter(recipient=request.user, is_read=False).update(is_read=True)
     return redirect("notifications:list")
+
+
+@login_required
+def poll(request):
+    """Lightweight counters for the navbar badges (polled every ~25 s)."""
+    from django.http import JsonResponse
+
+    from network.models import Connection
+
+    return JsonResponse({
+        "notifications": Notification.objects.filter(recipient=request.user, is_read=False).count(),
+        "requests": Connection.objects.filter(receiver=request.user, status=Connection.PENDING).count(),
+    })

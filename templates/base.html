@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}" data-uid="{{ user.pk|default:0 }}" data-hidden-text="{% trans 'Thanks. We will show you fewer posts like this.' %}" data-undo-text="{% trans 'Undo' %}" data-see-more="{% trans '…see more' %}" {% if user.is_authenticated %}data-tz="{{ user.timezone }}" data-lang="{{ LANGUAGE_CODE }}" data-unread-url="{% url 'chat:unread' %}"{% endif %}>
+<body class="{% block body_class %}{% endblock %}" data-uid="{{ user.pk|default:0 }}" data-hidden-text="{% trans 'Thanks. We will show you fewer posts like this.' %}" data-undo-text="{% trans 'Undo' %}" data-see-more="{% trans '…see more' %}" {% if user.is_authenticated %}data-tz="{{ user.timezone }}" data-lang="{{ LANGUAGE_CODE }}" data-unread-url="{% url 'chat:unread' %}" data-poll-url="{% url 'notifications:poll' %}"{% endif %}>
 <div id="pn-chrome">{% block topbar %}{% if user.is_authenticated %}{% include "partials/navbar.html" %}{% endif %}{% endblock %}
 {% if user.is_authenticated %}{% include "moderation/_banners.html" %}{% endif %}</div>
 <div class="toasts">

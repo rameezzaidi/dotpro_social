@@ -356,6 +356,21 @@
     }, 25000);
   }
 
+  // ---------- Notification + request badges (same rhythm) ----------
+  var pollUrl = body.dataset.pollUrl;
+  if (pollUrl && !window.__pnPoll) {
+    window.__pnPoll = setInterval(function () {
+      if (document.hidden) return;
+      fetch(pollUrl, { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
+        [["nt-badge", d.notifications], ["req-badge", d.requests]].forEach(function (x) {
+          var b = document.getElementById(x[0]); if (!b) return;
+          if (b.textContent.trim() !== String(x[1])) { b.textContent = x[1]; if (x[1]) { b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); } }
+          b.hidden = !x[1];
+        });
+      }).catch(function () {});
+    }, 25000);
+  }
+
   // ---------- Chat ----------
   var filter = document.getElementById("chat-filter");
   if (filter) filter.addEventListener("input", function () {

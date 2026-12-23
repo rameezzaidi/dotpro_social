@@ -6,5 +6,6 @@ app_name = "notifications"
 
 urlpatterns = [
     path("", views.notification_list, name="list"),
+    path("poll/", views.poll, name="poll"),
     path("read-all/", views.mark_all_read, name="read_all"),
 ]

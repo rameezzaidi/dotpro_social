@@ -11,9 +11,17 @@
   <div class="kpi card"><span>{% trans "From sales" %}</span><b>{{ earn.sales }}</b><small>{{ earn.sold_count }} {% trans "sold" %}</small></div>
   <div class="kpi card"><span>{% trans "From tips" %}</span><b>{{ earn.tips }}</b></div>
 </div>
-<p class="muted xs">{% blocktrans %}Platform fee: {{ fee }}% on sales and tips. Wallet top-up is in demo mode; real payment gateways connect later.{% endblocktrans %}</p>
+<p class="muted xs">{% blocktrans %}Platform fee: {{ fee }}% on sales and tips.{% endblocktrans %} {% if demo_topup %}{% trans "Wallet top-up is in demo mode until a payment gateway is connected." %}{% else %}{% trans "Wallet top-ups are real payments." %}{% endif %}</p>
 <div class="grid-2">
-  <form class="card section" method="post" action="{% url 'creator:topup' %}">{% csrf_token %}<h3>{% trans "Add demo credit" %}</h3><div class="inline-form">{{ topup_form.amount }}<button class="btn btn-outline btn-sm" type="submit">{% trans "Add" %}</button></div></form>
+  <div class="card section"><h3>{% if demo_topup %}{% trans "Add demo credit" %}{% else %}{% trans "Add money" %}{% endif %}</h3>
+    <form method="post" action="{% url 'creator:topup' %}">{% csrf_token %}<div class="inline-form">{{ topup_form.amount }}
+      {% if stripe_on %}<button class="btn btn-primary btn-sm" name="gateway" value="stripe" type="submit">{% trans "Pay by card" %}</button>{% endif %}
+      {% if demo_topup %}<button class="btn btn-outline btn-sm" type="submit">{% trans "Add" %}</button>{% endif %}</div></form>
+    {% if manual_methods %}<details class="manual-pay"><summary>{% trans "Pay by EasyPaisa / JazzCash / Bank" %}</summary>
+      <ul class="small">{% for m in manual_methods %}<li>{{ m }}</li>{% endfor %}</ul>
+      <form method="post" action="{% url 'creator:pay_manual' %}" enctype="multipart/form-data">{% csrf_token %}{% include "partials/form_fields.html" with form=manual_form %}<div class="form-actions"><button class="btn btn-primary btn-sm" type="submit">{% trans "Send payment proof" %}</button></div></form></details>{% endif %}
+    {% if orders %}<div class="pay-orders">{% for o in orders %}<div class="person"><span>{{ o.amount }} {{ o.currency|upper }} · {{ o.get_provider_display|default:o.provider }}</span><span class="chip {% if o.status == 'paid' %}chip-ok{% endif %}">{{ o.get_status_display }}</span></div>{% endfor %}</div>{% endif %}
+  </div>
   <form class="card section" method="post" action="{% url 'creator:payout' %}">{% csrf_token %}<h3>{% trans "Request payout" %}</h3>{% include "partials/form_fields.html" with form=payout_form %}<div class="form-actions"><button class="btn btn-primary btn-sm" type="submit">{% trans "Request payout" %}</button></div></form>
 </div>
 <div class="grid-2">

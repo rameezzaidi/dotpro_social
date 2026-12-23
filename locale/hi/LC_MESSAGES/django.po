@@ -2852,6 +2852,33 @@ msgstr "सभी हैशटैग देखें"
 msgid "Email me about new notifications (when email is enabled)"
 msgstr "नई सूचनाओं के बारे में मुझे ईमेल करें"
 
+msgid "Add money"
+msgstr "पैसे जोड़ें"
+
+msgid "Pay by card"
+msgstr "कार्ड से भुगतान"
+
+msgid "Pay by EasyPaisa / JazzCash / Bank"
+msgstr "ईज़ीपैसा / जैज़कैश / बैंक से भुगतान"
+
+msgid "Send payment proof"
+msgstr "भुगतान का सबूत भेजें"
+
+msgid "Wallet top-ups are real payments."
+msgstr "वॉलेट टॉप-अप असली भुगतान हैं।"
+
+msgid "Payment cancelled. You were not charged."
+msgstr "भुगतान रद्द। आपसे कुछ नहीं कटा।"
+
+msgid "Payment proof received. We will credit your wallet after checking it."
+msgstr "सबूत मिल गया। जाँच के बाद वॉलेट में पैसे जुड़ेंगे।"
+
+msgid "or a short video (max 4 MB, about 15 seconds)"
+msgstr "या छोटा वीडियो (अधिकतम 4 MB, लगभग 15 सेकंड)"
+
+msgid "Photo"
+msgstr "फ़ोटो"
+
 msgid "Post analytics"
 msgstr "पोस्ट एनालिटिक्स"
 

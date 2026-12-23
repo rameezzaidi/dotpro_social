@@ -63,3 +63,14 @@ Before deploying run `NEON_UPDATE_phase27.sql` in the Neon SQL Editor (safe to r
 
 Demo accounts: `python manage.py secure_demo_accounts` gives the public demo admin/moderator random passwords (printed once).
 Use `--all-demo` for every demo user, `--deactivate` to switch them off.
+
+## Phase 28 — payments, WhatsApp alerts (optional environment variables)
+
+| Variable | Purpose |
+|---|---|
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYMENT_CURRENCY` (default `usd`) | Card top-ups. In Stripe add a webhook to `<SITE_URL>/creator/wallet/stripe/webhook/` for `checkout.session.completed` (and `async_payment_succeeded`) and copy its signing secret. |
+| `MANUAL_PAY_DETAILS` | EasyPaisa / JazzCash / bank lines separated by `\|`, e.g. `EasyPaisa: 03xx-xxxxxxx (DotPro)\|Meezan Bank: PK.. ` . Users send a screenshot; approve it in Admin → Payment orders → action "Approve". |
+| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_TEMPLATE`, `WHATSAPP_TEMPLATE_LANG` | WhatsApp Cloud API alerts (opt-in per user in Settings). A template with one `{{1}}` variable is required to message people first. |
+
+As soon as Stripe or manual payments are configured, the free demo top-up button disappears.
+Run `NEON_UPDATE_phase28.sql` (after the Phase 26 and 27 files).

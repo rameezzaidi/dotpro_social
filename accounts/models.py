@@ -56,6 +56,7 @@ class User(AbstractUser):
     auto_reply_text = models.CharField(max_length=300, blank=True)
     WA_VIS = [("connections", "My connections"), ("everyone", "Everyone"), ("hidden", "Nobody (hide the button)")]
     whatsapp = models.CharField(max_length=20, blank=True, help_text="International format, e.g. +923001234567")
+    whatsapp_alerts = models.BooleanField(default=False, help_text="Send important notifications to my WhatsApp number")
     whatsapp_visibility = models.CharField(max_length=12, choices=WA_VIS, default="connections")
     # Moderation state (denormalised from moderation.Sanction so every query stays cheap)
     restriction = models.CharField(max_length=8, blank=True, default="", db_index=True)  # "" | limit | suspend | ban

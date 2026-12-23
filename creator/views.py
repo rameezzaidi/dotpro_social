@@ -1,7 +1,11 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.csrf import csrf_exempt
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -9,7 +13,8 @@ from feed.models import Post
 from notifications.services import notify
 
 from . import services
-from .forms import AmountForm, PayoutForm, ProductForm
+from . import payments
+from .forms import AmountForm, ManualPaymentForm, PayoutForm, ProductForm
 from .models import Product, Purchase
 
 User = get_user_model()
@@ -24,6 +29,8 @@ def hub(request):
         "payouts": request.user.payouts.all()[:5], "tips": request.user.tips_received.select_related("sender")[:8],
         "purchases": request.user.purchases.select_related("product", "product__seller")[:8],
         "payout_form": PayoutForm(), "topup_form": AmountForm(),
+        "demo_topup": payments.demo_topup_allowed(), "stripe_on": payments.stripe_enabled(), "manual_methods": payments.manual_methods(),
+        "manual_form": ManualPaymentForm(), "orders": request.user.payment_orders.all()[:6],
     }
     return render(request, "creator/hub.html", ctx)
 
@@ -33,6 +40,17 @@ def hub(request):
 def topup(request):
     f = AmountForm(request.POST)
     if f.is_valid():
+        if payments.stripe_enabled() and request.POST.get("gateway") == "stripe":
+            try:
+                base = request.build_absolute_uri("/")[:-1]
+                url = payments.create_stripe_checkout(request.user, f.cleaned_data["amount"], base + reverse("creator:pay_return") + "?ok=1", base + reverse("creator:pay_return"))
+                return redirect(url)
+            except services.WalletError as e:
+                messages.error(request, str(e))
+                return redirect("creator:hub")
+        if not payments.demo_topup_allowed():
+            messages.error(request, _("Please choose a payment method to add money."))
+            return redirect("creator:hub")
         try:
             services.topup(request.user, f.cleaned_data["amount"])
             messages.success(request, _("Demo credit added to your wallet."))
@@ -121,3 +139,42 @@ def tip(request, user_id):
         except services.WalletError as e:
             messages.error(request, _("Not enough balance. Top up your wallet first.") if "Insufficient" in str(e) else str(e))
     return redirect(nxt)
+
+
+@login_required
+def pay_return(request):
+    if request.GET.get("ok"):
+        messages.success(request, _("Thanks! Your wallet is credited as soon as the payment is confirmed (usually a few seconds)."))
+    else:
+        messages.info(request, _("Payment cancelled. You were not charged."))
+    return redirect("creator:hub")
+
+
+@login_required
+@require_POST
+def pay_manual(request):
+    if not payments.manual_methods():
+        messages.error(request, _("Manual payments are not enabled."))
+        return redirect("creator:hub")
+    f = ManualPaymentForm(request.POST, request.FILES)
+    if f.is_valid():
+        payments.submit_manual(request.user, f.cleaned_data["amount"], f.cleaned_data["method"], f.cleaned_data["reference"], f.cleaned_data["proof"])
+        messages.success(request, _("Payment proof received. We will credit your wallet after checking it."))
+    else:
+        messages.error(request, _("Please check the payment form (amount, reference and a screenshot under 4 MB)."))
+    return redirect("creator:hub")
+
+
+@csrf_exempt
+@require_POST
+def stripe_webhook(request):
+    import json
+
+    if not payments.verify_stripe_signature(request.body, request.META.get("HTTP_STRIPE_SIGNATURE", ""), settings.STRIPE_WEBHOOK_SECRET):
+        return HttpResponse(status=400)
+    try:
+        event = json.loads(request.body)
+    except ValueError:
+        return HttpResponse(status=400)
+    payments.handle_stripe_event(event)
+    return HttpResponse(status=200)
