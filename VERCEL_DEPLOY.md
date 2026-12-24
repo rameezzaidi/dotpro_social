@@ -119,3 +119,6 @@ No SQL and no new env vars. SECRET_KEY: set it in Vercel (any long random text).
 ## Phase 40 notes
 - CV module: saved CVs, publish to recruiters, CV boost. Run `NEON_UPDATE_phase40_cv_module.sql` in Neon once.
 - Optional env var `CV_BOOST_PRICE` (wallet units for an extra paid boost, default 2). Free boosts per month and boost length are in settings (`CV_BOOST_FREE_PER_MONTH`, `CV_BOOST_DAYS`).
+
+## Phase 41 (hiring)
+Run `NEON_UPDATE_phase41_hiring.sql` in the Neon SQL editor, then redeploy. New dependency: pypdf (CV skill import).

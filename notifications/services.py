@@ -21,7 +21,7 @@ def notify(recipient, actor, kind, post=None, link="", note=""):
     return n
 
 
-QUIET_KINDS = {"like", "profile_view", "colleague_past", "mod_autohide", "mod_appeal_new", "verification_submitted"}
+QUIET_KINDS = {"cv_viewed", "like", "profile_view", "colleague_past", "mod_autohide", "mod_appeal_new", "verification_submitted"}
 
 
 def email_notification(n):

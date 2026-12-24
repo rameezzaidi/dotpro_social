@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "My shortlist" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'careers:my_jobs' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "My postings" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="bookmark" %}</span><div><h1>{% trans "My shortlist" %}</h1><p class="muted small">{% trans "Candidates you saved. Only you can see this list and your notes." %}</p></div></div>
+{% for r in rows %}
+<div class="card section">
+  <div class="person" style="border:0;padding:0">
+    <a href="{{ r.candidate.get_absolute_url }}">{% include "partials/avatar.html" with u=r.candidate size="lg" %}</a>
+    <div class="person-info"><a class="person-name" href="{{ r.candidate.get_absolute_url }}">{{ r.candidate.full_name }}</a><div class="muted small">{{ r.candidate.headline|default:_("ProNet member") }}{% if r.job %} · {{ r.job.title }}{% endif %}</div></div>
+  </div>
+  <form method="post" class="inline-form" style="margin-top:8px">{% csrf_token %}<input type="hidden" name="id" value="{{ r.pk }}"><input type="text" name="note" maxlength="300" value="{{ r.note }}" placeholder="{% trans 'Private note (e.g. call on Monday)' %}" style="flex:1"><button class="btn btn-primary btn-sm" type="submit">{% trans "Save note" %}</button></form>
+  <div class="cand-actions"><a class="btn btn-ghost btn-sm" href="{% url 'accounts:cv_view' r.candidate.id %}">{% trans "View CV" %}</a><a class="btn btn-ghost btn-sm" href="{% url 'chat:thread' r.candidate.id %}">{% trans "Message" %}</a>
+    <form method="post" action="{% url 'careers:shortlist_toggle' r.candidate.id %}" style="display:inline">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Remove" %}</button></form></div>
+</div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "Nobody here yet. Use Shortlist on recommended CVs or applicants." %}</p></div>{% endfor %}
+{% endblock %}

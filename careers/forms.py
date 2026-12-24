@@ -44,7 +44,7 @@ class ApplicationForm(RichFormMixin, forms.ModelForm):
 
     class Meta:
         model = Application
-        fields = ["cover_letter", "proposed_rate"]
+        fields = ["cover_letter", "proposed_rate", "with_cv"]
         widgets = {"cover_letter": forms.Textarea(attrs={"rows": 6, "placeholder": _("Why are you a great fit?")})}
 
 

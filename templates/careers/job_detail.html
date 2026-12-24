@@ -24,6 +24,6 @@
 {% elif form %}
 <form class="card section" method="post">{% csrf_token %}<h3>{% if job.kind == "freelance" %}{% trans "Send your proposal" %}{% else %}{% trans "Apply now" %}{% endif %}</h3>
   {% include "partials/form_fields.html" %}
-  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Submit application" %}</button></div></form>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Submit application" %}</button><a class="btn btn-ghost" href="?draft=1" title="{% trans 'Fills the cover letter from your profile. You can edit it.' %}">{% trans "Write a cover letter for me" %}</a></div></form>
 {% endif %}
 {% endblock %}

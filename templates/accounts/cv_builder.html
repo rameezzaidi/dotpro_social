@@ -7,6 +7,7 @@
 
 {% if empty %}<div class="card section cv-hint">{% trans "Your profile has no experience, education or skills yet, so the CV will be short." %} <a href="{% url 'accounts:profile_edit' %}">{% trans "Complete your profile" %}</a></div>{% endif %}
 
+<p class="muted small"><a href="{% url 'accounts:cv_import' %}">{% trans "Have an old CV? Import its skills into your profile" %}</a></p>
 <div class="card section cv-pub">
   {% if not saved %}<p class="muted small">{% trans "Save your CV, then publish it so recruiters who post matching jobs can find you." %}</p>
   {% else %}

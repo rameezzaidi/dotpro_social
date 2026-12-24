@@ -21,6 +21,7 @@ urlpatterns = [
     path("me/edit/", views.profile_edit, name="profile_edit"),
     path("me/cv/", views.cv_builder, name="cv"),
     path("me/cv/pdf/", views.cv_pdf, name="cv_pdf"),
+    path("me/cv/import/", views.cv_import, name="cv_import"),
     path("me/cv/save/", views.cv_save, name="cv_save"),
     path("me/cv/publish/", views.cv_publish, name="cv_publish"),
     path("me/cv/boost/", views.cv_boost, name="cv_boost"),

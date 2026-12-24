@@ -18,6 +18,7 @@
     {% if r.boosted %}<span class="chip cand-boost">{% trans "Boosted" %}</span>{% endif %}{% if r.applied %}<span class="chip chip-ok">{% trans "Applied" %}</span>{% endif %}
     <a class="btn btn-primary btn-sm" href="{% url 'accounts:cv_view' r.u.id %}">{% trans "View CV" %}</a>
     <a class="btn btn-ghost btn-sm" href="{% url 'accounts:cv_view_pdf' r.u.id %}" data-no-ajax>{% trans "Download PDF" %}</a>
+    <form method="post" action="{% url 'careers:shortlist_toggle' r.u.id %}?next={{ request.get_full_path|urlencode }}" style="display:inline">{% csrf_token %}<input type="hidden" name="job" value="{{ job.pk }}"><button class="btn btn-ghost btn-sm" type="submit">{% if r.u.id in shortlisted %}{% trans "Shortlisted ✓" %}{% else %}{% trans "Shortlist" %}{% endif %}</button></form>
     <a class="btn btn-ghost btn-sm" href="{% url 'chat:thread' r.u.id %}">{% trans "Message" %}</a>
   </div>
 </div>

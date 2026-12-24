@@ -83,6 +83,8 @@ class Notification(models.Model):
         ("live_cancelled", _("cancelled a live session")),
         ("job_alert", _("posted a job that matches your alert")),
         ("colleague_past", _("also added your company to their experience")),
+        ("cv_viewed", _("viewed your CV")),
+        ("cv_shortlisted", _("shortlisted you as a candidate")),
     ]
 
     recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications")

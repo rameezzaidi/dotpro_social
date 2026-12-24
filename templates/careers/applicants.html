@@ -19,6 +19,8 @@
   <form class="inline-form" method="post" action="{% url 'careers:application_status' a.pk %}">{% csrf_token %}
     <select name="status">{% for k,l in statuses %}<option value="{{ k }}" {% if a.status == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
     <button class="btn btn-primary btn-sm" type="submit">{% trans "Update" %}</button>
+    {% if a.with_cv %}<a class="btn btn-ghost btn-sm" href="{% url 'accounts:cv_view' a.applicant.id %}">{% trans "View CV" %}</a>{% endif %}
+    <button class="btn btn-ghost btn-sm" type="submit" formmethod="post" formaction="{% url 'careers:shortlist_toggle' a.applicant.id %}?next={{ request.get_full_path|urlencode }}" name="job" value="{{ job.pk }}" formnovalidate>{% trans "Shortlist" %}</button>
     <a class="btn btn-ghost btn-sm" href="{% url 'chat:thread' a.applicant.id %}">{% trans "Message" %}</a>
     <a class="btn btn-outline btn-sm" href="{% url 'hire:result_new' a.pk %}" title="{% trans 'Pay the success fee only if the hire sticks' %}">{% trans "Hire: pay on result" %}</a></form>
 </div>

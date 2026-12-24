@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from core.utils import safe_next
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
@@ -50,10 +51,21 @@ def job_detail(request, pk):
     score, matched, missing = match_score(request.user, job.skills)
     form = None
     if not mine and not application and job.accepting:
-        form = ApplicationForm(request.POST or None)
+        from accounts.models import CVProfile
+
+        has_cv = CVProfile.objects.filter(user=request.user, published=True).exists()
+        initial = {"with_cv": has_cv}
+        if request.method == "GET" and request.GET.get("draft"):
+            from .services import draft_cover_letter
+
+            initial["cover_letter"] = draft_cover_letter(request.user, job)
+        form = ApplicationForm(request.POST or None, initial=initial)
+        if not has_cv:
+            del form.fields["with_cv"]
         if request.method == "POST" and form.is_valid():
             app = form.save(commit=False)
             app.job, app.applicant = job, request.user
+            app.with_cv = bool(has_cv and form.cleaned_data.get("with_cv"))
             app.save()
             notify(job.poster, request.user, "job_application", link=f"/careers/jobs/{job.pk}/applicants/")
             messages.success(request, _("Application sent."))
@@ -128,7 +140,46 @@ def job_candidates(request, pk):
     from accounts import cvboost
 
     job = get_object_or_404(Job, pk=pk, poster=request.user)
-    return render(request, "careers/candidates.html", {"job": job, "rows": cvboost.candidates(job, request.user)})
+    from .models import Shortlist
+
+    return render(request, "careers/candidates.html", {"job": job, "rows": cvboost.candidates(job, request.user),
+                                                       "shortlisted": set(Shortlist.objects.filter(recruiter=request.user).values_list("candidate_id", flat=True))})
+
+
+@login_required
+@require_POST
+def shortlist_toggle(request, user_id):
+    from accounts.models import User
+
+    from .models import Shortlist
+
+    cand = get_object_or_404(User, pk=user_id)
+    job = Job.objects.filter(pk=request.POST.get("job") or 0, poster=request.user).first()
+    if not Job.objects.filter(poster=request.user).exists():
+        raise Http404
+    row = Shortlist.objects.filter(recruiter=request.user, candidate=cand).first()
+    if row:
+        row.delete()
+        messages.success(request, _("Removed from your shortlist."))
+    else:
+        Shortlist.objects.create(recruiter=request.user, candidate=cand, job=job)
+        notify(cand, request.user, "cv_shortlisted", link=f"/careers/jobs/{job.pk}/" if job else "")
+        messages.success(request, _("Added to your shortlist."))
+    return redirect(safe_next(request, reverse("careers:shortlist")))
+
+
+@login_required
+def shortlist(request):
+    from .models import Shortlist
+
+    if request.method == "POST":          # save a note
+        row = get_object_or_404(Shortlist, pk=request.POST.get("id"), recruiter=request.user)
+        row.note = (request.POST.get("note") or "").strip()[:300]
+        row.save(update_fields=["note"])
+        messages.success(request, _("Note saved."))
+        return redirect("careers:shortlist")
+    rows = Shortlist.objects.filter(recruiter=request.user).select_related("candidate", "job", "candidate__cv")
+    return render(request, "careers/shortlist.html", {"rows": rows})
 
 
 @login_required

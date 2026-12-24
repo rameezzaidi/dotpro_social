@@ -122,11 +122,26 @@ class Application(models.Model):
     cover_letter = models.TextField(_("Cover letter / proposal"), max_length=3000, blank=True)
     proposed_rate = models.PositiveIntegerField(_("Your rate / expected pay"), null=True, blank=True)
     status = models.CharField(max_length=14, choices=STATUSES, default="applied", db_index=True)
+    with_cv = models.BooleanField(_("Attach my CV"), default=False)   # the recruiter may open the applicant's CV, even if it was unpublished later
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["-created"]
         constraints = [models.UniqueConstraint(fields=["job", "applicant"], name="uniq_application")]
+
+
+class Shortlist(models.Model):
+    """A recruiter's private list of candidates they liked (from recommended CVs or applicants), with a note."""
+
+    recruiter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="shortlisted")
+    candidate = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="shortlisted_by")
+    job = models.ForeignKey(Job, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    note = models.CharField(max_length=300, blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created"]
+        constraints = [models.UniqueConstraint(fields=["recruiter", "candidate"], name="uniq_shortlist")]
 
 
 class SavedJob(models.Model):

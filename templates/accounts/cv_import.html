@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Import skills from a CV" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'accounts:cv' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "CV builder" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="file" %}</span><div><h1>{% trans "Import skills from a CV" %}</h1><p class="muted small">{% trans "Upload an old CV (PDF or Word). We find skills in it and you choose which to add. The file is not saved." %}</p></div></div>
+{% if error %}<div class="card section" style="border-color:#fca5a5">{{ error }}</div>{% endif %}
+<form class="card section" method="post" enctype="multipart/form-data" data-no-ajax>{% csrf_token %}
+  <input type="file" name="file" accept=".pdf,.docx" required>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Find skills" %}</button></div>
+</form>
+{% if suggestions is not None %}
+<form class="card section" method="post">{% csrf_token %}<input type="hidden" name="add" value="1">
+  <h3>{% trans "Skills found" %}</h3>
+  {% if suggestions %}<div class="cv-checks">{% for s in suggestions %}<label><input type="checkbox" name="skill" value="{{ s }}" checked> {{ s }}</label>{% endfor %}</div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Add selected skills" %}</button></div>
+  {% else %}<p class="muted">{% trans "No new skills found. They may already be on your profile." %}</p>{% endif %}
+</form>{% endif %}
+{% endblock %}

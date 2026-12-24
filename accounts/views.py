@@ -531,15 +531,30 @@ def cv_boost(request):
     return redirect("accounts:cv")
 
 
+def _tell_cv_viewed(viewer, owner):
+    """One "viewed your CV" alert per recruiter per day, never spammy."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from notifications.models import Notification
+    from notifications.services import notify
+
+    if not Notification.objects.filter(recipient=owner, actor=viewer, kind="cv_viewed", created__gte=timezone.now() - timedelta(days=1)).exists():
+        notify(owner, viewer, "cv_viewed", link="/me/cv/")
+
+
 def _recruiter_cv(request, user_id):
-    """(owner, CVProfile) if the viewer may open this CV: the owner, or a member who posts jobs (CV must be published)."""
-    from careers.models import Job
+    """(owner, CVProfile) if the viewer may open this CV: the owner; a job poster when the CV is published;
+    or a job poster whose applicant attached their CV when applying (stays open even if unpublished later)."""
+    from careers.models import Application, Job
     from moderation.services import users_for
 
     owner = get_object_or_404(User, pk=user_id)
     cvp = get_object_or_404(CVProfile, user=owner)
     if owner.pk != request.user.pk:
-        if not cvp.published or not Job.objects.filter(poster=request.user).exists():
+        attached = Application.objects.filter(applicant=owner, job__poster=request.user, with_cv=True).exists()
+        if not attached and (not cvp.published or not Job.objects.filter(poster=request.user).exists()):
             raise Http404
         get_object_or_404(users_for(User.objects.filter(pk=owner.pk), request.user))
     return owner, cvp
@@ -553,6 +568,7 @@ def cv_view(request, user_id):
     opt = cv.Options.from_profile(cvp)
     if owner.pk != request.user.pk:
         CVProfile.objects.filter(pk=cvp.pk).update(views=F("views") + 1)
+        _tell_cv_viewed(request.user, owner)
     return render(request, "accounts/cv_view.html", {"owner": owner, "opt": opt, "cv": cv.collect(owner, opt), "is_owner": owner.pk == request.user.pk})
 
 
@@ -585,3 +601,29 @@ def cv_pdf(request):
     resp["Content-Disposition"] = f'attachment; filename="{slugify(request.user.full_name) or "cv"}-cv.pdf"'
     resp["Cache-Control"] = "private, no-store"
     return resp
+
+
+@login_required
+def cv_import(request):
+    """Upload an old CV (PDF/DOCX): suggests skills; the member ticks the ones to add. The file itself is not kept."""
+    from . import cvimport
+
+    have = list(request.user.skills.values_list("name", flat=True))
+    suggestions, error = None, ""
+    if request.method == "POST" and request.POST.get("add"):
+        added = 0
+        for name in request.POST.getlist("skill")[:30]:
+            name = name.strip()[:60]
+            if name and not request.user.skills.filter(name__iexact=name).exists():
+                Skill.objects.create(user=request.user, name=name)
+                added += 1
+        messages.success(request, _("%(n)s skills added to your profile.") % {"n": added})
+        return redirect("accounts:cv")
+    if request.method == "POST" and request.FILES.get("file"):
+        try:
+            text = cvimport.text_of(request.FILES["file"])
+            known = list(Skill.objects.values_list("name", flat=True).distinct()[:2000])
+            suggestions = cvimport.suggest_skills(text, have, known)
+        except cvimport.ImportError_ as e:
+            error = _(str(e))
+    return render(request, "accounts/cv_import.html", {"suggestions": suggestions, "error": error})
