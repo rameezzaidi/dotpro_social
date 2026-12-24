@@ -458,3 +458,34 @@ def cover_delete(request, pk):
     c.delete()
     messages.info(request, _("Cover deleted."))
     return redirect("accounts:covers")
+
+
+@login_required
+def cv_builder(request):
+    """Pick a template and sections, preview the CV, then download it as a PDF."""
+    from . import cv
+
+    opt = cv.Options.from_request(request.GET)
+    data = cv.collect(request.user, opt)
+    if not request.GET.get("go"):          # first visit: show what the profile already holds
+        opt.headline, opt.summary = data["headline"], data["summary"]
+    return render(request, "accounts/cv_builder.html", {
+        "opt": opt, "cv": data, "templates": cv.TEMPLATES, "accents": cv.ACCENTS, "sections": cv.SECTIONS,
+        "query": request.GET.urlencode(), "empty": not (data["experience"] or data["education"] or data["skills"]),
+    })
+
+
+@login_required
+def cv_pdf(request):
+    from django.http import HttpResponse
+    from django.utils.text import slugify
+
+    from . import cv
+
+    opt = cv.Options.from_request(request.GET)
+    data = cv.collect(request.user, opt)
+    pdf = cv.build_pdf(data, opt)
+    resp = HttpResponse(pdf, content_type="application/pdf")
+    resp["Content-Disposition"] = f'attachment; filename="{slugify(request.user.full_name) or "cv"}-cv.pdf"'
+    resp["Cache-Control"] = "private, no-store"
+    return resp

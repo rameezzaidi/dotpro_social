@@ -27,7 +27,9 @@
 </div>
 {% elif can_send %}
 {% if mode == "request" %}<div class="req-note small">{% include "partials/icon.html" with name="clock" %} {% blocktrans with n=other.first_name %}You are not connected with {{ n }}. This goes to their message requests, and you can write again once they accept.{% endblocktrans %}</div>{% endif %}
-<form class="thread-composer" id="chat-form" method="post" action="{% url 'chat:send' other.id %}">{% csrf_token %}
+<form class="thread-composer" id="chat-form" method="post" action="{% url 'chat:send' other.id %}" enctype="multipart/form-data">{% csrf_token %}
+  <label class="attach-btn" title="{% trans 'Attach a photo or file' %}">{% include "partials/icon.html" with name="clip" %}<input type="file" name="file" id="chat-file" hidden accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.odt"></label>
+  <div class="att-chip" id="chat-att" hidden><span class="att-name"></span><button type="button" class="att-x" aria-label="{% trans 'Remove' %}">&times;</button></div>
   <textarea name="body" id="chat-input" rows="1" maxlength="2000" placeholder="{% trans 'Write a message...' %}" autocomplete="off"></textarea>
   <button class="btn btn-primary send-btn" type="submit" title="{% trans 'Send' %}">{% include "partials/icon.html" with name="send" %}<span>{% trans "Send" %}</span></button>
 </form>

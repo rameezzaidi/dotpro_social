@@ -51,9 +51,9 @@
       '<a class="dk-ic dk-full" target="_self"></a><button type="button" class="dk-ic dk-min" aria-label="Minimise">&minus;</button><button type="button" class="dk-ic dk-x" aria-label="Close">&times;</button></div>' +
       '<div class="dk-wbody"><div class="msg-list"></div></div>' +
       '<div class="dk-wnote" hidden></div>' +
-      '<form class="dk-form"><textarea rows="1" maxlength="2000"></textarea><button class="dk-send" type="submit" aria-label="Send"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-4 16-4-7z"/></svg></button></form>';
+      '<form class="dk-form"><label class="dk-attach" title="Attach"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5 12.2 19.3a5 5 0 0 1-7-7l8.4-8.4a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg><input type="file" hidden accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.odt"></label><textarea rows="1" maxlength="2000"></textarea><button class="dk-send" type="submit" aria-label="Send"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-4 16-4-7z"/></svg></button></form>';
     wins.appendChild(el);
-    var w = open[uid] = { uid: uid, el: el, last: 0, busy: false, timer: null, body: el.querySelector(".dk-wbody"), list: el.querySelector(".msg-list"), input: el.querySelector("textarea"), form: el.querySelector("form"), note: el.querySelector(".dk-wnote") };
+    var w = open[uid] = { uid: uid, el: el, last: 0, busy: false, timer: null, body: el.querySelector(".dk-wbody"), list: el.querySelector(".msg-list"), input: el.querySelector("textarea"), file: el.querySelector(".dk-form input[type=file]"), attach: el.querySelector(".dk-attach"), form: el.querySelector("form"), note: el.querySelector(".dk-wnote") };
     el.querySelector(".dk-min").onclick = function () { el.classList.toggle("min"); };
     el.querySelector(".dk-whead").addEventListener("click", function (e) { if (e.target.closest(".dk-ic,a")) return; el.classList.toggle("min"); });
     el.querySelector(".dk-x").onclick = function () { closeWin(uid); };
@@ -101,15 +101,20 @@
   function wire(w) {
     var grow = function () { w.input.style.height = "auto"; w.input.style.height = Math.min(w.input.scrollHeight, 90) + "px"; };
     w.input.addEventListener("input", grow);
+    w.file.addEventListener("change", function () {
+      var f = w.file.files[0]; w.attach.classList.toggle("has", !!f);
+      w.input.placeholder = f ? "\uD83D\uDCCE " + f.name : T("tType");
+      if (f) w.input.focus();
+    });
     w.input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); w.form.requestSubmit(); } });
     w.form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var text = w.input.value.trim(); if (!text || w.busy) return;
+      var text = w.input.value.trim(), f = w.file.files[0]; if ((!text && !f) || w.busy) return;
       w.busy = true;
-      var fd = new FormData(); fd.append("body", text);
+      var fd = new FormData(); fd.append("body", text); if (f) fd.append("file", f);
       fetch(w.sendUrl, { method: "POST", body: fd, headers: { "X-CSRFToken": csrf, "X-Requested-With": "XMLHttpRequest" }, credentials: "same-origin" })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
-        .then(function (d) { w.input.value = ""; grow(); append(w, d.html); w.last = Math.max(w.last, d.last_id); toBottom(w); if (d.request_sent) { w.form.hidden = true; w.note.hidden = false; w.note.textContent = T("tWait"); } })
+        .then(function (d) { w.input.value = ""; w.file.value = ""; w.attach.classList.remove("has"); w.input.placeholder = T("tType"); grow(); append(w, d.html); w.last = Math.max(w.last, d.last_id); toBottom(w); if (d.request_sent) { w.form.hidden = true; w.note.hidden = false; w.note.textContent = T("tWait"); } })
         .catch(function (err) { if (window.ProUI) ProUI.alert((err && err.error) || "Error", { kind: "error" }); })
         .then(function () { w.busy = false; w.input.focus(); });
     });

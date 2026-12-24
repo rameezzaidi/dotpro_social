@@ -27,6 +27,7 @@
           </div>
           <div class="profile-actions">
             {% if is_me %}
+              <a class="btn btn-ghost btn-sm" href="{% url 'accounts:cv' %}">{% include "partials/icon.html" with name="file" %} {% trans "Build my CV" %}</a>
               {% if not profile.is_verified %}<a class="btn btn-primary" href="{% url 'verification:status' %}">{% include "partials/icon.html" with name="verified" %} {% trans "Get verified" %}</a>{% endif %}{% if profile.freelance.available %}<a class="btn btn-primary" href="{% url 'hire:hunt' %}">{% trans "Find projects" %}</a>{% endif %}<a class="btn btn-ghost" href="{% url 'hire:freelance_me' %}">{% trans "Freelance status" %}</a><a class="btn btn-outline" href="{% url 'accounts:profile_edit' %}">{% include "partials/icon.html" with name="pencil" %} {% trans "Edit profile" %}</a>
             {% else %}
               {% include "partials/connect_button.html" with uid=profile.id status=rel_status pk=rel_pk %}

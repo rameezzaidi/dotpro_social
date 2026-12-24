@@ -14,6 +14,7 @@ SPECS = [
     ("articles.Article", "cover", 1600),
     ("feed.Post", "image", 1600),
     ("feed.Story", "image", 1280),
+    ("chat.Message", "attachment", 1280),
     ("community.Group", "cover", 1600),
     ("careers.Company", "logo", 600),
     ("proof.Project", "cover", 1600),

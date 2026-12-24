@@ -19,7 +19,7 @@
         <div class="ci-main">
           <div class="ci-top"><b>{{ c.other_user.full_name }}</b><span class="muted xs">{{ c.last_at|date:"TIME_FORMAT" }}</span></div>
           <div class="ci-bottom muted small">
-            <span class="ci-text">{% if c.last_sender == user.id %}{% trans "You:" %} {% endif %}{% if c.last_shared %}{% include "partials/icon.html" with name="share" %} {% trans "Shared a post" %}{% else %}{{ c.last_body|truncatechars:42 }}{% endif %}</span>
+            <span class="ci-text">{% if c.last_sender == user.id %}{% trans "You:" %} {% endif %}{% if c.last_shared %}{% include "partials/icon.html" with name="share" %} {% trans "Shared a post" %}{% elif c.last_att and not c.last_body %}{% include "partials/icon.html" with name="clip" %} {% if c.last_att == "image" %}{% trans "Sent a photo" %}{% else %}{% trans "Sent a file" %}{% endif %}{% else %}{{ c.last_body|truncatechars:42 }}{% endif %}</span>
             {% if c.unread %}<b class="count-pill">{{ c.unread }}</b>{% endif %}
           </div>
         </div>

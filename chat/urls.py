@@ -16,5 +16,6 @@ urlpatterns = [
     path("with/<int:user_id>/poll/", views.poll, name="poll"),
     path("with/<int:user_id>/accept/", views.accept, name="accept"),
     path("with/<int:user_id>/ignore/", views.ignore, name="ignore"),
+    path("file/<int:pk>/", views.attachment, name="attachment"),
     path("with/<int:user_id>/archive/", views.archive, name="archive"),
 ]

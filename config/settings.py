@@ -239,6 +239,7 @@ MODERATION_EVIDENCE_MAX_MB = 5
 
 # ---- Messaging ----
 MESSAGE_REQUEST_LIMIT = 1          # messages a stranger may send before the recipient accepts
+CHAT_MAX_FILE_MB = int(os.environ.get("CHAT_MAX_FILE_MB", "4"))   # chat attachment limit (Vercel accepts about 4.5 MB per request)
 AUTO_REPLY_COOLDOWN_HOURS = 24     # one auto-reply per conversation per this many hours
 
 # ---- Growth ----

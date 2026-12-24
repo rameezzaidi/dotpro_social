@@ -110,3 +110,8 @@ Run NEON_UPDATE_phase37_campaigns.sql in Neon (tables creator_campaign, creator_
 
 ## Phase 38 - audit fixes
 No SQL and no new env vars. SECRET_KEY: set it in Vercel (any long random text). If missing, the app now derives a private key from DATABASE_URL instead of using a public default; note that changing DATABASE_URL later would then log everyone out.
+
+## Phase 39 notes
+- Chat attachments are stored in the private bucket (same as ID documents), never in public media. Optional env var `CHAT_MAX_FILE_MB` (default 4; Vercel accepts about 4.5 MB per request).
+- New dependency `reportlab` (CV PDF). Redeploy picks it up from requirements.txt.
+- Run `NEON_UPDATE_phase39_chat_attachments.sql` in the Neon SQL editor once.

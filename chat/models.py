@@ -3,6 +3,15 @@ from django.db import models
 from django.db.models import F, Q
 from django.utils import timezone
 
+from verification.models import private_storage
+
+
+def attachment_path(instance, filename):
+    import uuid
+
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else "bin"
+    return f"chat/{instance.conversation_id}/{uuid.uuid4().hex}.{ext[:5]}"
+
 
 class Conversation(models.Model):
     """Do users ke darmiyan ek hi conversation (user1.id < user2.id)."""
@@ -59,6 +68,11 @@ class Message(models.Model):
     sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     body = models.TextField(max_length=2000, blank=True)
     shared_post = models.ForeignKey("feed.Post", null=True, blank=True, on_delete=models.SET_NULL, related_name="shared_in_messages")
+    # One file per message (photo, PDF, Office file...). Stored privately; only the two people in the chat can open it.
+    attachment = models.FileField(storage=private_storage, upload_to=attachment_path, blank=True)
+    attachment_name = models.CharField(max_length=120, blank=True)
+    attachment_kind = models.CharField(max_length=5, blank=True)   # "image" | "file"
+    attachment_size = models.PositiveIntegerField(default=0)
     is_auto = models.BooleanField(default=False)  # sent by the recipient's auto-reply
     read = models.BooleanField(default=False, db_index=True)
     created = models.DateTimeField(auto_now_add=True)

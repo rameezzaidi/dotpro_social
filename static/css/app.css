@@ -1914,3 +1914,41 @@ html[data-theme=dark] .cover-item{background:#141c2f;border-color:#2a3550}
 .camp-bar.big{height:12px}
 .camp-story{margin:12px 0;line-height:1.6}
 body.dark .ci-tile,[data-theme=dark] .ci-tile{background:rgba(255,255,255,.04)}
+
+/* Phase 39: chat attachments */
+.attach-btn,.dk-attach{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:50%;cursor:pointer;color:var(--muted,#64748b);transition:.15s}
+.attach-btn:hover,.dk-attach:hover{background:rgba(37,99,235,.1);color:var(--primary)}
+.dk-attach{width:34px;height:34px}.dk-attach.has{color:var(--primary);background:rgba(37,99,235,.12)}
+.att-chip{display:flex;align-items:center;gap:8px;max-width:220px;padding:6px 10px;border-radius:999px;background:rgba(37,99,235,.1);color:var(--primary);font-size:.78rem;font-weight:600}
+.att-chip .att-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-x{border:0;background:none;color:inherit;font-size:1.1rem;line-height:1;cursor:pointer}
+.msg-img{display:block;margin:2px 0 6px}
+.msg-img img{display:block;max-width:100%;max-height:300px;border-radius:12px;object-fit:cover;background:rgba(100,116,139,.15)}
+.msg-file{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:2px 0 6px;border-radius:12px;background:rgba(100,116,139,.12);color:inherit!important;text-decoration:none!important;font-size:.85rem}
+.msg-file .mf-info{display:flex;flex-direction:column;min-width:0}.msg-file b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px}.msg-file small{opacity:.75}
+.msg.mine .msg-file{background:rgba(255,255,255,.18)}
+.msg-file.hidden-att{font-style:italic;opacity:.85}
+@media (max-width:720px){.att-chip{max-width:120px}}
+
+/* Phase 39: CV builder */
+.cv-layout{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+@media (max-width:900px){.cv-layout{grid-template-columns:1fr}}
+.cv-form h3{margin:14px 0 8px;font-size:.95rem}.cv-form h3:first-child{margin-top:0}
+.cv-tpls{display:flex;gap:8px}.cv-tpl{flex:1;cursor:pointer}.cv-tpl input,.cv-acc input{position:absolute;opacity:0;pointer-events:none}
+.cv-tpl span{display:block;text-align:center;padding:8px;border:1.5px solid var(--border,#e2e8f0);border-radius:10px;font-weight:600;font-size:.85rem}
+.cv-tpl input:checked+span{border-color:var(--primary);color:var(--primary);background:rgba(37,99,235,.08)}
+.cv-accents{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.cv-acc{cursor:pointer}.cv-acc i{display:block;width:26px;height:26px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px rgba(100,116,139,.4)}
+.cv-acc input:checked+i{border-color:#fff;box-shadow:0 0 0 2px var(--primary)}
+.cv-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:.88rem}.cv-checks label{display:flex;gap:6px;align-items:center}
+.cv-lbl{display:block;font-size:.82rem;font-weight:600;margin-top:8px}.cv-lbl input,.cv-lbl textarea{width:100%;margin-top:4px}
+.cv-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.cv-hint{margin-bottom:14px}
+.cv-paper{background:#fff;color:#0f172a;max-width:780px;margin:0 auto;padding:36px 40px;border-radius:6px;box-shadow:0 6px 28px rgba(15,23,42,.18);font-size:.9rem;line-height:1.5}
+.cv-top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--cv);padding-bottom:12px;margin-bottom:6px}
+.cv-top h2{margin:0;font-size:1.9rem;color:var(--cv)}.cv-top img{width:84px;height:84px;object-fit:cover;border-radius:6px}
+.cv-head{color:#475569;margin-top:2px}.cv-contact{color:#64748b;font-size:.8rem;margin-top:6px}
+.cv-paper h4{margin:16px 0 4px;color:var(--cv);text-transform:uppercase;font-size:.82rem;letter-spacing:.04em}
+.cv-paper p{margin:2px 0}.cv-item{margin-bottom:9px}.cv-item b{display:block}.cv-item small{display:block;color:#64748b}
+.cv-classic .cv-paper{font-family:Georgia,"Times New Roman",serif}.cv-classic .cv-top h2{color:#0f172a}.cv-classic .cv-top{border-bottom-width:1px}
+.cv-classic .cv-paper h4{text-transform:none;font-size:1rem;border-bottom:1px solid #94a3b8;padding-bottom:2px}
+.cv-minimal .cv-top{border-bottom:1px solid #cbd5e1}.cv-minimal .cv-top h2{color:#0f172a;font-size:1.5rem}.cv-minimal .cv-paper h4{font-size:.75rem}

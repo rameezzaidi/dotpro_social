@@ -3,6 +3,11 @@
     {% if m.shared_post_id %}
       {% if m.shared_post %}{% include "partials/embedded_post.html" with p=m.shared_post %}{% else %}{% include "partials/embedded_post.html" with p=None %}{% endif %}
     {% endif %}
+    {% if m.attachment %}
+      {% if hide_att and m.sender_id != user.id %}<div class="msg-file hidden-att">{% include "partials/icon.html" with name="clip" %} {% trans "Attachment hidden. Accept the message request to see it." %}</div>
+      {% elif m.attachment_kind == "image" %}<a class="msg-img" href="{% url 'chat:attachment' m.id %}" target="_blank" rel="noopener"><img src="{% url 'chat:attachment' m.id %}" alt="{{ m.attachment_name }}" loading="lazy" decoding="async"></a>
+      {% else %}<a class="msg-file" href="{% url 'chat:attachment' m.id %}" download>{% include "partials/icon.html" with name="clip" %}<span class="mf-info"><b>{{ m.attachment_name|truncatechars:40 }}</b><small>{{ m.attachment_size|filesizeformat }}</small></span></a>{% endif %}
+    {% endif %}
     {% if m.body %}<div class="msg-text">{{ m.body|linebreaksbr|urlize }}</div>{% endif %}
     <div class="msg-meta">{% if m.is_auto %}<span class="auto-tag">{% include "partials/icon.html" with name="clock" %} {% trans "Auto-reply" %}</span> {% endif %}{{ m.created|date:"TIME_FORMAT" }}{% if m.sender_id == user.id and not m.is_auto %}{% with seen=m.read %}<span class="ticks{% if seen and receipts %} seen{% endif %}" title="{% if seen and receipts %}{% trans 'Seen' %}{% else %}{% trans 'Sent' %}{% endif %}">{% include "partials/icon.html" with name="check" %}{% if seen and receipts %}{% include "partials/icon.html" with name="check" %}{% endif %}</span>{% endwith %}{% endif %}</div>
   </div>

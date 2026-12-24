@@ -416,14 +416,26 @@
       input.addEventListener("keydown", function (e) {
         if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
       });
+      var fileIn0 = document.getElementById("chat-file"), chip = document.getElementById("chat-att");
+      var clearFile = function () { if (fileIn0) { fileIn0.value = ""; } if (chip) chip.hidden = true; };
+      if (fileIn0 && chip) {
+        fileIn0.addEventListener("change", function () {
+          var f = fileIn0.files[0];
+          if (!f) { chip.hidden = true; return; }
+          chip.querySelector(".att-name").textContent = f.name + " (" + (f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(f.size / 1024)) + " KB") + ")";
+          chip.hidden = false; input.focus();
+        });
+        chip.querySelector(".att-x").addEventListener("click", clearFile);
+      }
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        var text = input.value.trim(); if (!text || busy) return;
+        var fileIn = document.getElementById("chat-file");
+        var text = input.value.trim(); if ((!text && !(fileIn && fileIn.files.length)) || busy) return;
         busy = true;
         var fd = new FormData(form);
         fetch(form.action, { method: "POST", body: fd, headers: { "X-CSRFToken": csrf, "X-Requested-With": "XMLHttpRequest" }, credentials: "same-origin" })
           .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
-          .then(function (d) { input.value = ""; grow(); append(d.html); last = Math.max(last, d.last_id); toBottom(); if (d.request_sent) ProUI.toast(T.requestSent || "Message request sent", "success"); })
+          .then(function (d) { input.value = ""; clearFile(); grow(); append(d.html); last = Math.max(last, d.last_id); toBottom(); if (d.request_sent) ProUI.toast(T.requestSent || "Message request sent", "success"); })
           .catch(function (err) { ProUI.alert((err && err.error) || T.error || "Something went wrong.", { kind: "error", title: T.cantSend || "Message not sent" }); })
           .then(function () { busy = false; input.focus(); });
       });

@@ -14,6 +14,7 @@ from moderation.services import blocked_pair_ids, is_blocked_between
 from network.services import connected_ids
 from notifications.services import notify
 
+from . import attachments
 from .models import Conversation, Message
 from .services import box_of, inbox_queryset, is_pending_for, permission, receipts_on, send_message, unread_count
 
@@ -69,7 +70,7 @@ def thread(request, user_id):
     ctx = _inbox_context(me, active=other, box="requests" if box == "ignored" else box)
     ctx.update({
         "other": other, "chat_messages": msgs, "can_send": mode is not None and not pending, "mode": mode, "send_error": error,
-        "pending": pending, "archived": bool(conv and conv.is_archived_by(me)), "receipts": receipts_on(me, other),
+        "pending": pending, "hide_att": pending, "archived": bool(conv and conv.is_archived_by(me)), "receipts": receipts_on(me, other),
         "waiting": bool(conv and not conv.accepted and conv.requester_id == me.id and other.id not in connected),
         "last_id": msgs[-1].id if msgs else 0,
     })
@@ -78,7 +79,11 @@ def thread(request, user_id):
 
 def _render_messages(request, msgs, other=None):
     receipts = receipts_on(request.user, other) if other else True
-    return render_to_string("chat/_messages.html", {"chat_messages": msgs, "user": request.user, "receipts": receipts}, request=request)
+    hide_att = False
+    if other is not None:   # files from someone whose message request is still waiting stay hidden until you accept
+        conv = Conversation.find(request.user, other)
+        hide_att = bool(conv and is_pending_for(conv, request.user))
+    return render_to_string("chat/_messages.html", {"chat_messages": msgs, "user": request.user, "receipts": receipts, "hide_att": hide_att}, request=request)
 
 
 @login_required
@@ -93,11 +98,18 @@ def send(request, user_id):
             return JsonResponse({"error": error}, status=403)
         messages.error(request, error)
         return redirect("chat:thread", user_id=other.id)
-    if not body:
+    try:
+        att = attachments.check(request.FILES.get("file"))
+    except attachments.AttachmentError as e:
+        if ajax:
+            return JsonResponse({"error": str(e)}, status=400)
+        messages.error(request, str(e))
+        return redirect("chat:thread", user_id=other.id)
+    if not body and att is None:
         if ajax:
             return JsonResponse({"error": _("A message cannot be empty.")}, status=400)
         return redirect("chat:thread", user_id=other.id)
-    msg = send_message(request.user, other, body)
+    msg = send_message(request.user, other, body, attachment=att)
     if ajax:
         new = list(Message.objects.filter(conversation=msg.conversation, id__gte=msg.id).select_related("sender", "shared_post__author"))
         extra = {"request_sent": mode == "request"}
@@ -241,7 +253,36 @@ def dock_thread(request, user_id):
         "name": other.full_name, "headline": other.headline or "", "profile": other.get_absolute_url(), "full": reverse("chat:thread", args=[other.id]),
         "initials": other.initials, "color": other.avatar_color, "avatar": other.avatar.url if other.avatar else "",
         "html": _render_messages(request, msgs, other) if msgs else "", "last_id": msgs[-1].id if msgs else 0,
-        "can_send": can_send, "pending": pending, "waiting": waiting, "error": "" if can_send or pending else (error or ""),
+        "can_send": can_send, "pending": pending, "hide_att": pending, "waiting": waiting, "error": "" if can_send or pending else (error or ""),
         "send_url": reverse("chat:send", args=[other.id]), "poll_url": reverse("chat:poll", args=[other.id]),
         "request": mode == "request",
     })
+
+
+@login_required
+@require_GET
+def attachment(request, pk):
+    """Opens a chat file. Only the two people in the conversation can; photos show inline, everything else downloads."""
+    from django.http import FileResponse
+    from django.utils.encoding import escape_uri_path  # noqa: F401
+
+    msg = get_object_or_404(Message.objects.select_related("conversation"), pk=pk)
+    conv = msg.conversation
+    if request.user.id not in (conv.user1_id, conv.user2_id) or not msg.attachment:
+        raise Http404
+    if msg.sender_id != request.user.id and is_pending_for(conv, request.user):
+        raise Http404
+    try:
+        fh = msg.attachment.open("rb")
+    except (FileNotFoundError, ValueError):
+        raise Http404
+    ctype = attachments.content_type(msg.attachment.name) if msg.attachment_kind == "image" else None
+    if ctype:
+        resp = FileResponse(fh, content_type=ctype)
+        resp["Content-Disposition"] = "inline"
+    else:
+        resp = FileResponse(fh, as_attachment=True, filename=msg.attachment_name or "file", content_type="application/octet-stream")
+    resp["Cache-Control"] = "private, max-age=3600"
+    resp["X-Content-Type-Options"] = "nosniff"
+    resp["Content-Security-Policy"] = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+    return resp
