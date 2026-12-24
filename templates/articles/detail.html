@@ -7,7 +7,7 @@
 <div class="read-bar" aria-hidden="true"><i></i></div>
 <article class="art-read">
   {% if not a.is_published %}<div class="mod-note warn">{% trans "Draft: only you can see this page." %} <a href="{{ a.get_edit_url }}">{% trans "Keep editing" %}</a></div>{% endif %}
-  {% if a.cover %}<img class="art-hero" src="{{ a.cover.url }}" alt="">{% endif %}
+  {% if a.cover %}<img class="art-hero" src="{{ a.cover.url }}" alt="" decoding="async" fetchpriority="high">{% endif %}
   <h1 class="art-title">{{ a.title }}</h1>
   {% if a.subtitle %}<p class="art-sub">{{ a.subtitle }}</p>{% endif %}
   <div class="art-byline">

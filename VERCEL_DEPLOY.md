@@ -98,3 +98,6 @@ See EASYPAISA_GUIDE.md. Neon SQL (one row, safe to run twice):
 
 ## Phase 34 - own WebRTC live rooms (no Jitsi)
 Run `NEON_UPDATE_phase34_live_webrtc.sql` in Neon. Details and the coturn setup are in LIVE_OWN_SERVER.md.
+
+## Phase 35 - pictures are compressed
+Uploaded photos (profile avatar/banner, article cover, post and story images, group cover, company logo, project covers) are resized to at most 1600 px (avatars/logos 600 px) and saved as JPEG (WebP if transparent). Big phone photos are also shrunk in the browser before upload. No database change, no new env vars.

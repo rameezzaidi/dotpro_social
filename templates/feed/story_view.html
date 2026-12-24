@@ -12,7 +12,7 @@
   </div>
   {% for st in stories %}
   <figure class="story-slide" data-created="{{ st.created|date:'c' }}" hidden>
-    {% if st.video %}<video src="{{ st.video.url }}" playsinline muted preload="auto"></video>{% else %}<img src="{{ st.image.url }}" alt="">{% endif %}
+    {% if st.video %}<video src="{{ st.video.url }}" playsinline muted preload="auto"></video>{% else %}<img src="{{ st.image.url }}" alt="" decoding="async">{% endif %}
     {% if st.caption %}<figcaption>{{ st.caption }}</figcaption>{% endif %}
     {% if mine %}<div class="story-own"><span>{% blocktrans count n=st.viewer_list|length %}{{ n }} view{% plural %}{{ n }} views{% endblocktrans %}</span>
       <form method="post" action="{% url 'feed:story_delete' st.pk %}" data-confirm="{% trans 'Delete this story?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete" %}</button></form></div>{% endif %}

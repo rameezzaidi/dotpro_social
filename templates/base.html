@@ -26,6 +26,7 @@
 <script src="{% static 'js/app.js' %}"></script>
 {% if user.is_authenticated %}<script src="{% static 'js/dock.js' %}"></script>{% endif %}
 <script src="{% static 'js/editor.js' %}"></script>
+<script src="{% static 'js/squash.js' %}"></script>
 {% if user.is_authenticated %}<script src="{% static 'js/media.js' %}"></script><script src="{% static 'js/suggest.js' %}"></script>{% endif %}
 <div id="page-scripts">{% block scripts %}{% endblock %}</div>
 <script src="{% static 'js/ajax.js' %}"></script>
