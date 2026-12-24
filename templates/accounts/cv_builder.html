@@ -7,9 +7,26 @@
 
 {% if empty %}<div class="card section cv-hint">{% trans "Your profile has no experience, education or skills yet, so the CV will be short." %} <a href="{% url 'accounts:profile_edit' %}">{% trans "Complete your profile" %}</a></div>{% endif %}
 
+<div class="card section cv-pub">
+  {% if not saved %}<p class="muted small">{% trans "Save your CV, then publish it so recruiters who post matching jobs can find you." %}</p>
+  {% else %}
+  <div class="cv-pub-row">
+    <div><b>{% if saved.published %}{% trans "Published: recruiters can find your CV" %}{% else %}{% trans "Not published: only you can see this CV" %}{% endif %}</b>
+      <div class="muted xs">{% if saved.published %}{{ saved.views }} {% trans "recruiter views" %}{% else %}{% trans "Publishing shows your CV (with the contact details you tick) to members who post jobs." %}{% endif %}</div></div>
+    <form method="post" action="{% url 'accounts:cv_publish' %}">{% csrf_token %}<button class="btn {% if saved.published %}btn-ghost{% else %}btn-primary{% endif %}" type="submit">{% if saved.published %}{% trans "Unpublish" %}{% else %}{% trans "Publish my CV" %}{% endif %}</button></form>
+  </div>
+  {% if saved.published %}
+  <div class="cv-pub-row cv-boost-row">
+    <div><b>{% trans "CV boost" %}</b>
+      <div class="muted xs">{% if boost %}{% trans "Boosted until" %} {{ boost.ends|date:"d M, H:i" }}. {% trans "Your CV is ranked higher in recruiters' recommended CVs." %}{% else %}{% blocktrans with d=boost_days %}Rank higher in recruiters' recommended CVs for {{ d }} days.{% endblocktrans %} {% if free_left %}{% trans "You have a free boost this month." %}{% else %}{% blocktrans with p=boost_price s=sym %}Costs {{ s }}{{ p }} from your wallet.{% endblocktrans %}{% endif %}{% endif %}</div></div>
+    {% if not boost %}<form method="post" action="{% url 'accounts:cv_boost' %}">{% csrf_token %}{% if not free_left %}<input type="hidden" name="paid" value="1">{% endif %}<button class="btn btn-primary" type="submit">{% if free_left %}{% trans "Boost free" %}{% else %}{% trans "Boost with wallet" %}{% endif %}</button></form>{% endif %}
+  </div>
+  {% endif %}
+  {% endif %}
+</div>
 <div class="cv-layout">
   <form class="card section cv-form" method="get" action="{% url 'accounts:cv' %}">
-    <input type="hidden" name="go" value="1">
+    {% csrf_token %}<input type="hidden" name="go" value="1">
     <h3>{% trans "Look" %}</h3>
     <div class="cv-tpls">
       {% for t in templates %}<label class="cv-tpl"><input type="radio" name="template" value="{{ t }}" {% if opt.template == t %}checked{% endif %}><span>{% if t == "modern" %}{% trans "Modern" %}{% elif t == "classic" %}{% trans "Classic" %}{% else %}{% trans "Minimal" %}{% endif %}</span></label>{% endfor %}
@@ -19,7 +36,7 @@
     </div>
     <h3>{% trans "Include" %}</h3>
     <div class="cv-checks">
-      {% for s in sections %}<label><input type="checkbox" name="s_{{ s }}" value="1" {% if s in opt.sections %}checked{% endif %}> {% if s == "summary" %}{% trans "Summary" %}{% elif s == "experience" %}{% trans "Experience" %}{% elif s == "education" %}{% trans "Education" %}{% elif s == "skills" %}{% trans "Skills" %}{% elif s == "projects" %}{% trans "Projects" %}{% else %}{% trans "Certifications" %}{% endif %}</label>{% endfor %}
+      {% for s in sections %}<label><input type="checkbox" name="s_{{ s }}" value="1" {% if s in opt.sections %}checked{% endif %}> {% if s == "summary" %}{% trans "Summary" %}{% elif s == "experience" %}{% trans "Experience" %}{% elif s == "education" %}{% trans "Education" %}{% elif s == "skills" %}{% trans "Skills" %}{% elif s == "projects" %}{% trans "Projects" %}{% elif s == "extras" %}{% trans "Languages, interests" %}{% else %}{% trans "Certifications" %}{% endif %}</label>{% endfor %}
       <label><input type="checkbox" name="photo" value="1" {% if opt.photo %}checked{% endif %}> {% trans "Profile photo" %}</label>
       <label><input type="checkbox" name="c_email" value="1" {% if opt.contact_email %}checked{% endif %}> {% trans "Email" %}</label>
       <label><input type="checkbox" name="c_phone" value="1" {% if opt.contact_phone %}checked{% endif %}> {% trans "WhatsApp / phone" %}</label>
@@ -27,26 +44,21 @@
     <h3>{% trans "Edit text for this CV" %}</h3>
     <label class="cv-lbl">{% trans "Headline" %}<input type="text" name="headline" maxlength="140" value="{{ opt.headline }}"></label>
     <label class="cv-lbl">{% trans "Summary" %}<textarea name="summary" rows="6" maxlength="1500">{{ opt.summary }}</textarea></label>
+    <label class="cv-lbl">{% trans "Job title you are looking for" %}<input type="text" name="target_role" maxlength="100" value="{{ opt.target_role }}" placeholder="{% trans 'e.g. Python Developer' %}"></label>
+    <label class="cv-lbl">{% trans "Preferred location" %}<input type="text" name="desired_location" maxlength="100" value="{{ opt.desired_location }}" placeholder="{% trans 'e.g. Karachi' %}"></label>
+    <label class="cv-lbl">{% trans "Languages" %}<input type="text" name="languages" maxlength="200" value="{{ opt.languages }}" placeholder="{% trans 'English, Urdu' %}"></label>
+    <label class="cv-lbl">{% trans "Interests" %}<input type="text" name="interests" maxlength="200" value="{{ opt.interests }}"></label>
+    <label class="cv-lbl">{% trans "Achievements" %}<textarea name="achievements" rows="4" maxlength="1200">{{ opt.achievements }}</textarea></label>
     <div class="cv-actions">
       <button class="btn btn-ghost" type="submit">{% trans "Update preview" %}</button>
+      <button class="btn btn-primary" type="submit" formmethod="post" formaction="{% url 'accounts:cv_save' %}">{% trans "Save CV" %}</button>
       <a class="btn btn-primary" id="cv-dl" data-no-ajax href="{% url 'accounts:cv_pdf' %}?{{ query|default:'go=1' }}">{% trans "Download PDF" %}</a>
     </div>
     <p class="muted xs">{% trans "The PDF uses standard Latin fonts. Text in other scripts (for example Urdu) is shown as ? in the PDF." %}</p>
   </form>
 
   <div class="cv-preview cv-{{ opt.template }}" style="--cv:{{ opt.color }}">
-    <div class="cv-paper">
-      <header class="cv-top">
-        <div><h2>{{ cv.name }}</h2>{% if cv.headline %}<div class="cv-head">{{ cv.headline }}</div>{% endif %}{% if cv.contact %}<div class="cv-contact">{{ cv.contact|join:"  |  " }}</div>{% endif %}</div>
-        {% if cv.avatar %}<img src="{{ cv.avatar.url }}" alt="">{% endif %}
-      </header>
-      {% if "summary" in opt.sections and cv.summary %}<h4>{% trans "Summary" %}</h4><p>{{ cv.summary|linebreaksbr }}</p>{% endif %}
-      {% if "experience" in opt.sections and cv.experience %}<h4>{% trans "Experience" %}</h4>{% for e in cv.experience %}<div class="cv-item"><b>{{ e.title }} - {{ e.company }}</b><small>{{ e.period }}{% if e.location %} | {{ e.location }}{% endif %}</small>{% if e.text %}<p>{{ e.text|linebreaksbr }}</p>{% endif %}</div>{% endfor %}{% endif %}
-      {% if "education" in opt.sections and cv.education %}<h4>{% trans "Education" %}</h4>{% for e in cv.education %}<div class="cv-item"><b>{{ e.school }}</b><small>{{ e.degree }}{% if e.degree and e.period %} | {% endif %}{{ e.period }}</small></div>{% endfor %}{% endif %}
-      {% if "skills" in opt.sections and cv.skills %}<h4>{% trans "Skills" %}</h4><p>{{ cv.skills|join:"  •  " }}</p>{% endif %}
-      {% if "projects" in opt.sections and cv.projects %}<h4>{% trans "Projects" %}</h4>{% for p in cv.projects %}<div class="cv-item"><b>{{ p.title }}{% if p.role %} - {{ p.role }}{% endif %}</b>{% if p.text %}<p>{{ p.text }}</p>{% endif %}<small>{{ p.skills }}{% if p.skills and p.url %} | {% endif %}{{ p.url }}</small></div>{% endfor %}{% endif %}
-      {% if "certifications" in opt.sections and cv.certifications %}<h4>{% trans "Certifications" %}</h4>{% for c in cv.certifications %}<p class="cv-line">{{ c.name }}{% if c.issuer %} - {{ c.issuer }}{% endif %}{% if c.date %} - {{ c.date }}{% endif %}</p>{% endfor %}{% endif %}
-    </div>
+    {% include "accounts/_cv_paper.html" %}
   </div>
 </div>
 {% endblock %}

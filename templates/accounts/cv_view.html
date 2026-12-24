@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ cv.name }} · CV{% endblock %}
+{% block main_class %}container{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="file" %}</span><div><h1>{{ cv.name }}</h1><p class="muted small">{% trans "Published CV" %}</p></div>
+  <div class="cv-actions"><a class="btn btn-primary" href="{% url 'accounts:cv_view_pdf' owner.id %}" data-no-ajax>{% trans "Download PDF" %}</a>{% if not is_owner %}<a class="btn btn-ghost" href="{% url 'chat:thread' owner.id %}">{% trans "Message" %}</a>{% endif %}<a class="btn btn-ghost" href="{{ owner.get_absolute_url }}">{% trans "View profile" %}</a></div></div>
+<div class="cv-preview cv-{{ opt.template }}" style="--cv:{{ opt.color }}">{% include "accounts/_cv_paper.html" %}</div>
+{% endblock %}

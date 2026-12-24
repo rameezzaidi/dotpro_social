@@ -1952,3 +1952,8 @@ body.dark .ci-tile,[data-theme=dark] .ci-tile{background:rgba(255,255,255,.04)}
 .cv-classic .cv-paper{font-family:Georgia,"Times New Roman",serif}.cv-classic .cv-top h2{color:#0f172a}.cv-classic .cv-top{border-bottom-width:1px}
 .cv-classic .cv-paper h4{text-transform:none;font-size:1rem;border-bottom:1px solid #94a3b8;padding-bottom:2px}
 .cv-minimal .cv-top{border-bottom:1px solid #cbd5e1}.cv-minimal .cv-top h2{color:#0f172a;font-size:1.5rem}.cv-minimal .cv-paper h4{font-size:.75rem}
+.cv-pub{margin-bottom:14px}.cv-pub-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.cv-boost-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--border,#e2e8f0)}
+.cand-score{margin-inline-start:auto;text-align:center}.cand-score b{display:block;font-size:1.3rem;color:var(--primary)}
+.cand-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.cand-boost{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:0}

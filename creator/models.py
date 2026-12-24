@@ -20,7 +20,7 @@ class Transaction(models.Model):
         ("tip_sent", _("Tip sent")), ("tip_received", _("Tip received")),
         ("payout", _("Payout")), ("payout_refund", _("Payout refund")),
         ("escrow_fund", _("Escrow funded")), ("escrow_release", _("Escrow payment")), ("escrow_refund", _("Escrow refund")),
-        ("talent_unlock", _("Talent unlock")), ("result_fee", _("Success fee")),
+        ("talent_unlock", _("Talent unlock")), ("cv_boost", _("CV boost")), ("result_fee", _("Success fee")),
     ]
     wallet = models.ForeignKey(Wallet, on_delete=models.CASCADE, related_name="transactions")
     kind = models.CharField(max_length=14, choices=KINDS)

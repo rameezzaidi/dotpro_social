@@ -244,6 +244,9 @@ AUTO_REPLY_COOLDOWN_HOURS = 24     # one auto-reply per conversation per this ma
 
 # ---- Growth ----
 BOOST_FREE_PER_MONTH = 3           # free boosts every user gets each calendar month
+CV_BOOST_FREE_PER_MONTH = 1        # free CV boosts each member gets every calendar month
+CV_BOOST_DAYS = 7                  # how long one CV boost lasts
+CV_BOOST_PRICE = float(os.environ.get("CV_BOOST_PRICE", "2"))   # extra boosts cost this much from the wallet (wallet currency units)
 BOOST_HOURS = 48                   # how long one boost lasts
 BOOST_MAX_POST_AGE_DAYS = 7        # only fairly fresh posts can be boosted
 TEST_QUESTIONS = 10                # questions drawn at random from the bank for one live test

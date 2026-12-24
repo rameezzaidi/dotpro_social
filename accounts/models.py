@@ -203,3 +203,42 @@ class CoverImage(models.Model):
     @property
     def is_current(self):
         return bool(self.user.banner) and self.user.banner.name == self.image.name
+
+
+class CVProfile(models.Model):
+    """A member's saved CV settings. Facts (jobs, education, skills...) always come live from the profile.
+    Only a *published* CV can be found by recruiters."""
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="cv")
+    template = models.CharField(max_length=8, default="modern")
+    accent = models.CharField(max_length=8, default="blue")
+    sections = models.CharField(max_length=120, default="summary,experience,education,skills,projects,certifications,extras")
+    show_photo = models.BooleanField(default=True)
+    show_email = models.BooleanField(default=True)
+    show_phone = models.BooleanField(default=True)
+    headline = models.CharField(max_length=140, blank=True)
+    summary = models.TextField(max_length=1500, blank=True)
+    target_role = models.CharField(max_length=100, blank=True)        # the job title the member is looking for
+    desired_location = models.CharField(max_length=100, blank=True)
+    languages = models.CharField(max_length=200, blank=True)
+    achievements = models.TextField(max_length=1200, blank=True)
+    interests = models.CharField(max_length=200, blank=True)
+    published = models.BooleanField(default=False, db_index=True)
+    published_at = models.DateTimeField(null=True, blank=True)
+    views = models.PositiveIntegerField(default=0)
+    updated = models.DateTimeField(auto_now=True)
+
+    def section_list(self):
+        return tuple(s for s in self.sections.split(",") if s)
+
+
+class CVBoost(models.Model):
+    """A boosted CV ranks first in recruiters' recommended candidates while it is active. Free ones monthly, extra ones paid from the wallet."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="cv_boosts")
+    starts = models.DateTimeField(db_index=True)
+    ends = models.DateTimeField(db_index=True)
+    paid = models.DecimalField(max_digits=10, decimal_places=2, default=0)   # 0 = free boost
+
+    class Meta:
+        ordering = ["-starts"]

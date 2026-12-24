@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Recommended CVs" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'careers:my_jobs' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "My postings" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="file" %}</span><div><h1>{% trans "Recommended CVs" %}</h1><p class="muted small">{{ job.title }} · {% trans "Published CVs that match your skills, job title and location. Boosted CVs are shown higher." %}</p></div></div>
+{% for r in rows %}
+<div class="card section cand">
+  <div class="person" style="border:0;padding:0">
+    <a href="{{ r.u.get_absolute_url }}">{% include "partials/avatar.html" with u=r.u size="lg" %}</a>
+    <div class="person-info"><a class="person-name" href="{{ r.u.get_absolute_url }}">{{ r.u.full_name }}</a>{% if r.u.is_verified %} <span class="chip chip-ok">{% trans "Verified" %}</span>{% endif %}
+      <div class="muted small">{{ r.cv.target_role|default:r.cv.headline|default:r.u.headline|default:_("ProNet member") }}{% if r.u.location %} · {{ r.u.location }}{% endif %}</div>
+      <div class="muted xs">{% if r.matched %}{% trans "Has:" %} {{ r.matched|join:", " }}{% endif %}{% if r.missing %} · {% trans "missing:" %} {{ r.missing|join:", " }}{% endif %}</div></div>
+    <div class="cand-score"><b>{{ r.match }}%</b><span class="muted xs">{% trans "match" %}</span></div>
+  </div>
+  <div class="cand-actions">
+    {% if r.boosted %}<span class="chip cand-boost">{% trans "Boosted" %}</span>{% endif %}{% if r.applied %}<span class="chip chip-ok">{% trans "Applied" %}</span>{% endif %}
+    <a class="btn btn-primary btn-sm" href="{% url 'accounts:cv_view' r.u.id %}">{% trans "View CV" %}</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'accounts:cv_view_pdf' r.u.id %}" data-no-ajax>{% trans "Download PDF" %}</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'chat:thread' r.u.id %}">{% trans "Message" %}</a>
+  </div>
+</div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No published CV matches this job yet. Add the skills the job needs, and check again later as members publish their CVs." %}</p></div>{% endfor %}
+{% endblock %}

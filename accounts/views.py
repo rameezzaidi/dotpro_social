@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.core.paginator import Paginator
 from django.db import IntegrityError
-from django.db.models import Q
+from django.db.models import F, Q
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
@@ -20,7 +20,7 @@ from network.services import attach_relations, connected_ids, relation
 
 from .forms import EducationForm, EmailLoginForm, ExperienceForm, PreferencesForm, ProfileForm, RegisterForm, SkillForm
 from .companies import company_key
-from .models import Education, Experience, Skill, User
+from .models import CVProfile, Education, Experience, Skill, User
 
 SECTIONS = {
     "experience": (Experience, ExperienceForm, gettext_lazy("Experience")),
@@ -460,19 +460,115 @@ def cover_delete(request, pk):
     return redirect("accounts:covers")
 
 
+def _my_cv(user):
+    return CVProfile.objects.filter(user=user).first()
+
+
 @login_required
 def cv_builder(request):
-    """Pick a template and sections, preview the CV, then download it as a PDF."""
-    from . import cv
+    """Pick a template and sections, preview the CV, save it, publish it to recruiters, boost it, download the PDF."""
+    from . import cv, cvboost
 
-    opt = cv.Options.from_request(request.GET)
+    saved = _my_cv(request.user)
+    opt = cv.Options.from_request(request.GET, saved)
     data = cv.collect(request.user, opt)
-    if not request.GET.get("go"):          # first visit: show what the profile already holds
+    if saved is None and not request.GET.get("go"):          # first visit: start from what the profile already holds
         opt.headline, opt.summary = data["headline"], data["summary"]
+    boost = cvboost.active(request.user)
     return render(request, "accounts/cv_builder.html", {
         "opt": opt, "cv": data, "templates": cv.TEMPLATES, "accents": cv.ACCENTS, "sections": cv.SECTIONS,
         "query": request.GET.urlencode(), "empty": not (data["experience"] or data["education"] or data["skills"]),
+        "saved": saved, "boost": boost, "free_left": cvboost.free_left(request.user), "boost_price": cvboost.price(),
+        "boost_days": settings.CV_BOOST_DAYS, "sym": _sym(),
     })
+
+
+def _sym():
+    from articles.donations import symbol
+
+    return symbol()
+
+
+@login_required
+@require_POST
+def cv_save(request):
+    from . import cv
+
+    saved = _my_cv(request.user) or CVProfile(user=request.user)
+    opt = cv.Options.from_request(dict(request.POST.items(), go="1"))
+    opt.save_to(saved)
+    saved.save()
+    messages.success(request, _("Your CV was saved."))
+    return redirect("accounts:cv")
+
+
+@login_required
+@require_POST
+def cv_publish(request):
+    from django.utils import timezone
+
+    cvp = _my_cv(request.user)
+    if cvp is None:
+        messages.error(request, _("Save your CV first."))
+        return redirect("accounts:cv")
+    cvp.published = not cvp.published
+    cvp.published_at = timezone.now() if cvp.published else None
+    cvp.save(update_fields=["published", "published_at"])
+    messages.success(request, _("Your CV is now visible to recruiters who post jobs.") if cvp.published else _("Your CV is hidden from recruiters."))
+    return redirect("accounts:cv")
+
+
+@login_required
+@require_POST
+def cv_boost(request):
+    from . import cvboost
+
+    try:
+        b = cvboost.boost(request.user, use_wallet=bool(request.POST.get("paid")))
+        messages.success(request, _("Your CV is boosted until %(d)s.") % {"d": b.ends.strftime("%d %b")})
+    except cvboost.BoostError as e:
+        messages.error(request, str(e))
+    return redirect("accounts:cv")
+
+
+def _recruiter_cv(request, user_id):
+    """(owner, CVProfile) if the viewer may open this CV: the owner, or a member who posts jobs (CV must be published)."""
+    from careers.models import Job
+    from moderation.services import users_for
+
+    owner = get_object_or_404(User, pk=user_id)
+    cvp = get_object_or_404(CVProfile, user=owner)
+    if owner.pk != request.user.pk:
+        if not cvp.published or not Job.objects.filter(poster=request.user).exists():
+            raise Http404
+        get_object_or_404(users_for(User.objects.filter(pk=owner.pk), request.user))
+    return owner, cvp
+
+
+@login_required
+def cv_view(request, user_id):
+    from . import cv
+
+    owner, cvp = _recruiter_cv(request, user_id)
+    opt = cv.Options.from_profile(cvp)
+    if owner.pk != request.user.pk:
+        CVProfile.objects.filter(pk=cvp.pk).update(views=F("views") + 1)
+    return render(request, "accounts/cv_view.html", {"owner": owner, "opt": opt, "cv": cv.collect(owner, opt), "is_owner": owner.pk == request.user.pk})
+
+
+@login_required
+def cv_view_pdf(request, user_id):
+    from django.http import HttpResponse
+    from django.utils.text import slugify
+
+    from . import cv
+
+    owner, cvp = _recruiter_cv(request, user_id)
+    opt = cv.Options.from_profile(cvp)
+    resp = HttpResponse(cv.build_pdf(cv.collect(owner, opt), opt), content_type="application/pdf")
+    resp["Content-Disposition"] = f'attachment; filename="{slugify(owner.full_name) or "cv"}-cv.pdf"'
+    resp["Cache-Control"] = "private, no-store"
+    return resp
 
 
 @login_required
@@ -482,7 +578,7 @@ def cv_pdf(request):
 
     from . import cv
 
-    opt = cv.Options.from_request(request.GET)
+    opt = cv.Options.from_request(request.GET, _my_cv(request.user))
     data = cv.collect(request.user, opt)
     pdf = cv.build_pdf(data, opt)
     resp = HttpResponse(pdf, content_type="application/pdf")

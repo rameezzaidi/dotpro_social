@@ -81,6 +81,8 @@ def job_form(request, pk=None):
 
             notify_job_alerts(obj)
         messages.success(request, _("Job saved."))
+        if is_new:   # straight to the matching CVs, so the recruiter sees possible hires right away
+            return redirect("careers:candidates", pk=obj.pk)
         return redirect(obj)
     return render(request, "careers/form.html", {"form": form, "title": _("Edit job") if job else _("Post a job or project"), "back": "careers:jobs", "icon": "briefcase"})
 
@@ -118,6 +120,15 @@ def job_applicants(request, pk):
         a.match, a.matched, a.missing = match_score(a.applicant, job.skills)
     apps.sort(key=lambda a: -(a.match or 0))
     return render(request, "careers/applicants.html", {"job": job, "apps": apps, "statuses": Application.STATUSES})
+
+
+@login_required
+def job_candidates(request, pk):
+    """Recommended resumes for this job: published CVs ranked by skills/title/location match, boosted CVs first."""
+    from accounts import cvboost
+
+    job = get_object_or_404(Job, pk=pk, poster=request.user)
+    return render(request, "careers/candidates.html", {"job": job, "rows": cvboost.candidates(job, request.user)})
 
 
 @login_required

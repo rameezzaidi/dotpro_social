@@ -1,0 +1,14 @@
+{% load i18n %}
+<div class="cv-paper">
+      <header class="cv-top">
+        <div><h2>{{ cv.name }}</h2>{% if cv.headline %}<div class="cv-head">{{ cv.headline }}</div>{% endif %}{% if cv.contact %}<div class="cv-contact">{{ cv.contact|join:"  |  " }}</div>{% endif %}</div>
+        {% if cv.avatar %}<img src="{{ cv.avatar.url }}" alt="">{% endif %}
+      </header>
+      {% if "summary" in opt.sections and cv.summary %}<h4>{% trans "Summary" %}</h4><p>{{ cv.summary|linebreaksbr }}</p>{% endif %}
+      {% if "experience" in opt.sections and cv.experience %}<h4>{% trans "Experience" %}</h4>{% for e in cv.experience %}<div class="cv-item"><b>{{ e.title }} - {{ e.company }}</b><small>{{ e.period }}{% if e.location %} | {{ e.location }}{% endif %}</small>{% if e.text %}<p>{{ e.text|linebreaksbr }}</p>{% endif %}</div>{% endfor %}{% endif %}
+      {% if "education" in opt.sections and cv.education %}<h4>{% trans "Education" %}</h4>{% for e in cv.education %}<div class="cv-item"><b>{{ e.school }}</b><small>{{ e.degree }}{% if e.degree and e.period %} | {% endif %}{{ e.period }}</small></div>{% endfor %}{% endif %}
+      {% if "skills" in opt.sections and cv.skills %}<h4>{% trans "Skills" %}</h4><p>{{ cv.skills|join:"  •  " }}</p>{% endif %}
+      {% if "projects" in opt.sections and cv.projects %}<h4>{% trans "Projects" %}</h4>{% for p in cv.projects %}<div class="cv-item"><b>{{ p.title }}{% if p.role %} - {{ p.role }}{% endif %}</b>{% if p.text %}<p>{{ p.text }}</p>{% endif %}<small>{{ p.skills }}{% if p.skills and p.url %} | {% endif %}{{ p.url }}</small></div>{% endfor %}{% endif %}
+      {% if "extras" in opt.sections and cv.has_extras %}<h4>{% trans "Additional information" %}</h4>{% if cv.languages %}<p><b>{% trans "Languages" %}:</b> {{ cv.languages }}</p>{% endif %}{% if cv.interests %}<p><b>{% trans "Interests" %}:</b> {{ cv.interests }}</p>{% endif %}{% if cv.achievements %}<p><b>{% trans "Achievements" %}:</b><br>{{ cv.achievements|linebreaksbr }}</p>{% endif %}{% endif %}
+      {% if "certifications" in opt.sections and cv.certifications %}<h4>{% trans "Certifications" %}</h4>{% for c in cv.certifications %}<p class="cv-line">{{ c.name }}{% if c.issuer %} - {{ c.issuer }}{% endif %}{% if c.date %} - {{ c.date }}{% endif %}</p>{% endfor %}{% endif %}
+    </div>

@@ -6,6 +6,7 @@
 {% block content %}
 <a class="muted small back-link" href="{% url 'careers:my_jobs' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "My postings" %}</span></a>
 <div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="network" %}</span><div><h1>{{ job.title }}</h1><p class="muted small">{{ apps|length }} {% trans "applicants" %} · {% trans "sorted by skill match" %}</p></div></div>
+<p><a class="btn btn-ghost btn-sm" href="{% url 'careers:candidates' job.pk %}">{% trans "See recommended CVs for this job" %}</a></p>
 {% for a in apps %}
 <div class="card section">
   <div class="person" style="border:0;padding:0">

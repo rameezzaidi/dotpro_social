@@ -9,7 +9,7 @@ from core.richtext import to_text
 
 TEMPLATES = ("modern", "classic", "minimal")
 ACCENTS = {"blue": "#2563eb", "navy": "#1e3a8a", "teal": "#0f766e", "green": "#15803d", "purple": "#6d28d9", "red": "#b91c1c", "black": "#111827"}
-SECTIONS = ("summary", "experience", "education", "skills", "projects", "certifications")
+SECTIONS = ("summary", "experience", "education", "skills", "projects", "certifications", "extras")
 
 
 @dataclass
@@ -22,9 +22,22 @@ class Options:
     summary: str = ""
     contact_email: bool = True
     contact_phone: bool = True
+    target_role: str = ""
+    desired_location: str = ""
+    languages: str = ""
+    achievements: str = ""
+    interests: str = ""
 
     @classmethod
-    def from_request(cls, data):
+    def from_profile(cls, p):
+        secs = tuple(x for x in p.section_list() if x in SECTIONS)
+        return cls(p.template if p.template in TEMPLATES else "modern", p.accent if p.accent in ACCENTS else "blue", p.show_photo, secs,
+                   p.headline, p.summary, p.show_email, p.show_phone, p.target_role, p.desired_location, p.languages, p.achievements, p.interests)
+
+    @classmethod
+    def from_request(cls, data, profile=None):
+        if profile is not None and not data.get("go"):
+            return cls.from_profile(profile)
         g = data.get
         tpl = g("template") if g("template") in TEMPLATES else "modern"
         acc = g("accent") if g("accent") in ACCENTS else "blue"
@@ -33,7 +46,16 @@ class Options:
             photo, em, ph = bool(data.get("photo")), bool(data.get("c_email")), bool(data.get("c_phone"))
         else:
             secs, photo, em, ph = SECTIONS, True, True, True
-        return cls(tpl, acc, photo, secs, (g("headline") or "").strip()[:140], (g("summary") or "").strip()[:1500], em, ph)
+        t = lambda k, n: (g(k) or "").strip()[:n]
+        return cls(tpl, acc, photo, secs, t("headline", 140), t("summary", 1500), em, ph, t("target_role", 100), t("desired_location", 100),
+                   t("languages", 200), t("achievements", 1200), t("interests", 200))
+
+    def save_to(self, profile):
+        profile.template, profile.accent, profile.sections = self.template, self.accent, ",".join(self.sections)
+        profile.show_photo, profile.show_email, profile.show_phone = self.photo, self.contact_email, self.contact_phone
+        profile.headline, profile.summary = self.headline, self.summary
+        profile.target_role, profile.desired_location = self.target_role, self.desired_location
+        profile.languages, profile.achievements, profile.interests = self.languages, self.achievements, self.interests
 
     def has(self, s):
         return s in self.sections
@@ -90,6 +112,8 @@ def collect(user, opt):
         "experience": exp, "education": edu, "projects": projects, "certifications": certs,
         "skills": [s.name for s in user.skills.all()],
         "avatar": user.avatar if (opt.photo and user.avatar) else None,
+        "languages": opt.languages, "achievements": opt.achievements, "interests": opt.interests,
+        "has_extras": bool(opt.languages or opt.achievements or opt.interests),
     }
 
 
@@ -200,6 +224,14 @@ def build_pdf(data, opt):
                 block.append(Paragraph(_esc(_safe(meta)), s_sub))
             block.append(Spacer(1, 5))
             out.append(KeepTogether(block))
+    if opt.has("extras") and data["has_extras"]:
+        section(_("Additional information"))
+        for label, val in ((_("Languages"), data["languages"]), (_("Interests"), data["interests"])):
+            if val:
+                out.append(Paragraph(f"<b>{_esc(_safe(label))}:</b> {_esc(_safe(val))}", s_txt))
+        if data["achievements"]:
+            out.append(Paragraph(f"<b>{_esc(_safe(_('Achievements')))}:</b>", s_txt))
+            out.append(Paragraph(_esc(_safe(data["achievements"])).replace("\n", "<br/>"), s_txt))
     if opt.has("certifications") and data["certifications"]:
         section(_("Certifications"))
         for c in data["certifications"]:

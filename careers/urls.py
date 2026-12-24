@@ -15,6 +15,7 @@ urlpatterns = [
     path("jobs/<int:pk>/save/", views.job_toggle_save, name="job_save"),
     path("jobs/<int:pk>/toggle/", views.job_toggle_open, name="job_toggle"),
     path("jobs/<int:pk>/applicants/", views.job_applicants, name="applicants"),
+    path("jobs/<int:pk>/candidates/", views.job_candidates, name="candidates"),
     path("applications/", views.my_applications, name="my_applications"),
     path("applications/<int:pk>/status/", views.application_status, name="application_status"),
     path("companies/", views.company_list, name="companies"),
