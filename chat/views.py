@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from core.utils import safe_next
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -200,12 +201,12 @@ def share(request, post_id):
     note = (request.POST.get("note") or "").strip()[:500]
     if not ids:
         messages.error(request, _("Choose at least one connection."))
-        return redirect(request.POST.get("next") or post.get_absolute_url())
+        return redirect(safe_next(request, post.get_absolute_url()))
     for other in User.objects.filter(id__in=ids, is_active=True):
         send_message(request.user, other, note, post=post)
     notify(post.author, request.user, "share", post=post)
     messages.success(request, _("Post sent to %(n)d connection(s).") % {"n": len(ids)})
-    return redirect(request.POST.get("next") or post.get_absolute_url())
+    return redirect(safe_next(request, post.get_absolute_url()))
 
 
 # ------------------------------------------------------------------ floating chat dock (mini windows on every page)

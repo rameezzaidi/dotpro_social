@@ -33,8 +33,11 @@ def demo_topup_allowed():
 
 
 def clean_amount(value):
-    amount = Decimal(value).quantize(CENT)
-    if amount <= 0 or amount > MAX_TOPUP:
+    try:
+        amount = Decimal(value).quantize(CENT)
+    except Exception:
+        raise services.WalletError("Invalid amount")
+    if not amount.is_finite() or amount <= 0 or amount > MAX_TOPUP:
         raise services.WalletError("Invalid amount")
     return amount
 

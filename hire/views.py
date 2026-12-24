@@ -7,6 +7,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from core.utils import safe_next
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -165,7 +166,10 @@ def milestones_set(request, pk):
     try:
         for t, a in zip(titles, amounts):
             if t.strip() or a.strip():
-                rows.append((t, Decimal(a or "0")))
+                amt = Decimal(a or "0")
+                if not amt.is_finite() or abs(amt) > Decimal("100000000"):
+                    raise InvalidOperation
+                rows.append((t, amt))
     except InvalidOperation:
         messages.error(request, _("Enter valid amounts."))
         return redirect(c)
@@ -319,8 +323,7 @@ def freelance_toggle(request):
         messages.success(request, _("You are now shown as an active freelancer."))
     else:
         messages.info(request, _("You are shown as busy."))
-    nxt = request.POST.get("next") or ""
-    return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else request.user.get_absolute_url())
+    return redirect(safe_next(request, request.user.get_absolute_url()))
 
 
 @login_required
@@ -373,8 +376,7 @@ def invite(request, pk, user_id):
         messages.success(request, _("Invitation sent to %(n)s.") % {"n": fl.user.full_name})
     else:
         messages.info(request, _("You already invited %(n)s to this gig.") % {"n": fl.user.full_name})
-    nxt = request.POST.get("next") or ""
-    return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else g)
+    return redirect(safe_next(request, g))
 
 
 # ------------------------------------------------------------------ Pay-per-Result Hiring

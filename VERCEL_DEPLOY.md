@@ -107,3 +107,6 @@ Run NEON_UPDATE_phase36_cover_gallery.sql in Neon (new table accounts_coverimage
 
 ## Phase 37 - profile creator insights + donation campaigns (verified only)
 Run NEON_UPDATE_phase37_campaigns.sql in Neon (tables creator_campaign, creator_campaigndonation). No new env vars. Campaigns use the same Stripe webhook as article donations.
+
+## Phase 38 - audit fixes
+No SQL and no new env vars. SECRET_KEY: set it in Vercel (any long random text). If missing, the app now derives a private key from DATABASE_URL instead of using a public default; note that changing DATABASE_URL later would then log everyone out.

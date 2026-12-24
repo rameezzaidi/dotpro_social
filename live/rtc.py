@@ -63,6 +63,8 @@ def join(request, pk):
         p = LiveParticipant.objects.select_for_update().filter(session=s, user=request.user).first()
         if p and p.kicked:
             return _err(_("The host removed you from this room."), 403)
+        # stale messages from an earlier visit; done before we appear in the roster so new offers are never wiped
+        LiveSignal.objects.filter(session=s, recipient=request.user).delete()
         is_host = s.host_id == request.user.id
         if not (p and p.present and p.last_seen >= services.online_cutoff()) and not is_host:
             if _roster(s).count() >= settings.LIVE_MAX_PARTICIPANTS:
@@ -72,8 +74,6 @@ def join(request, pk):
         p.role = LiveParticipant.HOST if is_host else (p.role if p.role == LiveParticipant.SPEAKER and p.pk else LiveParticipant.VIEWER)
         p.present, p.hand, p.last_seen = True, False, timezone.now()
         p.save()
-    last_sig = LiveSignal.objects.filter(session=s, recipient=request.user).order_by("-id").values_list("id", flat=True).first() or 0
-    LiveSignal.objects.filter(session=s, recipient=request.user).delete()   # stale messages from an earlier visit
     last_msg = LiveMessage.objects.filter(session=s).order_by("-id").values_list("id", flat=True).first() or 0
     return JsonResponse({
         "ok": True, "me": {"id": request.user.id, "name": request.user.full_name, "role": p.role},

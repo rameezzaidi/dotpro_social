@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from core.utils import safe_next
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -91,7 +92,7 @@ def job_toggle_save(request, pk):
     obj, created = SavedJob.objects.get_or_create(user=request.user, job=job)
     if not created:
         obj.delete()
-    return redirect(request.POST.get("next") or job)
+    return redirect(safe_next(request, job))
 
 
 @login_required

@@ -9,6 +9,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from core.utils import safe_next
 from feed.models import Post
 from notifications.services import notify
 
@@ -128,9 +129,7 @@ def tip(request, user_id):
     target = get_object_or_404(User, pk=user_id, is_active=True)
     post = Post.objects.filter(pk=request.POST.get("post") or 0).first()
     f = AmountForm(request.POST)
-    nxt = request.POST.get("next") or target.get_absolute_url()
-    if not nxt.startswith("/"):
-        nxt = target.get_absolute_url()
+    nxt = safe_next(request, target.get_absolute_url())
     if f.is_valid():
         try:
             services.send_tip(request.user, target, f.cleaned_data["amount"], post)

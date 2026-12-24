@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from core.utils import safe_next
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -173,8 +174,7 @@ def boost_post(request, post_id):
         messages.error(request, err)
     else:
         messages.success(request, _("Post boosted for %(h)s hours. You have %(n)s free boosts left this month.") % {"h": settings.BOOST_HOURS, "n": svc.boosts_left(request.user)})
-    nxt = request.POST.get("next") or ""
-    return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else post.get_absolute_url())
+    return redirect(safe_next(request, post.get_absolute_url()))
 
 
 @login_required

@@ -11,7 +11,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from core.utils import safe_redirect
+from core.utils import safe_next, safe_redirect
 from feed.models import Comment, Post
 from feed.services import can_view_post
 
@@ -50,7 +50,7 @@ def report(request, kind, pk):
             messages.error(request, err)
         else:
             messages.success(request, _("Thank you. Our team will review your report. You can follow it under My reports."))
-            return redirect(request.POST.get("next") if (request.POST.get("next") or "").startswith("/") else "feed:home")
+            return redirect(safe_next(request, "feed:home"))
     return render(request, "moderation/report_form.html", {"kind": kind, "obj": obj, "reasons": REASONS, "next": request.GET.get("next", "")})
 
 
@@ -69,8 +69,7 @@ def block(request, user_id):
         return redirect("feed:home")
     svc.block_user(request.user, other)
     messages.success(request, _("%(n)s is blocked. You will no longer see each other.") % {"n": other.full_name})
-    nxt = request.POST.get("next") or ""
-    return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else "moderation:blocked")
+    return redirect(safe_next(request, "moderation:blocked"))
 
 
 @login_required

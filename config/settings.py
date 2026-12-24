@@ -6,7 +6,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 ON_VERCEL = bool(os.environ.get("VERCEL"))
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-insecure-change-me-in-production")
+SECRET_KEY = os.environ.get("SECRET_KEY", "")
+if not SECRET_KEY:
+    if os.environ.get("DATABASE_URL"):
+        # Production without SECRET_KEY: derive a stable, private key from the database URL instead of using a public default.
+        import hashlib
+
+        SECRET_KEY = hashlib.sha256(("pronet-derived-key:" + os.environ["DATABASE_URL"]).encode()).hexdigest()
+    else:
+        SECRET_KEY = "dev-insecure-change-me-in-production"   # local development only
 # Local: DEBUG default 1. Vercel: DEBUG default 0 (set DEBUG=1 there only to see errors while testing).
 DEBUG = os.environ.get("DEBUG", "0" if ON_VERCEL else "1") == "1"
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", ".vercel.app" if ON_VERCEL else "*").split(",") if h.strip()]

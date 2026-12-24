@@ -42,6 +42,8 @@ def minimum():
 def clean_amount(value):
     try:
         amount = Decimal(str(value)).quantize(CENT)
+        if not amount.is_finite():      # "NaN" / "Infinity" must never reach a comparison
+            raise ValueError
     except Exception:
         raise DonationError("Enter a valid amount.")
     if amount < minimum():
