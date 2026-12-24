@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{{ s.title }}{% endblock %}
-{% block main_class %}container narrow{% endblock %}
+{% block main_class %}container{% if s.status != "live" %} narrow{% endif %}{% endblock %}
 {% block content %}
 <div class="card section live-detail">
   <div class="lc-top">
@@ -26,13 +26,28 @@
       <span class="muted small">{% blocktrans count n=rsvp_count %}{{ n }} person is interested{% plural %}{{ n }} people are interested{% endblocktrans %}</span>
     </div>
   {% elif s.status == "live" %}
-    <div class="live-actions">
-      <button class="btn btn-primary" type="button" data-live-embed="{{ embed_url }}">{% trans "Join here" %}</button>
-      <a class="btn btn-outline" href="{{ open_url }}" target="_blank" rel="noopener">{% trans "Open in a new window" %}</a>
-      {% if is_host %}<form method="post" action="{% url 'live:end' s.pk %}" data-confirm="{% trans 'End this live session for everyone?' %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "End live" %}</button></form>{% endif %}
+    {% if is_host %}<div class="live-actions"><form method="post" action="{% url 'live:end' s.pk %}" data-confirm="{% trans 'End this live session for everyone?' %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% trans "End live" %}</button></form></div>{% endif %}
+    <div id="live-room" class="live-room" data-base="{% url 'live:detail' s.pk %}" data-host="{% if is_host %}1{% endif %}" data-text="{{ rtc_text }}">
+      <div class="lr-join">
+        <p class="muted small">{% if is_host %}{% trans "Your camera and microphone start when you join. People who open this page can watch you live." %}{% else %}{% trans "You will watch the live. Tap the hand button to ask the host if you can speak." %}{% endif %}</p>
+        <button class="btn btn-primary lr-go" type="button">{% if is_host %}{% trans "Start broadcasting" %}{% else %}{% trans "Join the live" %}{% endif %}</button>
+      </div>
+      <div class="lr-room" hidden>
+        <div class="lr-main">
+          <div class="lr-grid" data-n="0"></div>
+          <div class="lr-ctl"></div>
+        </div>
+        <aside class="lr-side">
+          <h4>{% trans "In the room" %} <span class="chip lr-count">0</span></h4>
+          <div class="lr-people"></div>
+          <h4>{% trans "Chat" %}</h4>
+          <div class="lr-log"></div>
+          <form class="lr-chat"><input type="text" maxlength="300" placeholder="{% trans 'Say something…' %}" autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">{% trans "Send" %}</button></form>
+        </aside>
+      </div>
+      <p class="lr-status muted small" role="status"></p>
     </div>
-    <div id="live-frame" class="live-frame" hidden></div>
-    <p class="muted xs">{% trans "Allow your camera and microphone when the browser asks. If the embedded room closes after a few minutes, use Open in a new window." %}</p>
+    <p class="muted xs">{% trans "Allow your camera and microphone when the browser asks. Video travels directly between browsers, so very large audiences are not supported." %}</p>
   {% elif s.status == "ended" %}
     <p class="muted">{% trans "This live session has ended." %}</p>
   {% else %}
@@ -41,3 +56,4 @@
   <p><a class="btn btn-ghost btn-sm" href="{% url 'live:home' %}">← {% trans "All live sessions" %}</a></p>
 </div>
 {% endblock %}
+{% block scripts %}{% load static %}{% if s.status == "live" %}<script src="{% static 'js/live_room.js' %}"></script>{% endif %}{% endblock %}

@@ -144,8 +144,6 @@ TIME_ZONE = os.environ.get("TIME_ZONE", "Asia/Karachi")
 USE_I18N = True
 USE_TZ = True
 
-# Live audio/video rooms use Jitsi. The public meet.jit.si limits embeds, so a JaaS or self-hosted domain is better in production.
-JITSI_DOMAIN = os.environ.get("JITSI_DOMAIN", "meet.jit.si")
 
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
@@ -292,3 +290,11 @@ WHATSAPP_ENABLED = bool(WHATSAPP_TOKEN and WHATSAPP_PHONE_ID)
 MAX_STORY_VIDEO_MB = 4  # Vercel request limit is 4.5 MB
 
 MIN_DONATION = int(os.environ.get("MIN_DONATION") or ("500" if PAYMENT_CURRENCY == "pkr" else "5"))  # smallest article donation (in PAYMENT_CURRENCY units)
+
+# Own WebRTC live rooms (no third-party video service). Media goes browser-to-browser; Django only carries the signalling.
+LIVE_MAX_PARTICIPANTS = int(os.environ.get("LIVE_MAX_PARTICIPANTS") or 8)   # people inside one room (host included)
+LIVE_MAX_SPEAKERS = int(os.environ.get("LIVE_MAX_SPEAKERS") or 4)           # host + approved speakers who send video/audio
+# STUN finds the public address; TURN relays when a network blocks direct connections. Self-host coturn for both (see LIVE_OWN_SERVER.md).
+LIVE_STUN_URLS = [u.strip() for u in os.environ.get("LIVE_STUN_URLS", "stun:stun.l.google.com:19302").split(",") if u.strip()]
+LIVE_TURN_URLS = [u.strip() for u in os.environ.get("LIVE_TURN_URLS", "").split(",") if u.strip()]   # e.g. turn:turn.yourdomain.com:3478,turns:turn.yourdomain.com:5349
+LIVE_TURN_SECRET = os.environ.get("LIVE_TURN_SECRET", "")                    # coturn static-auth-secret; short-lived logins are made from it

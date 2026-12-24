@@ -1,6 +1,4 @@
-import json
 from datetime import timedelta
-from urllib.parse import quote
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -79,6 +77,8 @@ def start(s):
 def end(s):
     s.status, s.ended_at = "ended", timezone.now()
     s.save(update_fields=["status", "ended_at"])
+    s.signals.all().delete()
+    s.participants.update(present=False, hand=False)
 
 
 def cancel(s):
@@ -88,14 +88,32 @@ def cancel(s):
         notify(r.user, s.host, "live_cancelled", link=s.get_absolute_url(), note=s.title[:120])
 
 
-def room_url(s, user=None, embed=False):
-    """Jitsi room link. The domain is configurable (JITSI_DOMAIN) because the public meet.jit.si limits embeds."""
-    base = "https://%s/%s" % (settings.JITSI_DOMAIN, s.room)
-    cfg = ["config.subject=" + quote(json.dumps(s.title[:80]))]
-    if user is not None:
-        cfg.append("userInfo.displayName=" + quote(json.dumps(user.full_name)))
-    if s.is_audio:
-        cfg += ["config.startWithVideoMuted=true", "config.startAudioOnly=true"]
-    if embed:
-        cfg.append("config.disableDeepLinking=true")
-    return base + "#" + "&".join(cfg)
+# ---------------------------------------------------------------- own WebRTC rooms
+import base64  # noqa: E402
+import hashlib  # noqa: E402
+import hmac  # noqa: E402
+import time  # noqa: E402
+
+from .models import LiveParticipant  # noqa: E402
+
+ONLINE_SECS = 20
+
+
+def ice_servers(user):
+    """STUN, plus a TURN server with short-lived credentials (coturn 'use-auth-secret') when one is configured."""
+    out = []
+    if settings.LIVE_STUN_URLS:
+        out.append({"urls": list(settings.LIVE_STUN_URLS)})
+    if settings.LIVE_TURN_URLS and settings.LIVE_TURN_SECRET:
+        name = "%d:%d" % (int(time.time()) + 6 * 3600, user.id)
+        cred = base64.b64encode(hmac.new(settings.LIVE_TURN_SECRET.encode(), name.encode(), hashlib.sha1).digest()).decode()
+        out.append({"urls": list(settings.LIVE_TURN_URLS), "username": name, "credential": cred})
+    return out
+
+
+def online_cutoff():
+    return timezone.now() - timedelta(seconds=ONLINE_SECS)
+
+
+def room_open(s):
+    return s.status == "live"

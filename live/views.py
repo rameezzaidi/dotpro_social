@@ -1,3 +1,5 @@
+import json
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
@@ -72,8 +74,14 @@ def live_detail(request, pk):
         "rsvp_count": s.rsvps.count(),
     }
     if s.status == "live":
-        ctx["embed_url"] = services.room_url(s, request.user, embed=True)
-        ctx["open_url"] = services.room_url(s, request.user)
+        ctx["rtc_text"] = json.dumps({
+            "error": _("Something went wrong."), "noMedia": _("This browser cannot use the camera. Try Chrome, Edge, Firefox or Safari over https."),
+            "denied": _("Camera or microphone is blocked. Allow it in the browser address bar and join again."), "host": _("Host"), "you": _("you"),
+            "speaker": _("Speaker"), "allow": _("Let speak"), "mute": _("Back to audience"), "remove": _("Remove"),
+            "mic": _("Mic on"), "micOff": _("Mic off"), "cam": _("Camera on"), "camOff": _("Camera off"), "share": _("Share screen"),
+            "stopShare": _("Stop sharing"), "hand": _("✋ Ask to speak"), "leave": _("Leave"), "ended": _("The host ended this live session."),
+            "hostAway": _("The host is not connected right now. Please wait…"),
+        })
     return render(request, "live/detail.html", ctx)
 
 

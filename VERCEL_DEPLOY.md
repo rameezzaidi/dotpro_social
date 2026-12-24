@@ -46,7 +46,7 @@ python -c "from django.core.management.utils import get_random_secret_key as g; 
 ## Live sessions (optional variable)
 | Name | Value |
 |---|---|
-| `JITSI_DOMAIN` | Optional. Your Jitsi server (for example `meet.yourdomain.com`). If you leave it out, `meet.jit.si` is used, which limits embedded rooms to about 5 minutes. |
+| `LIVE_TURN_URLS`, `LIVE_TURN_SECRET` | Optional. Your own coturn server so live rooms connect on strict networks (see LIVE_OWN_SERVER.md). `LIVE_MAX_PARTICIPANTS` (default 8) and `LIVE_MAX_SPEAKERS` (default 4) are optional too. |
 
 Run `NEON_UPDATE_live.sql` once in the Neon SQL Editor before the live pages are used.
 
@@ -95,3 +95,6 @@ Set `PAYMENT_CURRENCY=pkr` in Vercel and Redeploy. Donation presets become Rs 50
 ## Phase 33 - EasyPaisa/JazzCash manual payments hardened
 See EASYPAISA_GUIDE.md. Neon SQL (one row, safe to run twice):
 `INSERT INTO django_migrations (app, name, applied) SELECT 'notifications','0018_payment_kinds',now() WHERE NOT EXISTS (SELECT 1 FROM django_migrations WHERE app='notifications' AND name='0018_payment_kinds');`
+
+## Phase 34 - own WebRTC live rooms (no Jitsi)
+Run `NEON_UPDATE_phase34_live_webrtc.sql` in Neon. Details and the coturn setup are in LIVE_OWN_SERVER.md.

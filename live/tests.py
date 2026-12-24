@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -92,18 +92,19 @@ class LiveTests(TestCase):
         self.client.force_login(self.host)
         self.assertContains(self.client.get(g.get_absolute_url()), "Python")
 
-    def test_audio_room_url_and_hidden_until_live(self):
+    def test_room_hidden_until_live_and_own_room_ui_shown(self):
         self.create(kind="audio", scheduled_at=when(1))
         s = LiveSession.objects.get()
         self.client.force_login(self.fan)
-        self.assertNotContains(self.client.get(s.get_absolute_url()), s.room)  # room name is not shown before it starts
-        url = services.room_url(s, self.fan, embed=True)
-        self.assertIn(s.room, url)
-        self.assertIn("startAudioOnly=true", url)
+        r = self.client.get(s.get_absolute_url())
+        self.assertNotContains(r, 'id="live-room"')
         self.client.force_login(self.host)
         self.client.post(reverse("live:start", args=[s.pk]))
         self.client.force_login(self.fan)
-        self.assertContains(self.client.get(s.get_absolute_url()), s.room)
+        r = self.client.get(s.get_absolute_url())
+        self.assertContains(r, 'id="live-room"')
+        self.assertContains(r, "live_room.js")
+        self.assertNotContains(r, "jit.si")
 
     def test_end_cancel_and_stale(self):
         self.create()
@@ -124,3 +125,97 @@ class LiveTests(TestCase):
         self.client.force_login(self.fan)
         self.assertContains(self.client.get(reverse("live:home")), "Python Q&amp;A")
         self.assertContains(self.client.get(reverse("feed:home")), "Python Q")
+
+
+import json  # noqa: E402
+
+from .models import LiveMessage, LiveParticipant, LiveSignal  # noqa: E402
+
+
+class RtcTests(TestCase):
+    def setUp(self):
+        self.host, self.a, self.b, self.out = mk("h2@test.com", "Host"), mk("a2@test.com", "Ann"), mk("b2@test.com", "Bob"), mk("x2@test.com", "Out")
+        self.s = LiveSession.objects.create(host=self.host, title="Room", scheduled_at=timezone.now(), status="live", started_at=timezone.now())
+
+    def post(self, user, name, data=None):
+        self.client.force_login(user)
+        return self.client.post(reverse("live:" + name, args=[self.s.pk]), json.dumps(data or {}), content_type="application/json")
+
+    def poll(self, user, since=0, chat=0):
+        self.client.force_login(user)
+        return self.client.get(reverse("live:rtc_poll", args=[self.s.pk]) + "?since=%d&chat=%d" % (since, chat)).json()
+
+    def test_join_roles_and_roster(self):
+        r = self.post(self.host, "rtc_join").json()
+        self.assertEqual(r["me"]["role"], "host")
+        r = self.post(self.a, "rtc_join").json()
+        self.assertEqual(r["me"]["role"], "viewer")
+        self.assertTrue(r["ice"] and r["ice"][0]["urls"])
+        people = self.poll(self.a)["people"]
+        self.assertEqual({p["role"] for p in people}, {"host", "viewer"})
+
+    def test_cannot_poll_or_signal_without_joining_and_ended_room_refuses(self):
+        self.assertEqual(self.poll(self.a)["ok"], False)
+        self.assertEqual(self.post(self.a, "rtc_signal", {"to": self.host.id, "kind": "sdp", "payload": {}}).status_code, 403)
+        services.end(self.s)
+        self.assertEqual(self.post(self.a, "rtc_join").status_code, 409)
+
+    def test_signal_delivery_is_private_and_deleted_after_ack(self):
+        for u in (self.host, self.a, self.b):
+            self.post(u, "rtc_join")
+        self.post(self.host, "rtc_signal", {"to": self.a.id, "kind": "sdp", "payload": {"type": "offer", "sdp": "v=0"}})
+        self.assertEqual(self.poll(self.b)["signals"], [])
+        got = self.poll(self.a)["signals"]
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]["from"], self.host.id)
+        self.assertEqual(json.loads(got[0]["payload"])["type"], "offer")
+        self.poll(self.a, since=got[0]["id"])
+        self.assertEqual(LiveSignal.objects.count(), 0)
+
+    def test_signal_validation(self):
+        self.post(self.host, "rtc_join"); self.post(self.a, "rtc_join")
+        for bad in ({"to": self.a.id, "kind": "evil", "payload": {}}, {"to": self.host.id, "kind": "sdp", "payload": {}}, {"to": "x", "kind": "sdp", "payload": {}}):
+            self.assertEqual(self.post(self.host, "rtc_signal", bad).status_code, 400)
+        big = {"to": self.a.id, "kind": "sdp", "payload": "x" * 30000}
+        self.assertEqual(self.post(self.host, "rtc_signal", big).status_code, 413)
+        r = self.post(self.host, "rtc_signal", {"to": self.out.id, "kind": "ice", "payload": {}}).json()
+        self.assertTrue(r.get("gone"))
+        self.assertEqual(LiveSignal.objects.count(), 0)
+
+    @override_settings(LIVE_MAX_PARTICIPANTS=2)
+    def test_room_capacity_host_always_fits(self):
+        self.post(self.a, "rtc_join"); self.post(self.b, "rtc_join")
+        self.assertEqual(self.post(self.out, "rtc_join").status_code, 409)
+        self.assertEqual(self.post(self.host, "rtc_join").status_code, 200)
+
+    def test_chat_hand_speaker_and_kick(self):
+        self.post(self.host, "rtc_join"); self.post(self.a, "rtc_join")
+        self.post(self.a, "rtc_chat", {"body": "  hello   <b>there</b> "})
+        m = self.poll(self.host)["chat"]
+        self.assertEqual(m[0]["body"], "hello <b>there</b>")   # stored as text; the page uses textContent
+        self.assertTrue(self.post(self.a, "rtc_hand").json()["hand"])
+        self.assertEqual(self.post(self.a, "rtc_role", {"user": self.host.id, "action": "kick"}).status_code, 404)  # only the host
+        self.assertEqual(self.post(self.host, "rtc_role", {"user": self.a.id, "action": "speaker"}).status_code, 200)
+        self.assertEqual(self.poll(self.a)["me"]["role"], "speaker")
+        self.post(self.host, "rtc_role", {"user": self.a.id, "action": "kick"})
+        self.assertEqual(self.poll(self.a)["ok"], False)
+        self.assertEqual(self.post(self.a, "rtc_join").status_code, 403)
+
+    @override_settings(LIVE_MAX_SPEAKERS=1)
+    def test_speaker_limit(self):
+        self.post(self.host, "rtc_join"); self.post(self.a, "rtc_join")
+        self.assertEqual(self.post(self.host, "rtc_role", {"user": self.a.id, "action": "speaker"}).status_code, 409)
+
+    def test_private_room_not_joinable_and_end_cleans_up(self):
+        self.s.audience = "connections"; self.s.save()
+        self.assertEqual(self.post(self.out, "rtc_join").status_code, 404)
+        self.post(self.host, "rtc_join"); self.post(self.host, "rtc_signal", {"to": self.host.id, "kind": "ice", "payload": {}})
+        services.end(self.s)
+        self.assertEqual(LiveParticipant.objects.filter(present=True).count(), 0)
+
+    def test_turn_credentials_are_short_lived_and_signed(self):
+        with self.settings(LIVE_TURN_URLS=["turn:t.example.com:3478"], LIVE_TURN_SECRET="s3cret"):
+            ice = services.ice_servers(self.a)
+        turn = [i for i in ice if "username" in i][0]
+        self.assertTrue(turn["username"].endswith(":%d" % self.a.id))
+        self.assertTrue(turn["credential"])

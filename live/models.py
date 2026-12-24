@@ -3,6 +3,7 @@ import secrets
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 
@@ -51,3 +52,50 @@ class LiveRSVP(models.Model):
 
     class Meta:
         unique_together = [("session", "user")]
+
+
+class LiveParticipant(models.Model):
+    """Who is inside a live room right now (own WebRTC rooms, no third-party service)."""
+
+    VIEWER, SPEAKER, HOST = "viewer", "speaker", "host"
+    ROLES = [(VIEWER, _("Viewer")), (SPEAKER, _("Speaker")), (HOST, _("Host"))]
+
+    session = models.ForeignKey(LiveSession, on_delete=models.CASCADE, related_name="participants")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="live_participations")
+    role = models.CharField(max_length=8, choices=ROLES, default=VIEWER)
+    hand = models.BooleanField(default=False)
+    kicked = models.BooleanField(default=False)
+    present = models.BooleanField(default=True)
+    last_seen = models.DateTimeField(default=timezone.now)
+    joined = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [("session", "user")]
+
+    @property
+    def can_publish(self):
+        return self.role in (self.HOST, self.SPEAKER)
+
+
+class LiveSignal(models.Model):
+    """One WebRTC signalling message (offer / answer / ICE candidate) waiting for its recipient. Deleted once delivered."""
+
+    session = models.ForeignKey(LiveSession, on_delete=models.CASCADE, related_name="signals")
+    sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    kind = models.CharField(max_length=8)
+    payload = models.TextField()
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["session", "recipient", "id"])]
+
+
+class LiveMessage(models.Model):
+    session = models.ForeignKey(LiveSession, on_delete=models.CASCADE, related_name="chat")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    body = models.CharField(max_length=300)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]

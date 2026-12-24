@@ -1847,3 +1847,29 @@ html[data-theme=dark] .ac-pill,html[data-theme=dark] .ac-bubble{background:#1f29
 html[data-theme=dark] .ac-pill:focus-within{background:#111827}
 html[data-theme=dark] .ac-author{background:#1e3a8a;color:#bfdbfe}
 html[data-theme=dark] .setup-hint{background:#2a2113;border-color:#5b4620}
+
+/* ---- own WebRTC live room */
+.live-room{margin-top:12px}
+.lr-join{padding:22px;border-radius:14px;background:#f0f6fd;text-align:center}
+.lr-room{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.lr-main{min-width:0}
+.lr-grid{display:grid;gap:8px;grid-template-columns:1fr;background:#0b1236;border-radius:14px;padding:8px;min-height:260px}
+.lr-grid[data-n="2"],.lr-grid[data-n="3"],.lr-grid[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lr-tile{position:relative;border-radius:10px;overflow:hidden;background:#16244f;aspect-ratio:16/9}
+.lr-tile video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.lr-name{position:absolute;left:8px;bottom:8px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;font-weight:700}
+.lr-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb8ff;font-size:1.6rem;pointer-events:none}
+.lr-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lr-ctl .btn.off{background:#fde8e8;border-color:#e5484d;color:#b42318}
+.lr-ctl .btn.on{background:#fff3cd;border-color:#f0b429}
+.lr-danger{color:#b42318}
+.lr-side{border:1px solid var(--border,#dde3ee);border-radius:14px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px;max-height:560px}
+.lr-side h4{margin:4px 0;font-size:.9rem;display:flex;align-items:center;gap:6px}
+.lr-people{display:flex;flex-direction:column;gap:4px;max-height:190px;overflow:auto}
+.lr-p{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.86rem}
+.lr-pn{font-weight:600}.lr-acts{width:100%;display:flex;gap:4px;margin-bottom:4px}
+.lr-log{flex:1;min-height:120px;overflow:auto;font-size:.86rem;display:flex;flex-direction:column;gap:4px;word-break:break-word}
+.lr-chat{display:flex;gap:6px}.lr-chat input{flex:1;min-width:0}
+@media (max-width:860px){.lr-room{grid-template-columns:1fr}.lr-side{max-height:none}}
+html[data-theme=dark] .lr-side{background:#141c2f;border-color:#2a3550}
+html[data-theme=dark] .lr-join{background:#16203a}
