@@ -1,0 +1,33 @@
+{% load i18n %}
+{% if is_me %}
+<div class="card section reveal ci-card">
+  <div class="section-head"><h3>{% trans "Creator insights" %}</h3><a class="btn btn-ghost btn-sm" href="{% url 'creator:hub' %}">{% trans "Wallet" %}</a></div>
+  <p class="muted small">{% trans "Only you can see these numbers." %}</p>
+  <div class="ci-grid">
+    <div class="ci-tile"><span>{% trans "Profile views" %}</span><b>{{ insights.profile_views_30 }}</b><small>{% blocktrans with n=insights.profile_views_7 %}{{ n }} in the last 7 days{% endblocktrans %}</small></div>
+    <div class="ci-tile"><span>{% trans "Post impressions" %}</span><b>{{ insights.impressions_30 }}</b><small>{% blocktrans with n=insights.impressions_7 r=insights.reach_30 %}{{ n }} in 7 days · reach {{ r }}{% endblocktrans %}</small></div>
+    <div class="ci-tile"><span>{% trans "Article views" %}</span><b>{{ insights.article_views }}</b><small>{% blocktrans with n=insights.articles %}{{ n }} published article(s){% endblocktrans %}</small></div>
+    <div class="ci-tile ci-earn"><span>{% trans "Donation earnings" %}</span><b>{{ don_symbol }}{{ insights.earned }}</b><small>{% blocktrans with n=insights.supporters %}from {{ n }} donation(s), after platform fee{% endblocktrans %}</small></div>
+  </div>
+  <p class="muted xs">{% blocktrans with a=insights.art_earned c=insights.camp_earned s=don_symbol %}Articles {{ s }}{{ a }} · Campaigns {{ s }}{{ c }}. Views and impressions cover the last 30 days.{% endblocktrans %}</p>
+</div>
+{% endif %}
+
+{% if campaigns or is_me %}
+<div class="card section reveal" id="campaigns">
+  <div class="section-head"><h3>{% trans "Donation campaigns" %}</h3>
+    {% if can_run_campaign %}<a class="btn btn-primary btn-sm" href="{% url 'creator:campaign_new' %}">+ {% trans "Start a campaign" %}</a>{% endif %}</div>
+  {% if is_me and not can_run_campaign %}
+  <p class="muted">{% trans "Donation campaigns are for verified members only." %} <a href="{% url 'verification:status' %}">{% trans "Get verified" %}</a></p>
+  {% endif %}
+  {% for c in campaigns %}
+  <a class="camp-item" href="{{ c.get_absolute_url }}">
+    <div class="camp-top"><b>{{ c.title }}</b><span class="chip chip-ok">{{ c.stat.percent }}%</span></div>
+    <div class="camp-bar"><i style="width:{{ c.stat.percent }}%"></i></div>
+    <div class="muted xs">{% blocktrans with r=c.stat.raised g=c.goal s=don_symbol n=c.stat.count %}{{ s }}{{ r }} raised of {{ s }}{{ g }} · {{ n }} supporter(s){% endblocktrans %}{% if c.ends %} · {% blocktrans with d=c.ends|date:"j M Y" %}ends {{ d }}{% endblocktrans %}{% endif %}</div>
+  </a>
+  {% empty %}
+  {% if can_run_campaign %}<p class="muted">{% trans "No active campaign. Start one and share your story." %}</p>{% endif %}
+  {% endfor %}
+</div>
+{% endif %}

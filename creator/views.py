@@ -2,7 +2,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
@@ -182,3 +182,87 @@ def stripe_webhook(request):
         return HttpResponse(status=400)
     payments.handle_stripe_event(event)
     return HttpResponse(status=200)
+
+
+# ---- Donation campaigns (verified members only) ----
+
+def _camp_ctx(c, user):
+    from articles import donations
+    from django.db.models import Sum  # noqa: F401
+
+    from . import campaigns
+    from .models import CampaignDonation
+
+    paid = c.donations.filter(status=CampaignDonation.PAID)
+    mine = c.owner_id == user.id
+    ctx = {"c": c, "stat": campaigns.stats(c), "is_owner": mine, "recent": list(paid.select_related("donor")[:8]),
+           "don_min": donations.minimum(), "don_symbol": donations.symbol(), "don_presets": donations.presets(),
+           "don_card": payments.stripe_enabled(), "don_fee": services.fee_percent(),
+           "can_donate": (not mine) and c.is_open and c.owner.is_verified}
+    ctx["don_balance"] = services.wallet_for(user).balance
+    return ctx
+
+
+@login_required
+def campaign_new(request):
+    from . import campaigns
+    from .forms import CampaignForm
+
+    if not campaigns.can_run(request.user):
+        messages.info(request, _("Only verified members can start a donation campaign. Get verified first."))
+        return redirect("verification:status")
+    form = CampaignForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            c = campaigns.create(request.user, **form.cleaned_data)
+        except campaigns.DonationError as e:
+            messages.error(request, str(e))
+        else:
+            messages.success(request, _("Your campaign is live on your profile."))
+            return redirect(c)
+    return render(request, "creator/campaign_form.html", {"form": form, "symbol": campaigns.symbol()})
+
+
+@login_required
+def campaign_detail(request, pk):
+    from .models import Campaign
+
+    c = get_object_or_404(Campaign.objects.select_related("owner"), pk=pk)
+    if c.owner_id != request.user.id and (not c.owner.is_verified or not c.owner.is_active):
+        raise Http404
+    return render(request, "creator/campaign_detail.html", _camp_ctx(c, request.user))
+
+
+@login_required
+@require_POST
+def campaign_donate(request, pk):
+    from . import campaigns
+    from .models import Campaign
+
+    c = get_object_or_404(Campaign.objects.select_related("owner"), pk=pk)
+    method = request.POST.get("method", "card")
+    amount = request.POST.get("amount_custom") or request.POST.get("amount")
+    msg, anon = request.POST.get("message", ""), bool(request.POST.get("anonymous"))
+    try:
+        if method == "card":
+            if not payments.stripe_enabled():
+                raise campaigns.DonationError(_("Card payments are not enabled yet."))
+            back = request.build_absolute_uri("/")[:-1] + c.get_absolute_url()
+            return redirect(campaigns.start_card(c, request.user, amount, msg, anon, back + "?donated=1", back))
+        campaigns.pay_from_wallet(c, request.user, amount, msg, anon)
+        messages.success(request, _("Thank you! Your donation was sent."))
+    except (campaigns.DonationError, services.WalletError) as e:
+        messages.error(request, str(e))
+    return redirect(c)
+
+
+@login_required
+@require_POST
+def campaign_close(request, pk):
+    from .models import Campaign
+
+    c = get_object_or_404(Campaign, pk=pk, owner=request.user)
+    c.status = Campaign.CLOSED
+    c.save(update_fields=["status"])
+    messages.info(request, _("Campaign closed."))
+    return redirect(request.user.get_absolute_url())

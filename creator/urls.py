@@ -16,5 +16,9 @@ urlpatterns = [
     path("store/<int:pk>/", views.product_detail, name="product"),
     path("store/<int:pk>/edit/", views.product_form, name="product_edit"),
     path("store/<int:pk>/buy/", views.product_buy, name="buy"),
+    path("campaigns/new/", views.campaign_new, name="campaign_new"),
+    path("campaigns/<int:pk>/", views.campaign_detail, name="campaign"),
+    path("campaigns/<int:pk>/donate/", views.campaign_donate, name="campaign_donate"),
+    path("campaigns/<int:pk>/close/", views.campaign_close, name="campaign_close"),
     path("tip/<int:user_id>/", views.tip, name="tip"),
 ]

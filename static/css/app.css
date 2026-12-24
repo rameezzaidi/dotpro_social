@@ -1898,3 +1898,19 @@ body.crop-open{overflow:hidden}
 .crop-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
 html[data-theme=dark] .crop-box{background:#141c2f;color:#e6ebff}
 html[data-theme=dark] .cover-item{background:#141c2f;border-color:#2a3550}
+
+/* Phase 37: creator insights + donation campaigns */
+.ci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.ci-tile{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--surface,#fff)}
+.ci-tile span{display:block;font-size:.8rem;color:var(--muted,#64748b);font-weight:600}
+.ci-tile b{display:block;font-size:1.6rem;margin:4px 0;line-height:1.1}
+.ci-tile small{color:var(--muted,#64748b);font-size:.75rem}
+.ci-earn{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(239,68,68,.08));border-color:rgba(245,158,11,.4)}
+.camp-item{display:block;border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:10px;color:inherit;text-decoration:none;transition:.15s}
+.camp-item:hover{box-shadow:0 10px 24px -14px rgba(15,23,42,.4);transform:translateY(-1px)}
+.camp-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.camp-bar{height:8px;border-radius:99px;background:rgba(100,116,139,.2);overflow:hidden;margin:10px 0 8px}
+.camp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#22c55e)}
+.camp-bar.big{height:12px}
+.camp-story{margin:12px 0;line-height:1.6}
+body.dark .ci-tile,[data-theme=dark] .ci-tile{background:rgba(255,255,255,.04)}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Start a campaign" %}{% endblock %}
+{% block content %}
+<div class="container narrow">
+  <div class="card section">
+    <h2>{% trans "Start a donation campaign" %}</h2>
+    <p class="muted">{% trans "It will appear on your profile. Supporters donate by card or from their wallet, and the money goes to your wallet minus the platform fee. You can run up to 3 campaigns at a time." %}</p>
+    <form method="post" class="form">{% csrf_token %}
+      {% for f in form %}
+      <div class="field">{{ f.label_tag }}{{ f }}{% if f.help_text %}<small class="muted">{{ f.help_text }}</small>{% endif %}{% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+      {% endfor %}
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Publish campaign" %}</button><a class="btn btn-ghost" href="{{ user.get_absolute_url }}">{% trans "Cancel" %}</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

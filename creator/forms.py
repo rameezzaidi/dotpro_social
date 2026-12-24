@@ -2,7 +2,9 @@ from django import forms
 
 from core.richtext import RichFormMixin
 
-from .models import Product
+from django.utils import timezone
+
+from .models import Campaign, Product
 
 
 class ProductForm(RichFormMixin, forms.ModelForm):
@@ -35,3 +37,27 @@ class ManualPaymentForm(forms.Form):
         if f.size > 4 * 1024 * 1024:
             raise forms.ValidationError("Screenshot must be under 4 MB.")
         return f
+
+
+class CampaignForm(forms.ModelForm):
+    class Meta:
+        model = Campaign
+        fields = ["title", "story", "goal", "ends"]
+        widgets = {"story": forms.Textarea(attrs={"rows": 6, "maxlength": 2000}), "ends": forms.DateInput(attrs={"type": "date"})}
+        labels = {"story": "Why are you raising money?", "goal": "Goal amount", "ends": "End date (optional)"}
+
+    def clean_goal(self):
+        from articles import donations
+
+        g = self.cleaned_data["goal"]
+        if g < donations.minimum():
+            raise forms.ValidationError(f"The goal must be at least {donations.minimum():.0f}.")
+        if g > donations.maximum() * 100:
+            raise forms.ValidationError("That goal is too large.")
+        return g
+
+    def clean_ends(self):
+        d = self.cleaned_data.get("ends")
+        if d and d <= timezone.localdate():
+            raise forms.ValidationError("The end date must be in the future.")
+        return d

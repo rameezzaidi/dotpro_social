@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block content %}
+<div class="container narrow">
+  <div class="card section camp-page">
+    <p class="muted small">{% trans "Campaign by" %} <a href="{{ c.owner.get_absolute_url }}">{{ c.owner.full_name }}</a>{% include "partials/vbadge.html" with u=c.owner %}</p>
+    <h2>{{ c.title }}</h2>
+    {% if not c.is_open %}<span class="chip">{% trans "This campaign has ended" %}</span>{% endif %}
+    <div class="camp-bar big"><i style="width:{{ stat.percent }}%"></i></div>
+    <p><b>{{ don_symbol }}{{ stat.raised }}</b> <span class="muted">{% blocktrans with g=c.goal s=don_symbol n=stat.count %}raised of {{ s }}{{ g }} goal · {{ n }} supporter(s){% endblocktrans %}</span>{% if c.ends %} <span class="muted">· {% blocktrans with d=c.ends|date:"j M Y" %}ends {{ d }}{% endblocktrans %}</span>{% endif %}</p>
+    <div class="camp-story">{{ c.story|linebreaks }}</div>
+    {% if is_owner and c.is_open %}
+    <form method="post" action="{% url 'creator:campaign_close' c.pk %}" data-confirm="{% trans 'Close this campaign?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Close campaign" %}</button></form>
+    {% endif %}
+  </div>
+
+  {% if can_donate %}
+  <section class="card section donate" id="donate">
+    <h3>{% trans "Support this campaign" %}</h3>
+    <form method="post" action="{% url 'creator:campaign_donate' c.pk %}" class="donate-form">{% csrf_token %}
+      <div class="amt-row">{% for v in don_presets %}<label class="amt"><input type="radio" name="amount" value="{{ v }}"{% if forloop.first %} checked{% endif %}><span>{{ don_symbol }}{{ v }}</span></label>
+        {% endfor %}<input class="amt-custom" type="number" name="amount_custom" min="{{ don_min }}" step="1" placeholder="{% trans 'Other' %}">
+      </div>
+      <input type="text" name="message" maxlength="140" placeholder="{% trans 'Add a message (optional)' %}">
+      <label class="check-row"><input type="checkbox" name="anonymous"> <span>{% trans "Donate anonymously" %}</span></label>
+      <p class="muted xs">{% blocktrans with m=don_min f=don_fee s=don_symbol %}Minimum {{ s }}{{ m }}. The campaign owner receives the amount minus the {{ f }}% platform fee.{% endblocktrans %}</p>
+      <div class="form-actions">
+        {% if don_card %}<button class="btn btn-primary" type="submit" name="method" value="card">{% trans "Donate by card" %}</button>{% endif %}
+        <button class="btn btn-outline" type="submit" name="method" value="wallet">{% trans "Pay from wallet" %} ({{ don_balance }})</button>
+      </div>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if recent %}
+  <section class="card section"><h3>{% trans "Recent supporters" %}</h3>
+    {% for d in recent %}<div class="person"><div class="person-info"><b>{% if d.anonymous %}{% trans "Anonymous" %}{% else %}{{ d.donor.full_name }}{% endif %}</b>{% if d.message %}<div class="muted xs">“{{ d.message }}”</div>{% endif %}</div><span class="chip chip-ok">{{ don_symbol }}{{ d.amount }}</span></div>{% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

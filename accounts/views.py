@@ -105,6 +105,15 @@ def profile_detail(request, slug):
     }
     if status == "self":
         extra["strength_score"], extra["strength_items"] = strength(profile)
+        from creator.insights import profile_insights
+
+        extra["insights"] = profile_insights(profile)
+    from articles import donations as _don
+    from creator import campaigns as _camps
+
+    extra["campaigns"] = _camps.for_profile(profile)
+    extra["can_run_campaign"] = status == "self" and _camps.can_run(profile)
+    extra["don_symbol"] = _don.symbol()
     from growth.services import can_see_whatsapp, wa_link
 
     if status != "self" and can_see_whatsapp(request.user, profile):

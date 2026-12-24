@@ -104,3 +104,6 @@ Uploaded photos (profile avatar/banner, article cover, post and story images, gr
 
 ## Phase 36 - cover crop, auto-fit and cover gallery
 Run NEON_UPDATE_phase36_cover_gallery.sql in Neon (new table accounts_coverimage). Covers: /me/covers/. Crop dialog works on cover, profile photo and article cover. No new env vars.
+
+## Phase 37 - profile creator insights + donation campaigns (verified only)
+Run NEON_UPDATE_phase37_campaigns.sql in Neon (tables creator_campaign, creator_campaigndonation). No new env vars. Campaigns use the same Stripe webhook as article donations.

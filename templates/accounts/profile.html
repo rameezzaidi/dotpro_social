@@ -53,6 +53,7 @@
     </div>
 
     {% if is_me and strength_score < 100 %}{% include "proof/_strength.html" %}{% endif %}
+    {% include "accounts/_creator_section.html" %}
 
     {% if profile.about %}
     <div class="card section reveal"><h3>{% trans "About" %}</h3><div class="rich">{{ profile.about|rich }}</div></div>

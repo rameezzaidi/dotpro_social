@@ -110,6 +110,14 @@ def handle_stripe_event(event):
     if obj.get("payment_status") != "paid":
         return False
     meta = obj.get("metadata") or {}
+    if str(meta.get("campaign_donation_id", "")).isdigit():
+        from .campaigns import mark_card_paid as camp_paid
+        from .models import CampaignDonation
+
+        try:
+            return camp_paid(int(meta["campaign_donation_id"]), obj)
+        except CampaignDonation.DoesNotExist:
+            return False
     if str(meta.get("donation_id", "")).isdigit():
         from articles.donations import mark_card_paid
         from articles.models import ArticleDonation

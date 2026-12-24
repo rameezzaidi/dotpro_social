@@ -3,7 +3,7 @@ from django.contrib import admin, messages
 from notifications.services import notify
 
 from . import payments
-from .models import PaymentOrder, PayoutRequest, Product, Purchase, Tip, Transaction, Wallet
+from .models import Campaign, CampaignDonation, PaymentOrder, PayoutRequest, Product, Purchase, Tip, Transaction, Wallet
 
 
 @admin.register(PayoutRequest)
@@ -38,5 +38,5 @@ class PaymentOrderAdmin(admin.ModelAdmin):
         self.message_user(request, f"{n} payment(s) rejected.", messages.WARNING)
 
 
-for m in (Wallet, Transaction, Product, Purchase, Tip):
+for m in (Wallet, Transaction, Product, Purchase, Tip, Campaign, CampaignDonation):
     admin.site.register(m)
