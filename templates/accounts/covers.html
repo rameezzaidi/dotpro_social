@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Cover photos" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="image" %}</span><div><h1>{% trans "Cover photos" %}</h1><p class="muted small">{% trans "Your saved profile covers. Pick one to show on your profile, or add a new one and crop it to fit." %}</p></div></div>
+
+<div class="card section cover-now">
+  <h3>{% trans "Your profile cover" %}</h3>
+  <div class="cover-preview"{% if user.banner %} style="background-image:url('{{ user.banner.url }}')"{% endif %}>{% if not user.banner %}<span>{% trans "No cover yet. The default colour is shown." %}</span>{% endif %}</div>
+  {% if has_banner %}<form method="post" action="{% url 'accounts:cover_clear' %}" data-confirm="{% trans 'Remove the cover from your profile? It stays in your gallery.' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Remove cover from profile" %}</button></form>{% endif %}
+</div>
+
+<form class="card section" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  <h3>{% trans "Add a cover" %}</h3>
+  {% for e in form.non_field_errors %}<div class="alert error">{{ e }}</div>{% endfor %}
+  <label>{{ form.image.label }} {{ form.image }}</label>{% for e in form.image.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  <p class="muted xs">{% trans "After you choose a picture you can move and zoom it to choose exactly what shows on your cover." %}</p>
+  <label class="check">{{ form.use }} {{ form.use.label }}</label>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save to gallery" %}</button></div>
+</form>
+
+<div class="card section">
+  <h3>{% trans "Gallery" %} <span class="chip">{{ items|length }}/{{ max }}</span></h3>
+  {% if items %}
+  <div class="cover-grid">
+    {% for c in items %}
+    <div class="cover-item{% if c.current %} is-current{% endif %}">
+      <div class="cover-thumb" style="background-image:url('{{ c.image.url }}')">{% if c.current %}<em>{% trans "In use" %}</em>{% endif %}</div>
+      <div class="cover-acts">
+        {% if not c.current %}<form method="post" action="{% url 'accounts:cover_use' c.pk %}">{% csrf_token %}<button class="btn btn-outline btn-sm" type="submit">{% trans "Use this" %}</button></form>{% endif %}
+        <form method="post" action="{% url 'accounts:cover_delete' c.pk %}" data-confirm="{% trans 'Delete this cover picture?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete" %}</button></form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<p class="muted small">{% trans "Your gallery is empty. Add your first cover above." %}</p>{% endif %}
+  <p><a class="btn btn-ghost btn-sm" href="{{ user.get_absolute_url }}">← {% trans "Back to my profile" %}</a></p>
+</div>
+{% endblock %}

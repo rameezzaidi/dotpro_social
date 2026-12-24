@@ -1873,3 +1873,28 @@ html[data-theme=dark] .setup-hint{background:#2a2113;border-color:#5b4620}
 @media (max-width:860px){.lr-room{grid-template-columns:1fr}.lr-side{max-height:none}}
 html[data-theme=dark] .lr-side{background:#141c2f;border-color:#2a3550}
 html[data-theme=dark] .lr-join{background:#16203a}
+
+/* ---- cover always fills its box (the animated-gradient rule used to zoom a real picture to 200%) */
+.banner[style],.premium .banner[style],.li-profile .banner[style]{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+
+/* ---- cover gallery */
+.cover-preview{height:150px;border-radius:12px;background:linear-gradient(120deg,#0f1b3d,#2444b3 55%,#7c5cf0);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#cdd8ff;font-size:.85rem;margin-bottom:10px}
+.cover-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:12px}
+.cover-item{border:1px solid var(--line,#dde3ee);border-radius:12px;overflow:hidden;background:#fff}
+.cover-item.is-current{border-color:#0a66c2;box-shadow:0 0 0 2px rgba(10,102,194,.2)}
+.cover-thumb{position:relative;aspect-ratio:4/1;background-size:cover;background-position:center;background-color:#16244f}
+.cover-thumb em{position:absolute;right:6px;top:6px;font-style:normal;font-size:.7rem;font-weight:800;background:#0a66c2;color:#fff;padding:2px 8px;border-radius:999px}
+.cover-acts{display:flex;gap:6px;padding:8px;flex-wrap:wrap}.cover-acts form{margin:0}
+
+/* ---- crop dialog */
+body.crop-open{overflow:hidden}
+.crop-ov{position:fixed;inset:0;z-index:9999;background:rgba(8,14,36,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.crop-box{background:#fff;border-radius:16px;padding:18px;width:min(720px,100%);max-height:96vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.crop-box h3{margin:0 0 4px}
+.crop-stage{position:relative;margin:10px auto;overflow:hidden;border-radius:10px;background:#0b1236;touch-action:none;cursor:grab;outline:2px solid #0a66c2;max-width:100%}
+.crop-stage.grab{cursor:grabbing}
+.crop-stage img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none;transform-origin:0 0}
+.crop-zoom{display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600}.crop-zoom input{flex:1}
+.crop-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+html[data-theme=dark] .crop-box{background:#141c2f;color:#e6ebff}
+html[data-theme=dark] .cover-item{background:#141c2f;border-color:#2a3550}

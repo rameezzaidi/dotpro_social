@@ -101,3 +101,6 @@ Run `NEON_UPDATE_phase34_live_webrtc.sql` in Neon. Details and the coturn setup 
 
 ## Phase 35 - pictures are compressed
 Uploaded photos (profile avatar/banner, article cover, post and story images, group cover, company logo, project covers) are resized to at most 1600 px (avatars/logos 600 px) and saved as JPEG (WebP if transparent). Big phone photos are also shrunk in the browser before upload. No database change, no new env vars.
+
+## Phase 36 - cover crop, auto-fit and cover gallery
+Run NEON_UPDATE_phase36_cover_gallery.sql in Neon (new table accounts_coverimage). Covers: /me/covers/. Crop dialog works on cover, profile photo and article cover. No new env vars.

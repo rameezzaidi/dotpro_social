@@ -17,7 +17,7 @@
   <label>{{ form.website.label }} {{ form.website }}</label>{% for e in form.website.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
   <div class="grid-2">
     <div><label>{{ form.avatar.label }} {{ form.avatar }}</label>{% for e in form.avatar.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
-    <div><label>{{ form.banner.label }} {{ form.banner }}</label>{% for e in form.banner.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+    <div><label>{% trans "Cover image" %}</label><a class="btn btn-outline btn-sm" href="{% url 'accounts:covers' %}">{% trans "Manage cover photos" %}</a><p class="muted xs">{% trans "Upload, crop and switch between your saved covers." %}</p></div>
   </div>
   <label class="check">{{ form.open_to_work }} {{ form.open_to_work.label }}</label>
   <div class="form-actions">

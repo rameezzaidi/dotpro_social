@@ -391,3 +391,61 @@ def lookup(request, kind):
     else:
         raise Http404
     return JsonResponse({"items": items})
+
+
+# ---------------------------------------------------------------- profile cover gallery
+@login_required
+def covers(request):
+    from .forms import CoverUploadForm
+    from .models import CoverImage
+    form = CoverUploadForm(request.POST or None, request.FILES or None)
+    if request.method == "POST" and form.is_valid():
+        if request.user.covers.count() >= CoverImage.MAX_PER_USER:
+            messages.error(request, _("Your cover gallery is full (%(n)d pictures). Delete one first.") % {"n": CoverImage.MAX_PER_USER})
+        else:
+            c = CoverImage.objects.create(user=request.user, image=form.cleaned_data["image"])
+            if form.cleaned_data.get("use"):
+                _use_cover(request.user, c)
+            messages.success(request, _("Cover added to your gallery."))
+            return redirect("accounts:covers")
+    items = list(request.user.covers.all())
+    cur = request.user.banner.name if request.user.banner else ""
+    for c in items:
+        c.current = bool(cur) and c.image.name == cur
+    return render(request, "accounts/covers.html", {"form": form, "items": items, "has_banner": bool(cur), "max": CoverImage.MAX_PER_USER})
+
+
+def _use_cover(user, cover):
+    user.banner.name = cover.image.name      # same stored file, so nothing is uploaded or compressed twice
+    user.save(update_fields=["banner"])
+
+
+@login_required
+@require_POST
+def cover_use(request, pk):
+    c = get_object_or_404(request.user.covers, pk=pk)
+    _use_cover(request.user, c)
+    messages.success(request, _("This is now your profile cover."))
+    return redirect("accounts:covers")
+
+
+@login_required
+@require_POST
+def cover_clear(request):
+    request.user.banner = ""
+    request.user.save(update_fields=["banner"])
+    messages.info(request, _("Cover removed. The pictures stay in your gallery."))
+    return redirect("accounts:covers")
+
+
+@login_required
+@require_POST
+def cover_delete(request, pk):
+    c = get_object_or_404(request.user.covers, pk=pk)
+    if request.user.banner and request.user.banner.name == c.image.name:
+        request.user.banner = ""
+        request.user.save(update_fields=["banner"])
+    c.image.delete(save=False)
+    c.delete()
+    messages.info(request, _("Cover deleted."))
+    return redirect("accounts:covers")

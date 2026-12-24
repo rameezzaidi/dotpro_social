@@ -74,17 +74,18 @@ class ProfileForm(RichFormMixin, forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ["first_name", "last_name", "headline", "location", "about", "website", "open_to_work", "avatar", "banner"]
+        fields = ["first_name", "last_name", "headline", "location", "about", "website", "open_to_work", "avatar"]
         labels = {
             "first_name": _("First name"), "last_name": _("Last name"), "headline": _("Headline"), "location": _("Location"),
             "about": _("About"), "website": _("Website"), "open_to_work": _("Open to work"),
-            "avatar": _("Profile photo"), "banner": _("Banner image"),
+            "avatar": _("Profile photo"),
         }
         widgets = {
             "headline": forms.TextInput(attrs={"placeholder": _("e.g. Software Engineer at Acme")}),
             "location": forms.TextInput(attrs={"placeholder": _("City, Country"), "data-suggest": "city", "autocomplete": "off"}),
             "about": forms.Textarea(attrs={"rows": 6, "placeholder": _("Tell people about yourself...")}),
             "website": forms.URLInput(attrs={"placeholder": "https://"}),
+            "avatar": forms.ClearableFileInput(attrs={"accept": "image/*", "data-crop": "1:1", "data-crop-w": "600"}),
         }
 
 
@@ -207,3 +208,14 @@ class PrivacyForm(forms.ModelForm):
         if data.get("auto_reply_enabled") and not (data.get("auto_reply_text") or "").strip():
             self.add_error("auto_reply_text", _("Write the message that should be sent automatically."))
         return data
+
+
+class CoverUploadForm(forms.Form):
+    image = forms.ImageField(label=_("Cover image"), widget=forms.ClearableFileInput(attrs={"accept": "image/*", "data-crop": "4:1", "data-crop-w": "1600"}))
+    use = forms.BooleanField(label=_("Use it as my profile cover now"), required=False, initial=True)
+
+    def clean_image(self):
+        from core.utils import validate_image_size
+        f = self.cleaned_data["image"]
+        validate_image_size(f)
+        return f

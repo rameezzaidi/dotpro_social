@@ -10,6 +10,7 @@ from PIL import Image, ImageOps
 SPECS = [
     ("accounts.User", "avatar", 600),
     ("accounts.User", "banner", 1600),
+    ("accounts.CoverImage", "image", 1600),
     ("articles.Article", "cover", 1600),
     ("feed.Post", "image", 1600),
     ("feed.Story", "image", 1280),

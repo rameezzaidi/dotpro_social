@@ -15,7 +15,7 @@
   </div>
   <div class="art-cover-pick card">
     {% if a.cover %}<img src="{{ a.cover.url }}" alt=""><label class="chk"><input type="checkbox" name="remove_cover"> {% trans "Remove cover" %}</label>{% endif %}
-    <label class="btn btn-ghost btn-sm" for="cover">{% include "partials/icon.html" with name="image" %} {% if a.cover %}{% trans "Change cover image" %}{% else %}{% trans "Add a cover image" %}{% endif %}</label><input id="cover" type="file" name="cover" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+    <label class="btn btn-ghost btn-sm" for="cover">{% include "partials/icon.html" with name="image" %} {% if a.cover %}{% trans "Change cover image" %}{% else %}{% trans "Add a cover image" %}{% endif %}</label><input id="cover" type="file" name="cover" accept="image/jpeg,image/png,image/gif,image/webp" data-crop="16:9" data-crop-w="1600" hidden>
   </div>
   <input class="art-title-in" name="title" maxlength="160" placeholder="{% trans 'Title' %}" value="{% if d %}{{ d.title }}{% else %}{{ a.title }}{% endif %}" autocomplete="off">
   <input class="art-sub-in" name="subtitle" maxlength="240" placeholder="{% trans 'Subtitle (one line that makes people want to read)' %}" value="{% if d %}{{ d.subtitle }}{% else %}{{ a.subtitle }}{% endif %}" autocomplete="off">

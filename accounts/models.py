@@ -186,3 +186,20 @@ class ProfileView(models.Model):
     class Meta:
         ordering = ["-created"]
         indexes = [models.Index(fields=["profile", "viewer", "created"])]
+
+
+class CoverImage(models.Model):
+    """A saved profile cover picture. The profile shows the one copied into User.banner; the rest stay in the user's cover gallery."""
+
+    MAX_PER_USER = 12
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="covers")
+    image = models.ImageField(upload_to="covers/%Y/%m/", validators=[validate_image_size])
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created", "-id"]
+
+    @property
+    def is_current(self):
+        return bool(self.user.banner) and self.user.banner.name == self.image.name
