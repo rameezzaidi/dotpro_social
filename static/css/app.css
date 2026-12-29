@@ -1957,3 +1957,12 @@ body.dark .ci-tile,[data-theme=dark] .ci-tile{background:rgba(255,255,255,.04)}
 .cand-score{margin-inline-start:auto;text-align:center}.cand-score b{display:block;font-size:1.3rem;color:var(--primary)}
 .cand-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .cand-boost{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:0}
+
+/* Attached documents in a post: stay inside the card, long file names are shortened with "..." */
+.pm{grid-template-columns:minmax(0,1fr)}
+.pm>*{min-width:0}
+.post .pm>.pm-doc,.post .pm-vwrap>.pm-doc{margin-inline:20px}
+.pm-doc{flex-wrap:wrap}
+.pm-doc .pm-meta{flex:1 1 150px}
+.pm-doc .btn{flex:none;margin-inline:0}
+@media(max-width:760px){.post .pm>.pm-doc,.post .pm-vwrap>.pm-doc{margin-inline:14px}}

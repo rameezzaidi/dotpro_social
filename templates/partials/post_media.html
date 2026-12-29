@@ -9,6 +9,6 @@
     <div class="pm-vmeta muted xs"><span data-views="{{ m.id }}">{{ m.view_count }}</span> {% trans "views" %}{% if m.duration_label %} · {{ m.duration_label }}{% endif %}{% if post.is_reel %} · <a href="{% url 'feed:reels' %}?start={{ post.pk }}">{% trans "Watch as reel" %}</a>{% endif %}</div>
     {% else %}<div class="pm-doc"><span class="pm-badge pm-vid">{{ m.ext|upper }}</span><div class="pm-meta"><b>{{ m.name }}</b><span class="muted xs">{{ m.size_label }} · {% trans "This video format cannot be played in the browser. Download it to watch." %}</span></div><a class="btn btn-ghost btn-sm" href="{{ m.file.url }}" download="{{ m.name }}">{% trans "Download" %}</a></div>{% endif %}
   </div>{% endfor %}
-  {% for m in post.media_docs %}<div class="pm-doc"><span class="pm-badge pm-{{ m.ext }}">{{ m.icon }}</span><div class="pm-meta"><b>{{ m.name }}</b><span class="muted xs">{{ m.size_label }}</span></div>
+  {% for m in post.media_docs %}<div class="pm-doc"><span class="pm-badge pm-{{ m.ext }}">{{ m.icon }}</span><div class="pm-meta"><b title="{{ m.name }}">{{ m.name }}</b><span class="muted xs">{{ m.size_label }}</span></div>
     {% if m.ext == "pdf" %}<a class="btn btn-outline btn-sm" href="{{ m.file.url }}" target="_blank" rel="noopener">{% trans "View" %}</a>{% endif %}<a class="btn btn-ghost btn-sm" href="{{ m.file.url }}" download="{{ m.name }}">{% trans "Download" %}</a></div>{% endfor %}
 </div>{% endif %}{% endwith %}
