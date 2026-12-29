@@ -1,0 +1,8 @@
+{% load i18n %}<div class="bd-row">
+  <a href="{{ b.user.get_absolute_url }}">{% include "partials/avatar.html" with u=b.user size="md" %}</a>
+  <div class="bd-info">
+    <a class="person-name" href="{{ b.user.get_absolute_url }}">{{ b.user.full_name }}</a>
+    {% if b.wished %}<div class="muted xs">✓ {% trans "Wish sent" %}</div>
+    {% else %}<form method="post" action="{% url 'network:birthday_wish' b.user_id %}" class="bd-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><input type="text" name="message" maxlength="300" value="{% trans 'Happy birthday! Have a wonderful year.' %}" aria-label="{% trans 'Your wish' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Send wish" %}</button></form>{% endif %}
+  </div>
+</div>

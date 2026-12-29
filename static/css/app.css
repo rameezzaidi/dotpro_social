@@ -1966,3 +1966,13 @@ body.dark .ci-tile,[data-theme=dark] .ci-tile{background:rgba(255,255,255,.04)}
 .pm-doc .pm-meta{flex:1 1 150px}
 .pm-doc .btn{flex:none;margin-inline:0}
 @media(max-width:760px){.post .pm>.pm-doc,.post .pm-vwrap>.pm-doc{margin-inline:14px}}
+
+/* Skill matches and birthdays */
+.match-line{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
+.bd-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.bd-row:last-of-type{border-bottom:0}
+.bd-info{flex:1;min-width:0}
+.bd-form{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.bd-form input[type=text]{flex:1 1 160px;min-width:0;margin:0}
+.bd-mine{background:linear-gradient(135deg,rgba(238,42,123,.12),rgba(29,155,240,.12))}
+.li-emoji{width:18px;text-align:center}

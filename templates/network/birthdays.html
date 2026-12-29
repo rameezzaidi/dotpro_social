@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Birthdays" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">🎂</span><div><h1>{% trans "Birthdays" %}</h1><p class="muted small">{% trans "Wish your connections on their day." %}</p></div></div>
+
+{% if my_day %}<div class="card section bd-mine"><h3>🎉 {% blocktrans with n=user.first_name %}Happy birthday, {{ n }}!{% endblocktrans %}</h3><p class="muted small">{% trans "The ProNet team wishes you a great year." %}</p></div>{% endif %}
+
+{% if wishes %}<div class="card section"><h3>{% trans "Wishes for you" %} ({{ wishes|length }})</h3>
+  {% for w in wishes %}<div class="bd-row"><a href="{{ w.sender.get_absolute_url }}">{% include "partials/avatar.html" with u=w.sender size="md" %}</a><div class="bd-info"><a class="person-name" href="{{ w.sender.get_absolute_url }}">{{ w.sender.full_name }}</a><div class="small">{{ w.message }}</div></div><a class="btn btn-ghost btn-sm" href="{% url 'chat:thread' w.sender_id %}">{% trans "Say thanks" %}</a></div>{% endfor %}
+</div>{% endif %}
+
+<div class="card section"><h3>{% trans "Today" %}</h3>
+  {% for b in todays %}{% include "network/_birthday_row.html" %}{% empty %}<p class="muted small">{% trans "No birthdays among your connections today." %}</p>{% endfor %}
+</div>
+
+<div class="card section"><h3>{% trans "Next 30 days" %}</h3>
+  {% for b in later %}<div class="bd-row"><a href="{{ b.user.get_absolute_url }}">{% include "partials/avatar.html" with u=b.user size="md" %}</a><div class="bd-info"><a class="person-name" href="{{ b.user.get_absolute_url }}">{{ b.user.full_name }}</a><div class="muted xs">{{ b.date|date:"j F" }}</div></div></div>{% empty %}<p class="muted small">{% trans "Nothing coming up." %}</p>{% endfor %}
+</div>
+
+<form class="card section" method="post" action="{% url 'network:birthday_save' %}">
+  {% csrf_token %}
+  <h3>{% trans "My birthday" %}</h3>
+  <p class="muted small">{% trans "Only the day and month. Your birth year is not asked." %}</p>
+  <div class="grid-2">
+    <div><label>{% trans "Day" %} <select name="day" required><option value="">-</option>{% for d in days %}<option value="{{ d }}"{% if mine.day == d %} selected{% endif %}>{{ d }}</option>{% endfor %}</select></label></div>
+    <div><label>{% trans "Month" %} <select name="month" required><option value="">-</option>{% for n, label in months %}<option value="{{ n }}"{% if mine.month == n %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label></div>
+  </div>
+  <label>{% trans "Who can see it" %} <select name="visibility"><option value="connections">{% trans "My connections" %}</option><option value="hidden"{% if mine.visibility == "hidden" %} selected{% endif %}>{% trans "Only me" %}</option></select></label>
+  <div class="form-actions">{% if mine %}<button class="btn btn-ghost" type="submit" name="remove" value="1" formnovalidate>{% trans "Remove" %}</button>{% endif %}<button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>
+</form>
+{% endblock %}

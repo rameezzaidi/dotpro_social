@@ -3,7 +3,7 @@
 {% block title %}{% trans "My network" %}{% endblock %}
 {% block main_class %}container narrow{% endblock %}
 {% block content %}
-<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="network" %}</span><div><h1>{% trans "My network" %}</h1><p class="muted small">{% trans "Manage your connections and invitations." %}</p></div></div>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="network" %}</span><div><h1>{% trans "My network" %}</h1><p class="muted small">{% trans "Manage your connections and invitations." %} <a href="{% url 'network:birthdays' %}">🎂 {% trans "Birthdays" %}</a></p></div></div>
 
 {% if received %}
 <div class="card section">
@@ -52,6 +52,17 @@
     <div class="person-action"><a class="btn btn-outline btn-sm" href="{% url 'chat:thread' person.id %}">{% include "partials/icon.html" with name="message" %} {% trans "Message" %}</a><form method="post" action="{% url 'network:remove' person.id %}" data-confirm="{% trans 'Remove this connection?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Remove" %}</button></form></div>
   </div>
   {% empty %}<p class="muted">{% trans "No connections yet. Start with the suggestions below." %}</p>{% endfor %}
+</div>
+
+<div class="card section">
+  <h3>{% trans "People who match your skills" %}</h3>
+  {% for p in matched %}<div class="person">
+    <a href="{{ p.get_absolute_url }}">{% include "partials/avatar.html" with u=p size="lg" %}</a>
+    <div class="person-info"><a class="person-name" href="{{ p.get_absolute_url }}">{{ p.full_name }}</a>
+      <div class="muted small">{{ p.headline|default:_("ProNet member") }}</div>
+      <div class="match-line">{% for sk in p.shared_skills|slice:":5" %}<span class="sk hit">{{ sk }}</span>{% endfor %}</div></div>
+    <div class="person-action">{% include "partials/connect_button.html" with uid=p.id status=p.rel_status pk=p.rel_pk %}</div>
+  </div>{% empty %}<p class="muted small">{% if has_skills %}{% trans "No new members share your skills yet." %}{% else %}{% trans "Add skills to your profile to see people who match." %} <a href="{{ user.get_absolute_url }}">{% trans "Open my profile" %}</a>{% endif %}</p>{% endfor %}
 </div>
 
 <div class="card section">

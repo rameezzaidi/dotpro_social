@@ -26,6 +26,7 @@
       <a class="li-link" href="{% url 'careers:company_new' %}">{% include "partials/icon.html" with name="plus" %}<span>{% trans "Create a company page" %}</span></a>
       <a class="li-link" href="{% url 'community:groups' %}">{% include "partials/icon.html" with name="users" %}<span>{% trans "Groups" %}</span></a>
       <a class="li-link" href="{% url 'feed:scheduled' %}">{% include "partials/icon.html" with name="clock" %}<span>{% trans "Scheduled posts" %}</span></a>
+      <a class="li-link" href="{% url 'network:birthdays' %}"><span class="li-emoji">🎂</span><span>{% trans "Birthdays" %}</span></a>
       <a class="li-link" href="{% url 'live:home' %}">{% include "partials/icon.html" with name="expand" %}<span>{% trans "Live" %}</span></a>
       <a class="li-link" href="{% url 'articles:saved' %}">{% include "partials/icon.html" with name="bookmark" %}<span>{% trans "Reading list" %}</span></a>
       <a class="li-link" href="{% url 'chat:inbox' %}">{% include "partials/icon.html" with name="message" %}<span>{% trans "Messages" %}</span>{% if unread_messages %}<b class="count-pill">{{ unread_messages }}</b>{% endif %}</a>
@@ -139,6 +140,11 @@
     {% if live_now %}<div class="card section live-strip"><h3>{% trans "Live now" %}</h3>
       {% for ls in live_now %}<a class="ls-row" href="{{ ls.get_absolute_url }}"><span class="small"><b>{{ ls.title|truncatechars:34 }}</b><br><span class="muted xs">{{ ls.host.full_name }}</span></span><span class="live-dot">{% trans "LIVE" %}</span></a>{% endfor %}
     </div>{% endif %}
+    {% if my_birthday %}<div class="card section bd-mine"><h3>🎉 {% blocktrans with n=user.first_name %}Happy birthday, {{ n }}!{% endblocktrans %}</h3><a class="small" href="{% url 'network:birthdays' %}">{% trans "See your wishes" %}</a></div>{% endif %}
+    {% if birthdays_today %}<div class="card section"><h3>🎂 {% trans "Birthdays today" %}</h3>
+      {% for b in birthdays_today|slice:":3" %}{% include "network/_birthday_row.html" %}{% endfor %}
+      <a class="small" href="{% url 'network:birthdays' %}">{% trans "All birthdays" %}</a>
+    </div>{% endif %}
     <div class="card section li-addfeed">
       <h3>{% trans "Add to your feed" %}</h3>
       {% for p in suggested %}
@@ -147,6 +153,7 @@
         <div class="person-info">
           <a class="person-name" href="{{ p.get_absolute_url }}">{{ p.full_name }}</a>
           <div class="muted xs">{{ p.headline|default:_("ProNet member")|truncatechars:42 }}</div>
+          {% if p.shared_skills %}<div class="match-line">{% for sk in p.shared_skills|slice:":3" %}<span class="sk hit">{{ sk }}</span>{% endfor %}</div>{% endif %}
           {% include "partials/connect_button.html" with uid=p.id status=p.rel_status pk=p.rel_pk %}
         </div>
       </div>

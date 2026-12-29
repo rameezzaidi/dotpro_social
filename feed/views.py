@@ -13,6 +13,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.utils import safe_redirect
+from network import birthdays
 from network.services import attach_relations, connected_ids, suggestions
 from notifications.services import notify
 
@@ -88,6 +89,8 @@ def home(request):
             "countries": __import__("core.tz", fromlist=["countries"]).countries(),
             "comment_form": CommentForm(),
             "suggested": suggestions(request.user, 4),
+            "birthdays_today": birthdays.todays(request.user),
+            "my_birthday": birthdays.is_birthday(request.user),
             "connection_count": len(connected_ids(request.user)),
             "trending": __import__("feed.social", fromlist=["trending"]).trending(),
         },

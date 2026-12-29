@@ -55,6 +55,42 @@ def attach_relations(user, people):
     return people
 
 
+def my_skill_keys(user):
+    return {n.strip().lower() for n in user.skills.values_list("name", flat=True) if n.strip()}
+
+
+def skill_matches(user, limit=6):
+    """Members who share skills with `user`, best match first. Each gets `.shared_skills`.
+
+    Skill names are compared without regard to capitals. People already connected or with a pending request are left out.
+    """
+    from accounts.models import Skill, User
+    from moderation.services import users_for
+
+    mine = my_skill_keys(user)
+    if not mine:
+        return []
+    excluded = {user.id}
+    for s, r in Connection.objects.filter(Q(sender=user) | Q(receiver=user)).values_list("sender_id", "receiver_id"):
+        excluded.add(s)
+        excluded.add(r)
+    same = Q()
+    for name in mine:
+        same |= Q(name__iexact=name)
+    allowed = users_for(User.objects.filter(is_active=True, is_staff=False), user).exclude(id__in=excluded)
+    shared = {}
+    for uid, name in Skill.objects.filter(same, user__in=allowed).values_list("user_id", "name"):
+        shared.setdefault(uid, {})[name.strip().lower()] = name.strip()
+    top = sorted(shared, key=lambda uid: (-len(shared[uid]), -uid))[:limit]
+    people = User.objects.in_bulk(top)
+    out = []
+    for uid in top:
+        person = people[uid]
+        person.shared_skills = [shared[uid][k] for k in sorted(shared[uid])]
+        out.append(person)
+    return attach_relations(user, out)
+
+
 def suggestions(user, limit=6):
     from accounts.models import User
 
@@ -64,11 +100,14 @@ def suggestions(user, limit=6):
         excluded.add(r)
     from moderation.services import users_for
 
+    matched = skill_matches(user, limit)  # shared skills come first
+    taken = {p.id for p in matched}
     try:  # relevance first (skills, goals, company, hiring); newest members fill the rest
         from growth.services import smart_people
 
-        ranked = [p for p, _s, _r in smart_people(user, limit)]
+        ranked = [p for p, _s, _r in smart_people(user, limit) if p.id not in taken]
     except Exception:
         ranked = []
+    ranked = (matched + ranked)[:limit]
     qs = users_for(User.objects.filter(is_active=True, is_staff=False), user).exclude(id__in=excluded | {p.id for p in ranked}).order_by("-date_joined")[: max(0, limit - len(ranked))]
     return attach_relations(user, ranked + list(qs))
