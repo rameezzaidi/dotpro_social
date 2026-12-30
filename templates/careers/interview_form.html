@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Schedule interview" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'careers:applicants' job.pk %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Applicants" %}</span></a>
+<div class="page-head"><span class="ph-ic">📅</span><div><h1>{% trans "Schedule interview" %}</h1><p class="muted small">{{ app.applicant.full_name }} · {{ job.title }}</p></div></div>
+<form class="card section form-stack" method="post">{% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for f in form %}<div class="field">{{ f.label_tag }}{{ f }}{% if f.errors %}<div class="errorlist">{{ f.errors|join:" " }}</div>{% endif %}</div>{% endfor %}
+  <p class="muted xs">{% trans "The candidate gets a notification and can confirm, decline or ask for another time." %}</p>
+  <button class="btn btn-primary" type="submit">{% trans "Send invitation" %}</button>
+</form>
+{% endblock %}

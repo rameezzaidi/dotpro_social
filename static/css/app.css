@@ -2024,3 +2024,13 @@ body.dark .ci-tile,[data-theme=dark] .ci-tile{background:rgba(255,255,255,.04)}
 .app-answers{display:grid;gap:8px;margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(100,116,139,.08)}
 .chip-bad{background:#fee2e2;color:#991b1b}
 #apply{scroll-margin-top:90px}
+
+/* chat: shared location + interviews */
+.msg-loc{width:260px;max-width:100%;border-radius:12px;overflow:hidden;background:var(--surface,#fff);border:1px solid rgba(0,0,0,.08)}
+.msg-loc iframe{display:block;width:100%;height:150px;border:0}
+.msg-loc .ml-info{padding:8px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.msg-loc .ml-info a{color:inherit;text-decoration:underline}
+.loc-btn{border:0;background:transparent;cursor:pointer;font-size:18px}
+.loc-btn.busy{opacity:.5;pointer-events:none}
+.iv-card,.iv-row{margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(10,102,194,.06);border:1px solid rgba(10,102,194,.15)}
+.iv-card .inline-form,.iv-row .inline-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}

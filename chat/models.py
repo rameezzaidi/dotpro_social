@@ -73,6 +73,10 @@ class Message(models.Model):
     attachment_name = models.CharField(max_length=120, blank=True)
     attachment_kind = models.CharField(max_length=5, blank=True)   # "image" | "file"
     attachment_size = models.PositiveIntegerField(default=0)
+    # A shared location (a pin). Only the two people in the chat can see it.
+    lat = models.DecimalField(max_digits=8, decimal_places=5, null=True, blank=True)
+    lng = models.DecimalField(max_digits=8, decimal_places=5, null=True, blank=True)
+    place = models.CharField(max_length=120, blank=True)
     is_auto = models.BooleanField(default=False)  # sent by the recipient's auto-reply
     read = models.BooleanField(default=False, db_index=True)
     created = models.DateTimeField(auto_now_add=True)
@@ -80,6 +84,19 @@ class Message(models.Model):
     class Meta:
         ordering = ["id"]
         indexes = [models.Index(fields=["conversation", "read"])]
+
+    @property
+    def map_embed(self):
+        """OpenStreetMap embed URL for the pin (no API key needed)."""
+        if self.lat is None or self.lng is None:
+            return ""
+        lat, lng = float(self.lat), float(self.lng)
+        return ("https://www.openstreetmap.org/export/embed.html?bbox=%.5f%%2C%.5f%%2C%.5f%%2C%.5f&layer=mapnik&marker=%.5f%%2C%.5f"
+                % (lng - 0.004, lat - 0.0025, lng + 0.004, lat + 0.0025, lat, lng))
+
+    @property
+    def latlng(self):
+        return "%.5f,%.5f" % (float(self.lat), float(self.lng)) if self.lat is not None else ""
 
     def __str__(self):
         return f"{self.sender_id}: {self.body[:30]}"

@@ -11,8 +11,8 @@ from django.views.decorators.http import require_POST
 
 from notifications.services import notify
 
-from .forms import ApplicationForm, CompanyForm, JobForm, ServiceForm, ServiceRequestForm
-from .models import Application, Company, Job, SavedJob, Service, ServiceRequest
+from .forms import ApplicationForm, CompanyForm, InterviewForm, JobForm, ServiceForm, ServiceRequestForm
+from .models import Application, Company, Interview, Job, SavedJob, Service, ServiceRequest
 from .services import match_score
 
 
@@ -145,7 +145,7 @@ def my_jobs(request):
 @login_required
 def job_applicants(request, pk):
     job = get_object_or_404(Job, pk=pk, poster=request.user)
-    apps = list(job.applications.select_related("applicant").prefetch_related("answers"))
+    apps = list(job.applications.select_related("applicant").prefetch_related("answers", "interviews"))
     for a in apps:
         a.match, a.matched, a.missing = match_score(a.applicant, job.skills)
     apps.sort(key=lambda a: -(a.match or 0))
@@ -213,8 +213,51 @@ def application_status(request, pk):
 
 
 @login_required
+def interview_new(request, pk):
+    """Recruiter proposes an interview time to an applicant."""
+    app = get_object_or_404(Application.objects.select_related("job", "applicant"), pk=pk, job__poster=request.user)
+    form = InterviewForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        iv = form.save(commit=False)
+        iv.application = app
+        iv.save()
+        if app.status in ("applied", "shortlisted"):
+            app.status = "interviewing"
+            app.save(update_fields=["status"])
+        notify(app.applicant, request.user, "interview_new", link="/careers/applications/", note=app.job.title[:100])
+        messages.success(request, _("Interview sent to %(n)s.") % {"n": app.applicant.full_name})
+        return redirect("careers:applicants", pk=app.job_id)
+    return render(request, "careers/interview_form.html", {"form": form, "app": app, "job": app.job})
+
+
+@login_required
+@require_POST
+def interview_respond(request, pk):
+    """Candidate: accept / decline / ask for another time. Recruiter: cancel or mark done."""
+    iv = get_object_or_404(Interview.objects.select_related("application__job", "application__applicant"), pk=pk)
+    app = iv.application
+    action = request.POST.get("action")
+    reply = (request.POST.get("reply") or "").strip()[:300]
+    if request.user.id == app.applicant_id and iv.status in ("proposed", "accepted", "reschedule"):
+        new = {"accept": "accepted", "decline": "declined", "reschedule": "reschedule"}.get(action)
+        if not new:
+            return redirect("careers:my_applications")
+        iv.status, iv.reply = new, reply
+        iv.save(update_fields=["status", "reply"])
+        notify(app.job.poster, request.user, "interview_reply", link="/careers/jobs/%d/applicants/" % app.job_id, note="%s · %s" % (app.job.title[:60], iv.get_status_display()))
+        return redirect("careers:my_applications")
+    if request.user.id == app.job.poster_id and action in ("cancel", "done"):
+        iv.status = "cancelled" if action == "cancel" else "done"
+        iv.save(update_fields=["status"])
+        if action == "cancel":
+            notify(app.applicant, request.user, "interview_reply", link="/careers/applications/", note="%s · %s" % (app.job.title[:60], iv.get_status_display()))
+        return redirect("careers:applicants", pk=app.job_id)
+    raise Http404
+
+
+@login_required
 def my_applications(request):
-    apps = Application.objects.filter(applicant=request.user).select_related("job__company")
+    apps = Application.objects.filter(applicant=request.user).select_related("job__company").prefetch_related("interviews")
     saved = SavedJob.objects.filter(user=request.user).select_related("job__company")
     return render(request, "careers/my_applications.html", {"apps": apps, "saved": saved})
 

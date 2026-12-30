@@ -11,6 +11,8 @@ class Notification(models.Model):
         ("birthday_wish", _("wished you a happy birthday")),
         ("lead_new", _("sent you a new lead")),
         ("ad_done", _("Your ad campaign has finished")),
+        ("interview_new", _("invited you to an interview")),
+        ("interview_reply", _("replied to an interview")),
         ("like", _("liked your post")),
         ("comment", _("commented on your post")),
         ("share", _("shared your post")),

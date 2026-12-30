@@ -17,12 +17,15 @@
   </div>
   {% if a.phone or a.experience_years is not None or a.notice %}<div class="chips tight">{% if a.phone %}<span class="chip">{{ a.phone }}</span>{% endif %}{% if a.experience_years is not None %}<span class="chip">{{ a.experience_years }} {% trans "yrs experience" %}</span>{% endif %}{% if a.notice %}<span class="chip">{{ a.notice }}</span>{% endif %}</div>{% endif %}
   {% if a.answers.all %}<div class="app-answers">{% for x in a.answers.all %}<div class="small"><span class="muted">{{ x.question_text }}</span><br><b>{{ x.answer|default:"–" }}</b> {% if not x.meets %}<span class="chip chip-bad">{% trans "Does not meet requirement" %}</span>{% endif %}</div>{% endfor %}</div>{% endif %}
+  {% for iv in a.interviews.all %}{% if iv.status != "cancelled" %}<div class="iv-row small">📅 <b>{{ iv.scheduled_at|date:"DATE_FORMAT" }} {{ iv.scheduled_at|time:"TIME_FORMAT" }}</b> · {{ iv.get_mode_display }} · <span class="chip {% if iv.status == 'accepted' %}chip-ok{% elif iv.status == 'declined' %}chip-bad{% endif %}">{{ iv.get_status_display }}</span>{% if iv.reply %} <span class="muted">“{{ iv.reply }}”</span>{% endif %}
+    {% if iv.is_open %}<form class="inline-form" method="post" action="{% url 'careers:interview_respond' iv.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" name="action" value="done">{% trans "Mark done" %}</button> <button class="btn btn-ghost btn-sm" name="action" value="cancel">{% trans "Cancel" %}</button></form>{% endif %}</div>{% endif %}{% endfor %}
   {% if a.cover_letter %}<div class="rich small muted-dark">{{ a.cover_letter|rich }}</div>{% endif %}
   <form class="inline-form" method="post" action="{% url 'careers:application_status' a.pk %}">{% csrf_token %}
     <select name="status">{% for k,l in statuses %}<option value="{{ k }}" {% if a.status == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
     <button class="btn btn-primary btn-sm" type="submit">{% trans "Update" %}</button>
     {% if a.with_cv %}<a class="btn btn-ghost btn-sm" href="{% url 'accounts:cv_view' a.applicant.id %}">{% trans "View CV" %}</a>{% endif %}
     <button class="btn btn-ghost btn-sm" type="submit" formmethod="post" formaction="{% url 'careers:shortlist_toggle' a.applicant.id %}?next={{ request.get_full_path|urlencode }}" name="job" value="{{ job.pk }}" formnovalidate>{% trans "Shortlist" %}</button>
+    <a class="btn btn-primary btn-sm" href="{% url 'careers:interview_new' a.pk %}">📅 {% trans "Schedule interview" %}</a>
     <a class="btn btn-ghost btn-sm" href="{% url 'chat:thread' a.applicant.id %}">{% trans "Message" %}</a>
     <a class="btn btn-outline btn-sm" href="{% url 'hire:result_new' a.pk %}" title="{% trans 'Pay the success fee only if the hire sticks' %}">{% trans "Hire: pay on result" %}</a></form>
 </div>

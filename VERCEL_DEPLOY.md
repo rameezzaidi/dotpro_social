@@ -132,3 +132,6 @@ Optional env vars: `ADS_CPM` (price per 1000 impressions, default 2 / 300 in PKR
 
 ## Phase 44 – Per-job application form
 Run `NEON_UPDATE_phase44_jobform.sql` in the Neon SQL editor, then redeploy.
+
+## Phase 45 (chat location + interviews)
+Run `NEON_UPDATE_phase45_location_interview.sql` in the Neon SQL editor BEFORE redeploying.

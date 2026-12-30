@@ -427,6 +427,23 @@
         });
         chip.querySelector(".att-x").addEventListener("click", clearFile);
       }
+      var locBtn = document.getElementById("chat-loc");
+      if (locBtn) locBtn.addEventListener("click", function () {
+        if (!navigator.geolocation) { ProUI.alert(T.noGeo || "Your browser cannot share location.", { kind: "error" }); return; }
+        if (busy) return;
+        ProUI.confirm(T.shareLoc || "Share your current location with this person?", { kind: "info", title: T.shareLocTitle || "Share location", ok: T.share || "Share" }).then(function (ok) {
+          if (!ok) return;
+          busy = true; locBtn.classList.add("busy");
+          navigator.geolocation.getCurrentPosition(function (pos) {
+            var fd = new FormData(); fd.append("lat", pos.coords.latitude.toFixed(5)); fd.append("lng", pos.coords.longitude.toFixed(5)); fd.append("label", T.myLocation || "My location");
+            fetch(locBtn.dataset.url, { method: "POST", body: fd, headers: { "X-CSRFToken": csrf, "X-Requested-With": "XMLHttpRequest" }, credentials: "same-origin" })
+              .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
+              .then(function (d) { append(d.html); last = Math.max(last, d.last_id); toBottom(); if (d.request_sent) ProUI.toast(T.requestSent || "Message request sent", "success"); })
+              .catch(function (err) { ProUI.alert((err && err.error) || T.error || "Something went wrong.", { kind: "error" }); })
+              .then(function () { busy = false; locBtn.classList.remove("busy"); });
+          }, function () { busy = false; locBtn.classList.remove("busy"); ProUI.alert(T.geoDenied || "Location permission was denied. Allow it in your browser and try again.", { kind: "error" }); }, { enableHighAccuracy: true, timeout: 15000 });
+        });
+      });
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var fileIn = document.getElementById("chat-file");

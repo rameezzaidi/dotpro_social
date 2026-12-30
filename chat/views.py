@@ -118,6 +118,29 @@ def send(request, user_id):
 
 
 @login_required
+@require_POST
+def send_location(request, user_id):
+    """Share the current location (a map pin) in the chat."""
+    from decimal import Decimal, InvalidOperation
+
+    other = get_object_or_404(User, pk=user_id, is_active=True)
+    mode, error = permission(request.user, other)
+    if mode is None:
+        return JsonResponse({"error": error}, status=403)
+    try:
+        lat = Decimal(request.POST.get("lat", "")).quantize(Decimal("0.00001"))
+        lng = Decimal(request.POST.get("lng", "")).quantize(Decimal("0.00001"))
+    except (InvalidOperation, ValueError):
+        return JsonResponse({"error": _("Could not read your location.")}, status=400)
+    if not (Decimal("-90") <= lat <= Decimal("90") and Decimal("-180") <= lng <= Decimal("180")):
+        return JsonResponse({"error": _("Could not read your location.")}, status=400)
+    label = (request.POST.get("label") or "").strip()[:120]
+    msg = send_message(request.user, other, "", location=(lat, lng, label))
+    new = list(Message.objects.filter(conversation=msg.conversation, id__gte=msg.id).select_related("sender", "shared_post__author"))
+    return JsonResponse({"html": _render_messages(request, new, other), "last_id": new[-1].id, "request_sent": mode == "request"})
+
+
+@login_required
 @require_GET
 def poll(request, user_id):
     """Naye messages (after=<last id>) HTML me; unhein read mark kar deta hai."""

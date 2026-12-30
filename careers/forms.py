@@ -3,7 +3,7 @@ from django import forms
 from core.richtext import RichFormMixin
 from django.utils.translation import gettext_lazy as _
 
-from .models import JobAlert, Application, Company, Job, JobQuestion, Service, ServiceRequest, csv_list
+from .models import JobAlert, Application, Company, Interview, Job, JobQuestion, Service, ServiceRequest, csv_list
 
 
 class CompanyForm(RichFormMixin, forms.ModelForm):
@@ -97,6 +97,36 @@ class ApplicationForm(RichFormMixin, forms.ModelForm):
             meets = not (q.kind == "yesno" and q.must_be and v and v != q.must_be)
             out.append((q, v_show, meets))
         return out
+
+
+class InterviewForm(forms.ModelForm):
+    scheduled_at = forms.DateTimeField(label=_("Date and time"), widget=forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
+                                       input_formats=["%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M"])
+
+    class Meta:
+        model = Interview
+        fields = ["scheduled_at", "duration", "mode", "where", "note"]
+        widgets = {"note": forms.Textarea(attrs={"rows": 3})}
+
+    def clean_scheduled_at(self):
+        from django.utils import timezone
+
+        v = self.cleaned_data["scheduled_at"]
+        if v < timezone.now():
+            raise forms.ValidationError(_("Pick a time in the future."))
+        return v
+
+    def clean_duration(self):
+        v = self.cleaned_data["duration"]
+        if not 10 <= v <= 480:
+            raise forms.ValidationError(_("Duration must be between 10 and 480 minutes."))
+        return v
+
+    def clean(self):
+        d = super().clean()
+        if d.get("mode") in ("video", "onsite") and not (d.get("where") or "").strip():
+            self.add_error("where", _("Add the meeting link or the address."))
+        return d
 
 
 class JobQuestionForm(forms.ModelForm):

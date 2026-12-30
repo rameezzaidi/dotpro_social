@@ -8,6 +8,12 @@
       {% elif m.attachment_kind == "image" %}<a class="msg-img" href="{% url 'chat:attachment' m.id %}" target="_blank" rel="noopener"><img src="{% url 'chat:attachment' m.id %}" alt="{{ m.attachment_name }}" loading="lazy" decoding="async"></a>
       {% else %}<a class="msg-file" href="{% url 'chat:attachment' m.id %}" download>{% include "partials/icon.html" with name="clip" %}<span class="mf-info"><b>{{ m.attachment_name|truncatechars:40 }}</b><small>{{ m.attachment_size|filesizeformat }}</small></span></a>{% endif %}
     {% endif %}
+    {% if m.lat is not None %}
+      {% if hide_att and m.sender_id != user.id %}<div class="msg-file hidden-att">{% include "partials/icon.html" with name="clip" %} {% trans "Location hidden. Accept the message request to see it." %}</div>
+      {% else %}<div class="msg-loc"><iframe loading="lazy" title="{% trans 'Map' %}" referrerpolicy="no-referrer" src="{{ m.map_embed }}"></iframe>
+        <div class="ml-info"><b>📍 {{ m.place|default:_("Shared location") }}</b>
+          <span><a href="https://www.google.com/maps?q={{ m.latlng }}" target="_blank" rel="noopener noreferrer">{% trans "Open in Google Maps" %}</a> · <a href="https://www.openstreetmap.org/?mlat={{ m.lat|stringformat:'s' }}&amp;mlon={{ m.lng|stringformat:'s' }}#map=16/{{ m.lat|stringformat:'s' }}/{{ m.lng|stringformat:'s' }}" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span></div></div>{% endif %}
+    {% endif %}
     {% if m.body %}<div class="msg-text">{{ m.body|linebreaksbr|urlize }}</div>{% endif %}
     <div class="msg-meta">{% if m.is_auto %}<span class="auto-tag">{% include "partials/icon.html" with name="clock" %} {% trans "Auto-reply" %}</span> {% endif %}{{ m.created|date:"TIME_FORMAT" }}{% if m.sender_id == user.id and not m.is_auto %}{% with seen=m.read %}<span class="ticks{% if seen and receipts %} seen{% endif %}" title="{% if seen and receipts %}{% trans 'Seen' %}{% else %}{% trans 'Sent' %}{% endif %}">{% include "partials/icon.html" with name="check" %}{% if seen and receipts %}{% include "partials/icon.html" with name="check" %}{% endif %}</span>{% endwith %}{% endif %}</div>
   </div>

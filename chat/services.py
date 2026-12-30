@@ -83,6 +83,7 @@ def inbox_queryset(user):
             last_sender=Subquery(last.values("sender_id")[:1]),
             last_shared=Subquery(last.values("shared_post_id")[:1]),
             last_att=Subquery(last.values("attachment_kind")[:1]),
+            last_lat=Subquery(last.values("lat")[:1]),
             last_at=Subquery(last.values("created")[:1]),
         )
         .order_by("-updated", "-id")
@@ -90,7 +91,7 @@ def inbox_queryset(user):
 
 
 # ------------------------------------------------------------------ sending
-def send_message(sender, other, body="", post=None, attachment=None):
+def send_message(sender, other, body="", post=None, attachment=None, location=None):
     """Creates the message. A first message from a non-connection opens a *message request*.
     New messages bring an archived conversation back, and may trigger the recipient's auto-reply."""
     conv = Conversation.find(sender, other)
@@ -104,6 +105,8 @@ def send_message(sender, other, body="", post=None, attachment=None):
     extra = {}
     if attachment is not None:     # a chat.attachments.Checked
         extra = {"attachment": attachment.file, "attachment_name": attachment.name, "attachment_kind": attachment.kind, "attachment_size": attachment.size}
+    if location is not None:       # (lat, lng, label)
+        extra.update({"lat": location[0], "lng": location[1], "place": (location[2] or "")[:120]})
     msg = Message.objects.create(conversation=conv, sender=sender, body=body, shared_post=post, **extra)
     field = "archived1" if conv.user1_id == other.id else "archived2"
     Conversation.objects.filter(pk=conv.pk).update(updated=timezone.now(), **{field: False})

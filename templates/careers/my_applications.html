@@ -7,6 +7,12 @@
 {% include "careers/_tabs.html" with tab="applications" %}
 <div class="card section">
 {% for a in apps %}<div class="person"><div class="person-info"><a class="person-name" href="{{ a.job.get_absolute_url }}">{{ a.job.title }}</a><div class="muted small">{% if a.job.company %}{{ a.job.company.name }} · {% endif %}{{ a.created|date:"DATE_FORMAT" }}</div></div><span class="chip {% if a.status == 'hired' %}chip-ok{% endif %}">{{ a.get_status_display }}</span></div>
+{% for iv in a.interviews.all %}{% if iv.status != "cancelled" %}<div class="iv-card">📅 <b>{% trans "Interview" %}: {{ iv.scheduled_at|date:"DATE_FORMAT" }} {{ iv.scheduled_at|time:"TIME_FORMAT" }}</b> · {{ iv.duration }} {% trans "min" %} · {{ iv.get_mode_display }} · <span class="chip {% if iv.status == 'accepted' %}chip-ok{% elif iv.status == 'declined' %}chip-bad{% endif %}">{{ iv.get_status_display }}</span>
+  {% if iv.where %}<div class="small">{% if iv.where|slice:":4" == "http" %}<a href="{{ iv.where }}" target="_blank" rel="noopener noreferrer">{{ iv.where|truncatechars:60 }}</a>{% else %}{{ iv.where }}{% endif %}</div>{% endif %}
+  {% if iv.note %}<div class="muted small">{{ iv.note }}</div>{% endif %}
+  {% if iv.is_open %}<form class="inline-form" method="post" action="{% url 'careers:interview_respond' iv.pk %}">{% csrf_token %}<input type="text" name="reply" maxlength="300" placeholder="{% trans 'Optional message' %}">
+    {% if iv.status != "accepted" %}<button class="btn btn-primary btn-sm" name="action" value="accept">{% trans "Confirm" %}</button>{% endif %}<button class="btn btn-ghost btn-sm" name="action" value="reschedule">{% trans "Ask another time" %}</button><button class="btn btn-ghost btn-sm" name="action" value="decline">{% trans "Decline" %}</button></form>
+    <a class="small" href="{{ iv.calendar_url }}" target="_blank" rel="noopener noreferrer">{% trans "Add to Google Calendar" %}</a>{% endif %}</div>{% endif %}{% endfor %}
 {% empty %}<p class="muted">{% trans "You have not applied to anything yet." %} <a href="{% url 'careers:jobs' %}">{% trans "Browse jobs" %}</a></p>{% endfor %}
 </div>
 <h3 class="section-title">{% trans "Saved jobs" %}</h3>

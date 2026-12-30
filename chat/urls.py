@@ -14,6 +14,7 @@ urlpatterns = [
     path("with/<int:user_id>/", views.thread, name="thread"),
     path("with/<int:user_id>/send/", views.send, name="send"),
     path("with/<int:user_id>/poll/", views.poll, name="poll"),
+    path("with/<int:user_id>/location/", views.send_location, name="send_location"),
     path("with/<int:user_id>/accept/", views.accept, name="accept"),
     path("with/<int:user_id>/ignore/", views.ignore, name="ignore"),
     path("file/<int:pk>/", views.attachment, name="attachment"),

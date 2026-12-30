@@ -171,6 +171,46 @@ class ApplicationAnswer(models.Model):
         ordering = ["id"]
 
 
+class Interview(models.Model):
+    """An interview the recruiter proposes to one applicant. The applicant accepts, declines or asks for another time."""
+
+    MODES = [("video", _("Video call")), ("phone", _("Phone call")), ("onsite", _("In person"))]
+    STATUSES = [("proposed", _("Waiting for reply")), ("accepted", _("Confirmed")), ("declined", _("Declined")),
+                ("reschedule", _("Asked for another time")), ("cancelled", _("Cancelled")), ("done", _("Completed"))]
+    application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name="interviews")
+    scheduled_at = models.DateTimeField(_("Date and time"))
+    duration = models.PositiveSmallIntegerField(_("Duration (minutes)"), default=30)
+    mode = models.CharField(_("Type"), max_length=7, choices=MODES, default="video")
+    where = models.CharField(_("Meeting link or address"), max_length=250, blank=True)
+    note = models.CharField(_("Note for the candidate"), max_length=500, blank=True)
+    status = models.CharField(max_length=10, choices=STATUSES, default="proposed", db_index=True)
+    reply = models.CharField(max_length=300, blank=True)    # the candidate's message when declining / asking for another time
+    reminded = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["scheduled_at"]
+
+    @property
+    def ends_at(self):
+        from datetime import timedelta
+
+        return self.scheduled_at + timedelta(minutes=self.duration)
+
+    @property
+    def is_open(self):
+        return self.status in ("proposed", "accepted", "reschedule")
+
+    def calendar_url(self):
+        from urllib.parse import urlencode
+
+        fmt = "%Y%m%dT%H%M%SZ"
+        s, e = self.scheduled_at.astimezone(__import__("datetime").timezone.utc), self.ends_at.astimezone(__import__("datetime").timezone.utc)
+        q = {"action": "TEMPLATE", "text": "Interview: %s" % self.application.job.title, "dates": "%s/%s" % (s.strftime(fmt), e.strftime(fmt)),
+             "details": (self.note + "\n" + self.where).strip(), "location": self.where if self.mode == "onsite" else ""}
+        return "https://calendar.google.com/calendar/render?" + urlencode(q)
+
+
 class Shortlist(models.Model):
     """A recruiter's private list of candidates they liked (from recommended CVs or applicants), with a note."""
 
