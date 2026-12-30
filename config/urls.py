@@ -37,6 +37,7 @@ urlpatterns = [
     path("work/", include("blue.urls")),
     path("articles/", include("articles.urls")),
     path("live/", include("live.urls")),
+    path("", include("leadgen.urls")),
 ]
 
 if settings.DEBUG:

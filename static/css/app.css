@@ -1976,3 +1976,16 @@ body.dark .ci-tile,[data-theme=dark] .ci-tile{background:rgba(255,255,255,.04)}
 .bd-form input[type=text]{flex:1 1 160px;min-width:0;margin:0}
 .bd-mine{background:linear-gradient(135deg,rgba(238,42,123,.12),rgba(29,155,240,.12))}
 .li-emoji{width:18px;text-align:center}
+
+/* Phase 42: lead generation */
+.lg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lg-stats .card{display:flex;flex-direction:column;align-items:center;margin:0}
+.lg-stats b{font-size:24px}
+.lg-link{display:flex;gap:8px}.lg-link input{flex:1;min-width:0}
+.lg-filter{display:flex;gap:8px;flex-wrap:wrap}.lg-filter input{flex:1 1 200px}
+.lg-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lg-msg{white-space:normal;margin:8px 0}
+.lg-upd{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lg-upd input{flex:1 1 180px}
+.lg-won{border-inline-start:3px solid #16a34a}.lg-lost{opacity:.7}.lg-new{border-inline-start:3px solid #2563eb}
+.lg-public h1{margin:4px 0 8px}
+@media(max-width:560px){.lg-stats{grid-template-columns:repeat(2,1fr)}}

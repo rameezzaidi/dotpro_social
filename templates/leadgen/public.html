@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ f.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="card section lg-public">
+  <div class="muted small">{% blocktrans with n=f.owner.full_name %}From {{ n }}{% endblocktrans %}</div>
+  <h1>{{ f.title }}</h1>
+  {% if f.intro %}<p>{{ f.intro|linebreaksbr }}</p>{% endif %}
+  <form method="post" novalidate>{% csrf_token %}
+    {% for field in form %}{% if field.name == "site_url" %}<div style="position:absolute;left:-9999px" aria-hidden="true">{{ field }}</div>{% else %}
+      <label>{{ field.label }} {{ field }}</label>{% for e in field.errors %}<div class="field-error">{{ e }}</div>{% endfor %}{% endif %}{% endfor %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Send" %}</button></div>
+    <p class="muted xs">{% trans "Your details are shared only with the person who made this form." %}</p>
+  </form>
+</div>
+{% endblock %}

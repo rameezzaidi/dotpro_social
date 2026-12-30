@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Thank you" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}<div class="card section center lg-public"><div style="font-size:42px">✅</div><h2>{% trans "Thank you" %}</h2><p>{{ f.thank_you|default:_("Thank you. We will contact you shortly.") }}</p></div>{% endblock %}

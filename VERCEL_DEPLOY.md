@@ -122,3 +122,6 @@ No SQL and no new env vars. SECRET_KEY: set it in Vercel (any long random text).
 
 ## Phase 41 (hiring)
 Run `NEON_UPDATE_phase41_hiring.sql` in the Neon SQL editor, then redeploy. New dependency: pypdf (CV skill import).
+
+## Phase 42b (lead generation)
+Run `NEON_UPDATE_phase42_leads.sql` in the Neon SQL editor (after `NEON_UPDATE_phase42_birthday.sql`), then redeploy. Public lead forms live at /l/<code>/ and work without login.

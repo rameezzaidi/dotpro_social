@@ -9,6 +9,7 @@ class Notification(models.Model):
         ("connection_request", _("sent you a connection request")),
         ("connection_accepted", _("accepted your connection request")),
         ("birthday_wish", _("wished you a happy birthday")),
+        ("lead_new", _("sent you a new lead")),
         ("like", _("liked your post")),
         ("comment", _("commented on your post")),
         ("share", _("shared your post")),

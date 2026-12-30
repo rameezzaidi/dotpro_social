@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "blue",
     "articles",
     "live",
+    "leadgen",
     "core",
 ]
 

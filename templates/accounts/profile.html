@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load richtext hire_tags %}
+{% load richtext hire_tags lead_tags %}
 {% load i18n static %}
 {% block title %}{{ profile.full_name }}{% endblock %}
 {% block content %}
@@ -36,6 +36,7 @@
               <a class="btn btn-primary btn-sm" href="{% url 'chat:thread' profile.id %}">{% include "partials/icon.html" with name="message" %} {% trans "Message" %}</a>
               <form method="post" action="{% url 'network:remove' profile.id %}" data-confirm="{% trans 'Remove this connection?' %}" style="display:inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-ghost btn-sm" type="submit">{% trans "Remove" %}</button></form>
               {% endif %}
+              {% profile_lead_url profile as lead_url %}{% if lead_url %}<a class="btn btn-primary btn-sm" href="{{ lead_url }}">{% trans "Get in touch" %}</a>{% endif %}
               {% if wa_url %}<a class="btn btn-wa btn-sm" href="{{ wa_url }}" target="_blank" rel="noopener">{% include "partials/icon.html" with name="send" %} WhatsApp</a>{% endif %}
               <a class="btn btn-ghost btn-sm" href="{% url 'moderation:report' 'user' profile.id %}?next={{ request.get_full_path|urlencode }}">{% include "partials/icon.html" with name="flag" %} {% trans "Report" %}</a>
               <form method="post" action="{% url 'moderation:block' profile.id %}" data-confirm="{% trans 'Block this person? You will not see each other any more.' %}" style="display:inline">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% include "partials/icon.html" with name="ban" %} {% trans "Block" %}</button></form>

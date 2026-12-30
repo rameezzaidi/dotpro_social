@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n lead_filters %}
+{% block title %}{{ f.title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'leadgen:dashboard' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Lead generation" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="inbox" %}</span><div><h1>{{ f.title }}</h1><p class="muted small">{{ f.views }} {% trans "views" %} · {{ rate }}% {% trans "conversion" %}</p></div>
+  <div style="margin-inline-start:auto"><a class="btn btn-ghost btn-sm" href="{% url 'leadgen:form_edit' f.pk %}">{% trans "Edit" %}</a> <a class="btn btn-outline btn-sm" href="{% url 'leadgen:export' f.pk %}" data-no-ajax>{% trans "Export CSV" %}</a></div></div>
+<div class="card section"><label>{% trans "Share this link" %}</label>
+  <div class="lg-link"><input type="text" readonly value="{{ public_url }}" onclick="this.select()"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text={{ public_url|urlencode }}">WhatsApp</a></div>
+  <p class="muted xs">{% trans "Put it in your posts, profile, email signature or QR code. Anyone can fill it, even without an account." %}</p></div>
+<form class="card section lg-filter" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search leads' %}">
+  <select name="status"><option value="">{% trans "All statuses" %}</option>{% for k, v in statuses %}<option value="{{ k }}" {% if k == status %}selected{% endif %}>{{ v }} ({{ counts|get_item:k }})</option>{% endfor %}</select>
+  <button class="btn btn-primary btn-sm" type="submit">{% trans "Filter" %}</button></form>
+{% for l in page %}
+<div class="card section lg-lead lg-{{ l.status }}">
+  <div class="lg-head"><b>{{ l.name }}</b> <span class="chip">{{ l.get_status_display }}</span><span class="muted xs">{{ l.created|date:"DATETIME_FORMAT" }}</span></div>
+  <div class="small"><a href="mailto:{{ l.email }}">{{ l.email }}</a>{% if l.phone %} · <a href="tel:{{ l.phone }}">{{ l.phone }}</a>{% endif %}{% if l.company %} · {{ l.company }}{% endif %}{% if l.user %} · <a href="{{ l.user.get_absolute_url }}">{% trans "ProNet member" %}</a>{% endif %}</div>
+  {% if l.message %}<p class="lg-msg">{{ l.message|linebreaksbr }}</p>{% endif %}
+  {% if l.answer %}<p class="small"><b>{{ f.question }}</b> {{ l.answer }}</p>{% endif %}
+  <form method="post" action="{% url 'leadgen:lead_update' l.pk %}" class="lg-upd">{% csrf_token %}
+    <select name="status">{% for k, v in statuses %}<option value="{{ k }}" {% if k == l.status %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+    <input type="text" name="note" maxlength="500" value="{{ l.note }}" placeholder="{% trans 'Private note' %}"><button class="btn btn-primary btn-sm" type="submit">{% trans "Save" %}</button></form>
+  <form method="post" action="{% url 'leadgen:lead_delete' l.pk %}" data-confirm="{% trans 'Delete this lead?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete" %}</button></form>
+</div>
+{% empty %}<div class="card section center"><p class="muted">{% trans "No leads yet. Share your form link to start collecting them." %}</p></div>{% endfor %}
+{% include "partials/pager.html" with page=page %}
+{% endblock %}

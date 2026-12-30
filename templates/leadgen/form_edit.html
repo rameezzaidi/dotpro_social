@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if obj %}{% trans "Edit lead form" %}{% else %}{% trans "New lead form" %}{% endif %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'leadgen:dashboard' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Lead generation" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="target" %}</span><div><h1>{% if obj %}{% trans "Edit lead form" %}{% else %}{% trans "New lead form" %}{% endif %}</h1></div></div>
+<form class="card section" method="post" novalidate>{% csrf_token %}
+  {% include "partials/form_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>
+</form>
+{% if obj %}<form method="post" action="{% url 'leadgen:form_delete' obj.pk %}" data-confirm="{% trans 'Delete this form and all its leads?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Delete form" %}</button></form>{% endif %}
+{% endblock %}

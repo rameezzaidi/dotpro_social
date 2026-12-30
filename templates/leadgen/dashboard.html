@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Lead generation" %}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="target" %}</span><div><h1>{% trans "Lead generation" %}</h1><p class="muted small">{% trans "Create a form, share its link anywhere, and collect enquiries from people who are interested in your work." %}</p></div>
+  {% if can_add %}<a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="{% url 'leadgen:form_new' %}">{% trans "New lead form" %}</a>{% endif %}</div>
+<div class="lg-stats">
+  <div class="card section"><b>{{ stats.all }}</b><span class="muted xs">{% trans "All leads" %}</span></div>
+  <div class="card section"><b>{{ stats.new }}</b><span class="muted xs">{% trans "New" %}</span></div>
+  <div class="card section"><b>{{ stats.qualified }}</b><span class="muted xs">{% trans "Qualified" %}</span></div>
+  <div class="card section"><b>{{ stats.won }}</b><span class="muted xs">{% trans "Won" %}</span></div>
+</div>
+<div class="card section">
+{% for f in forms %}
+  <div class="person"><div class="person-info"><a class="person-name" href="{% url 'leadgen:inbox' f.pk %}">{{ f.title }}</a>
+    <div class="muted small">{{ f.total }} {% trans "leads" %}{% if f.fresh %} · <b>{{ f.fresh }} {% trans "new" %}</b>{% endif %} · {{ f.views }} {% trans "views" %} · {% if f.is_active %}{% trans "Accepting leads" %}{% else %}{% trans "Paused" %}{% endif %}</div></div>
+    <div class="person-action"><a class="btn btn-outline btn-sm" href="{% url 'leadgen:inbox' f.pk %}">{% trans "Open" %}</a> <a class="btn btn-ghost btn-sm" href="{% url 'leadgen:form_edit' f.pk %}">{% trans "Edit" %}</a></div></div>
+{% empty %}<p class="muted">{% trans "No lead forms yet. Create one for a service you offer, a product or a job." %}</p>{% endfor %}
+</div>
+{% endblock %}
