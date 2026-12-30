@@ -10,6 +10,7 @@ class Notification(models.Model):
         ("connection_accepted", _("accepted your connection request")),
         ("birthday_wish", _("wished you a happy birthday")),
         ("lead_new", _("sent you a new lead")),
+        ("ad_done", _("Your ad campaign has finished")),
         ("like", _("liked your post")),
         ("comment", _("commented on your post")),
         ("share", _("shared your post")),

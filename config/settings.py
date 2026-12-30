@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "articles",
     "live",
     "leadgen",
+    "ads",
     "core",
 ]
 
@@ -303,6 +304,9 @@ WHATSAPP_ENABLED = bool(WHATSAPP_TOKEN and WHATSAPP_PHONE_ID)
 MAX_STORY_VIDEO_MB = 4  # Vercel request limit is 4.5 MB
 
 MIN_DONATION = int(os.environ.get("MIN_DONATION") or ("500" if PAYMENT_CURRENCY == "pkr" else "5"))  # smallest article donation (in PAYMENT_CURRENCY units)
+ADS_CPM = float(os.environ.get("ADS_CPM") or ("300" if PAYMENT_CURRENCY == "pkr" else "2"))   # price per 1000 ad impressions (wallet currency units)
+ADS_MIN_BUDGET = float(os.environ.get("ADS_MIN_BUDGET") or ("500" if PAYMENT_CURRENCY == "pkr" else "5"))
+ADS_MAX_BUDGET = float(os.environ.get("ADS_MAX_BUDGET") or ("1000000" if PAYMENT_CURRENCY == "pkr" else "10000"))
 
 # Own WebRTC live rooms (no third-party video service). Media goes browser-to-browser; Django only carries the signalling.
 LIVE_MAX_PARTICIPANTS = int(os.environ.get("LIVE_MAX_PARTICIPANTS") or 8)   # people inside one room (host included)

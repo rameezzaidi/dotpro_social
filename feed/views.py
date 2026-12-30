@@ -49,6 +49,23 @@ def _live_now(user):
     return list(visible(user).filter(status="live").order_by("-started_at")[:3])
 
 
+def _ads_ctx(request, page_no, n_posts):
+    """One sponsored card after the 3rd post (and one more after the 8th) of the first pages. Never breaks the feed."""
+    if n_posts < 3 or page_no > 3:
+        return {}
+    try:
+        from ads import services as ad
+
+        picked = ad.pick(request.user, 2 if n_posts >= 8 else 1)
+        slots = {}
+        for pos, c in zip((2, 7), picked):
+            if ad.record_impression(c, request.user):
+                slots[pos] = c
+        return {"ad_slots": slots}
+    except Exception:
+        return {}
+
+
 @login_required
 def home(request):
     scope = request.GET.get("scope", "foryou")
@@ -86,6 +103,7 @@ def home(request):
             "profile_views_7d": request.user.profile_views.filter(created__gte=timezone.now() - timedelta(days=7)).count(),
             "post_impressions_7d": PostView.objects.filter(post__author=request.user, created__gte=timezone.now() - timedelta(days=7)).count(),
             "post_form": PostForm(),
+            **_ads_ctx(request, page.number, len(posts)),
             "countries": __import__("core.tz", fromlist=["countries"]).countries(),
             "comment_form": CommentForm(),
             "suggested": suggestions(request.user, 4),

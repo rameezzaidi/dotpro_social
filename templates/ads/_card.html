@@ -1,0 +1,19 @@
+{% load i18n ad_tags richtext %}
+<div class="card section ad-card" data-ad="{{ ad.pk }}">
+  <div class="ad-top"><span class="chip ad-spons">{% trans "Sponsored" %}</span>
+    <details class="ad-menu"><summary aria-label="{% trans 'Ad options' %}">⋯</summary><div class="ad-pop">
+      <form method="post" action="{% url 'ads:hide' ad.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit">{% trans "Hide this ad" %}</button></form>
+      <a href="{% url 'moderation:report' 'user' ad.owner_id %}?next={{ request.get_full_path|urlencode }}">{% trans "Report ad" %}</a>
+      <p class="xs muted">{% trans "You see this ad because the advertiser chose people like you." %}</p></div></details></div>
+  <div class="person" style="border:0;padding:0">
+    {% if ad.company %}<a href="{{ ad.company.get_absolute_url }}">{% include "partials/avatar.html" with u=ad.owner size="md" %}</a><div class="person-info"><b>{{ ad.company.name }}</b><div class="muted xs">{{ ad.company.tagline|default:ad.company.industry }}</div></div>
+    {% else %}<a href="{{ ad.owner.get_absolute_url }}">{% include "partials/avatar.html" with u=ad.owner size="md" %}</a><div class="person-info"><b>{{ ad.owner.full_name }}</b><div class="muted xs">{{ ad.owner.headline|truncatechars:60 }}</div></div>{% endif %}
+  </div>
+  {% if ad.headline %}<h3 class="ad-head">{{ ad.headline }}</h3>{% endif %}
+  {% if ad.post %}<div class="ad-body">{{ ad.post.body|rich|truncatewords_html:40 }}</div>
+    {% with m=ad.post.media.all|first %}{% if m and m.kind == "image" %}<a href="{% url 'ads:click' ad.pk %}"><img class="ad-img" src="{{ m.file.url }}" alt="" loading="lazy"></a>{% endif %}{% endwith %}
+  {% elif ad.lead_form %}<p class="ad-body small">{{ ad.lead_form.intro|truncatechars:160 }}</p>
+  {% elif ad.company %}<p class="ad-body small">{{ ad.company.about|truncatechars:160 }}</p>
+  {% else %}<p class="ad-body small">{{ ad.owner.about|striptags|truncatechars:160 }}</p>{% endif %}
+  <a class="btn btn-primary btn-sm ad-cta" href="{% url 'ads:click' ad.pk %}">{{ ad.get_cta_display }}</a>
+</div>

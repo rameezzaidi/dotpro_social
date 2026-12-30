@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n ad_tags %}
+{% block title %}{% trans "Create campaign" %}{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'ads:dashboard' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Ads Manager" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="sparkle" %}</span><div><h1>{% trans "Create campaign" %}</h1><p class="muted small">{% trans "Wallet balance" %}: <b>{% money balance %}</b> · {% trans "Price" %}: {% money cpm %} {% trans "per 1000 impressions" %}</p></div></div>
+
+<form method="post" id="ad-form" class="ad-wizard" novalidate data-cpm="{{ cpm }}" data-min="{{ min_budget }}" data-balance="{{ balance }}">
+{% csrf_token %}
+{% if form.errors %}<div class="alert error">{% for f, errs in form.errors.items %}{{ f }}: {{ errs.0 }}<br>{% endfor %}</div>{% endif %}
+<div class="ad-layout"><div>
+
+<div class="card section"><h3><span class="ad-step">1</span> {% trans "Objective" %}</h3>
+  <div class="ad-objs">
+    {% for radio in form.objective %}<label class="ad-obj">{{ radio.tag }}<span><b>{{ radio.choice_label }}</b></span></label>{% endfor %}
+  </div></div>
+
+<div class="card section"><h3><span class="ad-step">2</span> {% trans "What do you want to promote?" %}</h3>
+  <div data-for="post"><label>{% trans "Choose a post" %}
+    <select name="post" id="f-post"><option value="">—</option>{% for p in posts %}<option value="{{ p.pk }}" data-text="{{ previews|dict_get:p.pk }}" {% if form.post.value == p.pk|stringformat:"s" %}selected{% endif %}>{{ previews|dict_get:p.pk|default:_("Post")|truncatechars:70 }}</option>{% endfor %}</select></label>
+    {% if not posts %}<p class="muted xs">{% trans "You have no public posts yet. Only your own public posts can be boosted." %}</p>{% endif %}</div>
+  <div data-for="page"><label>{% trans "Choose a Page" %}
+    <select name="company" id="f-company"><option value="">—</option>{% for c in pages %}<option value="{{ c.pk }}" data-text="{{ c.name }}" {% if form.company.value == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+    {% if not pages %}<p class="muted xs">{% trans "You do not manage a Page yet." %}</p>{% endif %}</div>
+  <div data-for="leads"><label>{% trans "Choose a lead form" %}
+    <select name="lead_form" id="f-form"><option value="">—</option>{% for f in lead_forms %}<option value="{{ f.pk }}" data-text="{{ f.title }}" {% if form.lead_form.value == f.pk|stringformat:"s" %}selected{% endif %}>{{ f.title }}</option>{% endfor %}</select></label>
+    {% if not lead_forms %}<p class="muted xs">{% trans "Create a lead form first:" %} <a href="{% url 'leadgen:form_new' %}">{% trans "New lead form" %}</a></p>{% endif %}</div>
+  <div data-for="profile"><p class="muted small">{% trans "Your profile will be shown to people who match your audience." %}</p></div>
+</div>
+
+<div class="card section"><h3><span class="ad-step">3</span> {% trans "Ad content" %}</h3>
+  <label>{{ form.name.label }} {{ form.name }}</label>
+  <label>{{ form.headline.label }} {{ form.headline }}</label>
+  <label>{{ form.cta.label }} {{ form.cta }}</label></div>
+
+<div class="card section"><h3><span class="ad-step">4</span> {% trans "Audience" %}</h3>
+  <label>{{ form.countries.label }} <span class="muted xs">{% trans "(leave empty for everyone)" %}</span> {{ form.countries }}</label>
+  <label>{{ form.skills.label }} {{ form.skills }}</label><div class="muted xs">{% trans "Separate with commas, e.g. Python, Excel. Shown to people who have one of these skills." %}</div>
+  <label class="check">{{ form.network_only }} {{ form.network_only.label }}</label></div>
+
+<div class="card section"><h3><span class="ad-step">5</span> {% trans "Budget and schedule" %}</h3>
+  <div class="grid-2"><label>{{ form.budget.label }} {{ form.budget }}</label><label>{{ form.days.label }} {{ form.days }}</label></div>
+  <label>{{ form.daily_budget.label }} <span class="muted xs">{% trans "(optional, default: budget divided by days)" %}</span> {{ form.daily_budget }}</label>
+  <div class="ad-est card"><b id="est-imps">–</b> {% trans "impressions" %} · ≈ <b id="est-people">–</b> {% trans "people" %}<div class="xs muted" id="est-warn"></div></div>
+  <p class="muted xs">{% trans "The budget is taken from your wallet now. Whatever is not spent comes back when the campaign ends or you stop it." %}</p></div>
+
+<div class="form-actions"><a class="btn btn-ghost" href="{% url 'ads:dashboard' %}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Publish campaign" %}</button></div>
+</div>
+
+<aside class="ad-preview"><div class="card section"><h3>{% trans "Preview" %}</h3>
+  <div class="card section ad-card"><span class="chip ad-spons">{% trans "Sponsored" %}</span>
+    <div class="person" style="border:0;padding:0"><a>{% include "partials/avatar.html" with u=user size="md" %}</a><div class="person-info"><b>{{ user.full_name }}</b><div class="muted xs">{{ user.headline|truncatechars:50 }}</div></div></div>
+    <h3 class="ad-head" id="pv-head"></h3><p class="ad-body small" id="pv-body"></p>
+    <span class="btn btn-primary btn-sm ad-cta" id="pv-cta">{% trans "Learn more" %}</span></div></div></aside>
+</div>
+</form>
+<script>
+(function(){
+  var f=document.getElementById("ad-form"); if(!f) return;
+  var cpm=parseFloat(f.dataset.cpm), min=parseFloat(f.dataset.min), bal=parseFloat(f.dataset.balance);
+  function $(n){return f.querySelector('[name="'+n+'"]');}
+  function obj(){var r=f.querySelector('input[name=objective]:checked'); return r?r.value:"";}
+  function sync(){
+    var o=obj(); f.querySelectorAll("[data-for]").forEach(function(d){d.hidden=d.dataset["for"]!==o;});
+    var sel={post:"f-post",page:"f-company",leads:"f-form"}[o], txt="";
+    if(sel){var s=document.getElementById(sel); var op=s.options[s.selectedIndex]; txt=op&&op.dataset.text||"";}
+    var h=$("headline").value; document.getElementById("pv-head").textContent=h||(o==="page"||o==="leads"?txt:"");
+    document.getElementById("pv-body").textContent=(o==="post"?txt:"");
+    var c=$("cta"); document.getElementById("pv-cta").textContent=c.options[c.selectedIndex].text;
+    var b=parseFloat($("budget").value)||0, imps=cpm?Math.floor(b/cpm*1000):0;
+    document.getElementById("est-imps").textContent=imps.toLocaleString(); document.getElementById("est-people").textContent=Math.floor(imps/1.6).toLocaleString();
+    var w=document.getElementById("est-warn"); w.textContent=b>bal?"Your wallet balance is lower than this budget.":(b&&b<min?"Minimum budget is "+min+".":"");
+  }
+  f.addEventListener("input",sync); f.addEventListener("change",sync); sync();
+  var pre=f.querySelector('input[name=objective]:checked'); if(!pre){var first=f.querySelector('input[name=objective]'); if(first){first.checked=true; sync();}}
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n ad_tags %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block content %}
+<a class="muted small back-link" href="{% url 'ads:dashboard' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Ads Manager" %}</span></a>
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="sparkle" %}</span><div><h1>{{ c.name }} <span class="ad-status ad-{{ c.status }}">{{ c.get_status_display }}</span></h1><p class="muted small">{{ c.get_objective_display }} · {{ c.target_label }}</p></div>
+  <div style="margin-inline-start:auto;display:flex;gap:6px">
+  {% if c.status == "active" %}<form method="post" action="{% url 'ads:status' c.pk 'pause' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm">{% trans "Pause" %}</button></form>{% elif c.status == "paused" %}<form method="post" action="{% url 'ads:status' c.pk 'resume' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">{% trans "Resume" %}</button></form>{% endif %}
+  {% if c.status == "active" or c.status == "paused" %}<form method="post" action="{% url 'ads:status' c.pk 'stop' %}" data-confirm="{% trans 'Stop this campaign? The unspent budget returns to your wallet.' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm">{% trans "Stop" %}</button></form>{% endif %}</div></div>
+<div class="ad-kpis">
+  <div class="card section"><span class="muted xs">{% trans "Spent" %}</span><b>{% money c.spent %}</b><small class="muted xs">{% trans "of" %} {% money c.budget %}</small></div>
+  <div class="card section"><span class="muted xs">{% trans "Impressions" %}</span><b>{{ t.impressions }}</b></div>
+  <div class="card section"><span class="muted xs">{% trans "Reach (people)" %}</span><b>{{ t.reach }}</b></div>
+  <div class="card section"><span class="muted xs">{% trans "Clicks" %}</span><b>{{ t.clicks }}</b><small class="muted xs">CTR {{ t.ctr }}%</small></div>
+  <div class="card section"><span class="muted xs">{% if c.objective == "page" %}{% trans "New followers" %}{% elif c.objective == "leads" %}{% trans "Leads" %}{% else %}{% trans "Results" %}{% endif %}</span><b>{{ t.results }}</b>{% if t.cpr %}<small class="muted xs">{% money t.cpr %} {% trans "each" %}</small>{% endif %}</div>
+</div>
+{% if extra %}<div class="card section small">{% blocktrans with l=extra.likes cm=extra.comments %}Since the campaign started the post got <b>{{ l }}</b> reactions and <b>{{ cm }}</b> comments.{% endblocktrans %}</div>{% endif %}
+<div class="card section"><h3>{% trans "Impressions per day" %}</h3>{% include "ads/_chart.html" %}</div>
+<div class="grid-2">
+  <div class="card section"><h3>{% trans "Audience and schedule" %}</h3>
+    <p class="small">{% trans "Countries" %}: <b>{% if countries %}{{ countries|join:", " }}{% else %}{% trans "All" %}{% endif %}</b><br>{% trans "Skills" %}: <b>{{ c.skills|default:_("Any") }}</b><br>{% if c.network_only %}{% trans "Only connections and followers" %}<br>{% endif %}{% trans "Daily cap" %}: <b>{% money c.daily_budget %}</b><br>{% trans "Runs" %}: {{ c.starts|date:"j M" }} – {{ c.ends|date:"j M Y" }}<br>{% trans "Price" %}: {% money c.cpm %} {% trans "per 1000 impressions" %}</p>
+    {% if c.status == "active" or c.status == "paused" %}<form method="post" action="{% url 'ads:add_budget' c.pk %}" class="inline-form">{% csrf_token %}<input type="number" name="amount" min="1" step="0.01" placeholder="{% trans 'Add budget' %}" required><button class="btn btn-outline btn-sm">{% trans "Add" %}</button></form>{% endif %}
+    {% if c.refunded %}<p class="muted xs">{% trans "Refunded to wallet" %}: {% money c.refunded %}</p>{% endif %}</div>
+  <div class="card section"><h3>{% trans "Last 14 days" %}</h3><table class="ad-table"><tr><th>{% trans "Day" %}</th><th>{% trans "Impr." %}</th><th>{% trans "Clicks" %}</th><th>{% trans "Results" %}</th><th>{% trans "Spent" %}</th></tr>
+    {% for d in table %}<tr><td>{{ d.day|date:"j M" }}</td><td>{{ d.impressions }}</td><td>{{ d.clicks }}</td><td>{{ d.results }}</td><td>{% money d.spent %}</td></tr>{% endfor %}</table></div>
+</div>
+{% endblock %}

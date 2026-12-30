@@ -125,3 +125,7 @@ Run `NEON_UPDATE_phase41_hiring.sql` in the Neon SQL editor, then redeploy. New 
 
 ## Phase 42b (lead generation)
 Run `NEON_UPDATE_phase42_leads.sql` in the Neon SQL editor (after `NEON_UPDATE_phase42_birthday.sql`), then redeploy. Public lead forms live at /l/<code>/ and work without login.
+
+## Phase 43 – Ads Manager
+Run `NEON_UPDATE_phase43_ads.sql` in the Neon SQL editor (after the lead generation SQL), then redeploy.
+Optional env vars: `ADS_CPM` (price per 1000 impressions, default 2 / 300 in PKR mode), `ADS_MIN_BUDGET`, `ADS_MAX_BUDGET`.

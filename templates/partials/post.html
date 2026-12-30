@@ -68,6 +68,7 @@
       <button type="submit" class="act dis{% if post.disliked %} on{% endif %}" aria-pressed="{% if post.disliked %}true{% else %}false{% endif %}" title="{% trans 'Not for me' %}">{% include "partials/icon.html" with name="dislike" %}<span class="dis-label">{% if post.disliked %}{% trans "Disliked" %}{% else %}{% trans "Dislike" %}{% endif %}</span></button>
     </form>
     <a class="act" href="{{ post.get_absolute_url }}#comments">{% include "partials/icon.html" with name="comment" %}<span>{% trans "Comment" %}</span></a>
+    {% if post.can_boost and post.audience == "public" %}<a class="act" href="{% url 'ads:new' %}?post={{ post.pk }}" title="{% trans 'Boost this post as a paid ad' %}">{% include "partials/icon.html" with name="sparkle" %}<span>{% trans "Boost" %}</span></a>{% endif %}
     {% if post.can_boost and not post.boosted %}<form method="post" action="{% url 'growth:boost' post.pk %}" data-confirm="{% trans 'Boost this post for free? It will be shown to more people for 48 hours. You get a few free boosts every month.' %}" data-confirm-kind="accept" data-confirm-ok="{% trans 'Boost it' %}" data-confirm-title="{% trans 'Free boost' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="act">{% include "partials/icon.html" with name="sparkle" %}<span>{% trans "Boost" %}</span></button></form>{% endif %}
     {% if not post.is_repost or post.shared_from %}
     {% with t=post.shared_from|default:post %}

@@ -285,6 +285,11 @@ def company_follow(request, slug):
     else:
         c.followers.add(request.user)
         FollowEvent.objects.create(company=c, user=request.user, followed=True)
+        ref = request.session.pop("ad_ref", None)
+        if ref:
+            from ads.services import record_result
+
+            record_result(ref, expect_company=c.pk)
         if not c.can_manage(request.user):
             notify(c.owner, request.user, "page_follow", link=c.get_absolute_url(), note=c.name)
     return redirect(c)

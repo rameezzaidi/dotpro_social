@@ -38,6 +38,7 @@ urlpatterns = [
     path("articles/", include("articles.urls")),
     path("live/", include("live.urls")),
     path("", include("leadgen.urls")),
+    path("ads/", include("ads.urls")),
 ]
 
 if settings.DEBUG:

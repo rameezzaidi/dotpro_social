@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n hire_tags %}
+{% load i18n hire_tags ad_tags %}
 {% block title %}{% trans "Home" %}{% endblock %}
 {% block content %}
 <div class="feed-layout">
@@ -119,7 +119,7 @@
     
 
     {% if scope == "foryou" and no_skills %}<div class="card section hint"><b>{% trans "Personalise your feed" %}</b><p class="muted small">{% trans "Add your skills and we will show posts about them first." %}</p><a class="btn btn-outline btn-sm" href="{% url 'accounts:profile' user.slug %}">{% trans "Add skills" %}</a></div>{% endif %}
-    {% for post in posts %}{% include "partials/post.html" %}{% empty %}
+    {% for post in posts %}{% include "partials/post.html" %}{% with ad=ad_slots|dict_get:forloop.counter0 %}{% if ad %}{% include "ads/_card.html" %}{% endif %}{% endwith %}{% empty %}
     <div class="card section center">
       <h3>{% trans "Your feed is empty" %}</h3>
       <p class="muted">{% trans "Connect with people or check the Discover tab." %}</p>

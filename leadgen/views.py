@@ -127,6 +127,10 @@ def public(request, slug):
                     phone=d.get("phone", ""), company=d.get("company", ""), message=d.get("message", "").strip(), answer=d.get("answer", "").strip(),
                     source=(request.GET.get("src") or "")[:20], ip_hash=ip)
                 _notify_owner(f, lead, request.user if request.user.is_authenticated else None)
+                if lead.source.startswith("ad") and lead.source[2:].isdigit():
+                    from ads.services import record_result
+
+                    record_result(int(lead.source[2:]), expect_form=f.pk)
                 return redirect("leadgen:thanks", f.slug)
     else:
         key = f"lf_seen_{f.pk}"

@@ -5,7 +5,7 @@
 {% block content %}
 <a class="muted small back-link" href="{% url 'leadgen:dashboard' %}">{% include "partials/icon.html" with name="chevron" %}<span> {% trans "Lead generation" %}</span></a>
 <div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="inbox" %}</span><div><h1>{{ f.title }}</h1><p class="muted small">{{ f.views }} {% trans "views" %} · {{ rate }}% {% trans "conversion" %}</p></div>
-  <div style="margin-inline-start:auto"><a class="btn btn-ghost btn-sm" href="{% url 'leadgen:form_edit' f.pk %}">{% trans "Edit" %}</a> <a class="btn btn-outline btn-sm" href="{% url 'leadgen:export' f.pk %}" data-no-ajax>{% trans "Export CSV" %}</a></div></div>
+  <div style="margin-inline-start:auto"><a class="btn btn-ghost btn-sm" href="{% url 'leadgen:form_edit' f.pk %}">{% trans "Edit" %}</a> <a class="btn btn-primary btn-sm" href="{% url 'ads:new' %}?form={{ f.pk }}">{% trans "Run lead ad" %}</a> <a class="btn btn-outline btn-sm" href="{% url 'leadgen:export' f.pk %}" data-no-ajax>{% trans "Export CSV" %}</a></div></div>
 <div class="card section"><label>{% trans "Share this link" %}</label>
   <div class="lg-link"><input type="text" readonly value="{{ public_url }}" onclick="this.select()"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text={{ public_url|urlencode }}">WhatsApp</a></div>
   <p class="muted xs">{% trans "Put it in your posts, profile, email signature or QR code. Anyone can fill it, even without an account." %}</p></div>

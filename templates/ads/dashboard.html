@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n ad_tags %}
+{% block title %}{% trans "Ads Manager" %}{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="sparkle" %}</span><div><h1>{% trans "Ads Manager" %}</h1><p class="muted small">{% trans "Promote posts, Pages, lead forms and your profile. You only pay for the budget you choose." %}</p></div>
+  <div style="margin-inline-start:auto;display:flex;gap:8px;align-items:center"><span class="chip">{% trans "Wallet" %}: <b>{% money balance %}</b></span><a class="btn btn-ghost btn-sm" href="{% url 'creator:hub' %}">{% trans "Add funds" %}</a><a class="btn btn-primary btn-sm" href="{% url 'ads:new' %}">+ {% trans "Create campaign" %}</a></div></div>
+
+<div class="ad-tabs">
+  <a class="{% if range == '7' %}on{% endif %}" href="?range=7">{% trans "Last 7 days" %}</a><a class="{% if range == '30' %}on{% endif %}" href="?range=30">{% trans "Last 30 days" %}</a><a class="{% if range == 'all' %}on{% endif %}" href="?range=all">{% trans "Last 90 days" %}</a>
+</div>
+<div class="ad-kpis">
+  <div class="card section"><span class="muted xs">{% trans "Amount spent" %}</span><b>{% money tot.spent %}</b></div>
+  <div class="card section"><span class="muted xs">{% trans "Impressions" %}</span><b>{{ tot.impressions }}</b></div>
+  <div class="card section"><span class="muted xs">{% trans "Reach (people)" %}</span><b>{{ tot.reach }}</b></div>
+  <div class="card section"><span class="muted xs">{% trans "Clicks" %}</span><b>{{ tot.clicks }}</b><small class="muted xs">CTR {{ tot.ctr }}%</small></div>
+  <div class="card section"><span class="muted xs">{% trans "Results (leads / follows)" %}</span><b>{{ tot.results }}</b>{% if tot.cpr %}<small class="muted xs">{% money tot.cpr %} {% trans "per result" %}</small>{% endif %}</div>
+</div>
+<div class="card section"><h3>{% trans "Impressions per day" %}</h3>{% include "ads/_chart.html" %}</div>
+
+<div class="card section">
+  <div class="ad-tabs"><a class="{% if not status %}on{% endif %}" href="?range={{ range }}">{% trans "All campaigns" %}</a>{% for k, v in statuses %}<a class="{% if status == k %}on{% endif %}" href="?range={{ range }}&status={{ k }}">{{ v }}</a>{% endfor %}</div>
+  <div class="ad-table-wrap"><table class="ad-table">
+    <thead><tr><th>{% trans "Campaign" %}</th><th>{% trans "Status" %}</th><th>{% trans "Budget" %}</th><th>{% trans "Impressions" %}</th><th>{% trans "Clicks" %}</th><th>{% trans "Results" %}</th><th>{% trans "Cost / result" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for c in page %}
+      <tr><td><a href="{{ c.get_absolute_url }}"><b>{{ c.name }}</b></a><div class="muted xs">{{ c.get_objective_display|truncatechars:34 }}</div></td>
+        <td><span class="ad-status ad-{{ c.status }}">{{ c.get_status_display }}</span></td>
+        <td><div class="ad-prog"><i style="width:{{ c.percent_spent }}%"></i></div><span class="xs muted">{% money c.spent %} / {% money c.budget %}</span></td>
+        <td>{{ c.t.impressions }}</td><td>{{ c.t.clicks }}</td><td>{{ c.t.results }}</td><td>{% if c.t.cpr %}{% money c.t.cpr %}{% else %}–{% endif %}</td>
+        <td class="ad-act">{% if c.status == "active" %}<form method="post" action="{% url 'ads:status' c.pk 'pause' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm">{% trans "Pause" %}</button></form>{% elif c.status == "paused" %}<form method="post" action="{% url 'ads:status' c.pk 'resume' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm">{% trans "Resume" %}</button></form>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="8" class="center muted" style="padding:24px">{% trans "No campaigns yet. Create your first one to reach more people." %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% include "partials/pager.html" with page=page %}
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% load i18n ad_tags %}
+<div class="ad-chart" role="img" aria-label="{% trans 'Impressions per day' %}">
+  {% for d in chart %}<div class="ad-bar" title="{{ d.day|date:'j M' }}: {{ d.impressions }} {% trans 'impressions' %}, {{ d.clicks }} {% trans 'clicks' %}"><i style="height:{{ d.impressions|pct:peak }}%"></i><span>{{ d.day|date:"j" }}</span></div>{% endfor %}
+</div>
