@@ -14,6 +14,7 @@
   {% if job.skill_list %}<h3>{% trans "Skills" %}</h3><div class="skill-row">{% for sk in job.skill_list %}<span class="sk {% if sk in matched %}hit{% endif %}">{{ sk }}</span>{% endfor %}</div>
   {% if missing %}<p class="muted small">{% trans "Skills you are missing:" %} {{ missing|join:", " }} · <a href="{% url 'proof:assessments' %}">{% trans "Prove your skills" %}</a> · <a href="{% url 'trust:gap' job.pk %}"><b>{% trans "See your gap plan" %}</b></a> · <a href="{% url 'ai:tool' 'cover_letter' %}?job={{ job.pk }}">{% trans "Draft a cover letter with AI" %}</a></p>{% endif %}{% endif %}
   <div class="form-actions" style="justify-content:flex-start">
+    {% if form %}<a class="btn btn-primary btn-sm" href="#apply">{% if job.kind == "freelance" %}{% trans "Send proposal" %}{% else %}{% trans "Apply" %}{% endif %}</a>{% endif %}
     {% if wa_url %}<a class="btn btn-wa btn-sm" href="{{ wa_url }}" target="_blank" rel="noopener">{% include "partials/icon.html" with name="send" %} {% trans "Ask on WhatsApp" %}</a>{% endif %}
     <form method="post" action="{% url 'careers:job_save' job.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% include "partials/icon.html" with name="bookmark" %} {% if saved %}{% trans "Saved" %}{% else %}{% trans "Save" %}{% endif %}</button></form>
     {% if mine %}<a class="btn btn-outline btn-sm" href="{% url 'careers:applicants' job.pk %}">{% trans "View applicants" %}</a><a class="btn btn-ghost btn-sm" href="{% url 'careers:job_edit' job.pk %}">{% trans "Edit" %}</a>{% endif %}
@@ -22,8 +23,10 @@
 {% if application %}
 <div class="card section"><h3>{% trans "Your application" %}</h3><span class="chip chip-ok">{{ application.get_status_display }}</span> <span class="muted small">{{ application.created|date:"DATE_FORMAT" }}</span></div>
 {% elif form %}
-<form class="card section" method="post">{% csrf_token %}<h3>{% if job.kind == "freelance" %}{% trans "Send your proposal" %}{% else %}{% trans "Apply now" %}{% endif %}</h3>
+<form class="card section" id="apply" method="post" novalidate>{% csrf_token %}<h3>{% if job.kind == "freelance" %}{% trans "Send your proposal" %}{% else %}{% trans "Apply for this job" %}{% endif %}</h3>
+  <p class="muted small">{% blocktrans with t=job.title %}Your application for "{{ t }}". The recruiter sees your answers together with your profile.{% endblocktrans %}</p>
   {% include "partials/form_fields.html" %}
-  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Submit application" %}</button><a class="btn btn-ghost" href="?draft=1" title="{% trans 'Fills the cover letter from your profile. You can edit it.' %}">{% trans "Write a cover letter for me" %}</a></div></form>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Submit application" %}</button><a class="btn btn-ghost" href="?draft=1#apply" title="{% trans 'Fills the cover letter from your profile. You can edit it.' %}">{% trans "Write a cover letter for me" %}</a></div>
+</form>
 {% endif %}
 {% endblock %}

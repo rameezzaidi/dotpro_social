@@ -129,3 +129,6 @@ Run `NEON_UPDATE_phase42_leads.sql` in the Neon SQL editor (after `NEON_UPDATE_p
 ## Phase 43 – Ads Manager
 Run `NEON_UPDATE_phase43_ads.sql` in the Neon SQL editor (after the lead generation SQL), then redeploy.
 Optional env vars: `ADS_CPM` (price per 1000 impressions, default 2 / 300 in PKR mode), `ADS_MIN_BUDGET`, `ADS_MAX_BUDGET`.
+
+## Phase 44 – Per-job application form
+Run `NEON_UPDATE_phase44_jobform.sql` in the Neon SQL editor, then redeploy.

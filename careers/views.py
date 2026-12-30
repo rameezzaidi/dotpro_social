@@ -59,7 +59,7 @@ def job_detail(request, pk):
             from .services import draft_cover_letter
 
             initial["cover_letter"] = draft_cover_letter(request.user, job)
-        form = ApplicationForm(request.POST or None, initial=initial)
+        form = ApplicationForm(request.POST or None, initial=initial, job=job)
         if not has_cv:
             del form.fields["with_cv"]
         if request.method == "POST" and form.is_valid():
@@ -67,6 +67,9 @@ def job_detail(request, pk):
             app.job, app.applicant = job, request.user
             app.with_cv = bool(has_cv and form.cleaned_data.get("with_cv"))
             app.save()
+            from .models import ApplicationAnswer
+
+            ApplicationAnswer.objects.bulk_create([ApplicationAnswer(application=app, question=q, question_text=q.text[:200], answer=a[:500], meets=m) for q, a, m in form.answers()])
             notify(job.poster, request.user, "job_application", link=f"/careers/jobs/{job.pk}/applicants/")
             messages.success(request, _("Application sent."))
             return redirect(job)
@@ -82,12 +85,27 @@ def job_detail(request, pk):
 @login_required
 def job_form(request, pk=None):
     job = get_object_or_404(Job, pk=pk, poster=request.user) if pk else None
+    from .forms import JobQuestionFormSet
+
     form = JobForm(request.POST or None, instance=job, user=request.user)
-    if request.method == "POST" and form.is_valid():
+    has_q = request.method != "POST" or "q-TOTAL_FORMS" in request.POST     # API-style posts without the questions block just keep them as they are
+    qformset = JobQuestionFormSet(request.POST if has_q and request.method == "POST" else None, instance=job, prefix="q")
+    if request.method == "POST" and form.is_valid() and (not has_q or qformset.is_valid()):
         obj = form.save(commit=False)
         obj.poster = request.user
         is_new = obj.pk is None
         obj.save()
+        if has_q:
+            qformset.instance = obj
+            qs = qformset.save(commit=False)
+            for d in qformset.deleted_objects:
+                d.delete()
+            for q in qs:
+                q.job = obj
+                q.save()
+            for i, q in enumerate(obj.questions.all()):
+                if q.order != i:
+                    type(q).objects.filter(pk=q.pk).update(order=i)
         if is_new and obj.is_open:
             from .services import notify_job_alerts
 
@@ -96,7 +114,7 @@ def job_form(request, pk=None):
         if is_new:   # straight to the matching CVs, so the recruiter sees possible hires right away
             return redirect("careers:candidates", pk=obj.pk)
         return redirect(obj)
-    return render(request, "careers/form.html", {"form": form, "title": _("Edit job") if job else _("Post a job or project"), "back": "careers:jobs", "icon": "briefcase"})
+    return render(request, "careers/job_form.html", {"form": form, "qformset": qformset, "title": _("Edit job") if job else _("Post a job or project"), "back": "careers:jobs", "icon": "briefcase"})
 
 
 @login_required
@@ -127,7 +145,7 @@ def my_jobs(request):
 @login_required
 def job_applicants(request, pk):
     job = get_object_or_404(Job, pk=pk, poster=request.user)
-    apps = list(job.applications.select_related("applicant"))
+    apps = list(job.applications.select_related("applicant").prefetch_related("answers"))
     for a in apps:
         a.match, a.matched, a.missing = match_score(a.applicant, job.skills)
     apps.sort(key=lambda a: -(a.match or 0))

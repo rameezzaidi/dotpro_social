@@ -86,6 +86,9 @@ class Job(models.Model):
     currency = models.CharField(_("Currency"), max_length=3, choices=CURRENCIES, default="PKR")
     deadline = models.DateField(_("Apply before"), null=True, blank=True)
     is_open = models.BooleanField(_("Accepting applications"), default=True)
+    ask_phone = models.BooleanField(_("Ask for phone number"), default=False)
+    ask_experience = models.BooleanField(_("Ask for years of experience"), default=False)
+    ask_notice = models.BooleanField(_("Ask for notice period / availability"), default=False)
     created = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
@@ -122,12 +125,50 @@ class Application(models.Model):
     cover_letter = models.TextField(_("Cover letter / proposal"), max_length=3000, blank=True)
     proposed_rate = models.PositiveIntegerField(_("Your rate / expected pay"), null=True, blank=True)
     status = models.CharField(max_length=14, choices=STATUSES, default="applied", db_index=True)
+    phone = models.CharField(_("Phone number"), max_length=30, blank=True)
+    experience_years = models.PositiveSmallIntegerField(_("Years of experience"), null=True, blank=True)
+    notice = models.CharField(_("Notice period / available from"), max_length=60, blank=True)
     with_cv = models.BooleanField(_("Attach my CV"), default=False)   # the recruiter may open the applicant's CV, even if it was unpublished later
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["-created"]
         constraints = [models.UniqueConstraint(fields=["job", "applicant"], name="uniq_application")]
+
+
+class JobQuestion(models.Model):
+    """A screening question the recruiter adds to the application form of one job (like LinkedIn's screening questions)."""
+
+    KINDS = [("text", _("Short answer")), ("yesno", _("Yes / No")), ("choice", _("Choose one")), ("number", _("Number"))]
+    job = models.ForeignKey(Job, on_delete=models.CASCADE, related_name="questions")
+    text = models.CharField(_("Question"), max_length=200)
+    kind = models.CharField(_("Answer type"), max_length=6, choices=KINDS, default="text")
+    choices = models.CharField(_("Options (comma separated, for 'Choose one')"), max_length=300, blank=True)
+    required = models.BooleanField(_("Required"), default=True)
+    must_be = models.CharField(_("Must answer"), max_length=3, blank=True, choices=[("", _("Any answer")), ("yes", _("Yes")), ("no", _("No"))],
+                               help_text=_("For Yes/No: applicants with another answer are marked as not meeting this requirement."))
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.text
+
+    @property
+    def choice_list(self):
+        return csv_list(self.choices)
+
+
+class ApplicationAnswer(models.Model):
+    application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name="answers")
+    question = models.ForeignKey(JobQuestion, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    question_text = models.CharField(max_length=200)     # kept even if the recruiter edits the question later
+    answer = models.CharField(max_length=500, blank=True)
+    meets = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["id"]
 
 
 class Shortlist(models.Model):

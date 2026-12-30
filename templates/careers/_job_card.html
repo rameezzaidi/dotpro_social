@@ -9,7 +9,7 @@
   </div>
   <div class="job-side">
     {% if j.match is not None %}<div class="match" title="{% trans 'Match with your skills' %}"><b>{{ j.match }}%</b><span>{% trans "match" %}</span></div>{% endif %}
-    {% if j.applied %}<span class="chip chip-ok">{% trans "Applied" %}</span>{% endif %}
+    {% if j.applied %}<span class="chip chip-ok">{% trans "Applied" %}</span>{% else %}<a class="btn btn-primary btn-sm" href="{{ j.get_absolute_url }}#apply">{% trans "Apply" %}</a>{% endif %}
     <form method="post" action="{% url 'careers:job_save' j.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="icon-btn {% if j.saved %}on{% endif %}" title="{% trans 'Save' %}" type="submit">{% include "partials/icon.html" with name="bookmark" %}</button></form>
   </div>
 </div>

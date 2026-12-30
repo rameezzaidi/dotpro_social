@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block main_class %}container narrow{% endblock %}
+{% block content %}
+<div class="page-head"><span class="ph-ic">{% include "partials/icon.html" with name="briefcase" %}</span><div><h1>{{ title }}</h1></div></div>
+<form class="card section" method="post" novalidate>
+  {% csrf_token %}
+  {% include "partials/form_fields.html" %}
+  <h3 style="margin-top:18px">{% trans "Application form for this job" %}</h3>
+  <p class="muted small">{% trans "Applicants see this form under the job description. Add your own screening questions (up to 8). Leave a row empty to skip it." %}</p>
+  {{ qformset.management_form }}
+  {% for qf in qformset %}
+    <div class="card section jq-row" style="background:var(--surface-2,#f8fafc)">
+      {% for h in qf.hidden_fields %}{{ h }}{% endfor %}
+      <label>{{ qf.text.label }} {{ qf.text }}</label>{% for e in qf.text.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+      <div class="grid-2"><label>{{ qf.kind.label }} {{ qf.kind }}</label><label>{{ qf.choices.label }} {{ qf.choices }}</label></div>{% for e in qf.choices.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+      <div class="grid-2"><label>{{ qf.must_be.label }} {{ qf.must_be }}</label><div><label class="check">{{ qf.required }} {{ qf.required.label }}</label>{% if qf.instance.pk %}<label class="check">{{ qf.DELETE }} {% trans "Remove this question" %}</label>{% endif %}</div></div>
+    </div>
+  {% endfor %}
+  <div class="form-actions"><a class="btn btn-ghost" href="{% url back %}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>
+</form>
+{% endblock %}

@@ -15,6 +15,8 @@
       {% if a.match is not None %}<div class="muted xs">{{ a.match }}% {% trans "match" %}{% if a.missing %} · {% trans "missing:" %} {{ a.missing|join:", " }}{% endif %}</div>{% endif %}</div>
     {% if a.proposed_rate %}<span class="chip chip-ok">{{ job.currency }} {{ a.proposed_rate }}</span>{% endif %}
   </div>
+  {% if a.phone or a.experience_years is not None or a.notice %}<div class="chips tight">{% if a.phone %}<span class="chip">{{ a.phone }}</span>{% endif %}{% if a.experience_years is not None %}<span class="chip">{{ a.experience_years }} {% trans "yrs experience" %}</span>{% endif %}{% if a.notice %}<span class="chip">{{ a.notice }}</span>{% endif %}</div>{% endif %}
+  {% if a.answers.all %}<div class="app-answers">{% for x in a.answers.all %}<div class="small"><span class="muted">{{ x.question_text }}</span><br><b>{{ x.answer|default:"–" }}</b> {% if not x.meets %}<span class="chip chip-bad">{% trans "Does not meet requirement" %}</span>{% endif %}</div>{% endfor %}</div>{% endif %}
   {% if a.cover_letter %}<div class="rich small muted-dark">{{ a.cover_letter|rich }}</div>{% endif %}
   <form class="inline-form" method="post" action="{% url 'careers:application_status' a.pk %}">{% csrf_token %}
     <select name="status">{% for k,l in statuses %}<option value="{{ k }}" {% if a.status == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
